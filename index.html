@@ -402,6 +402,12 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
 .sv .gal figure{flex:none;width:min(240px,62vw);margin:0;scroll-snap-align:start}
 .sv .gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
 .sv .gal figcaption{color:var(--mute);font-size:13px;margin-top:6px}
+.ba{position:relative;width:min(100%,460px);aspect-ratio:1;border-radius:18px;overflow:hidden;border:1px solid var(--line);touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba-b{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba::after{content:"";position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 12px rgba(0,229,255,.9);pointer-events:none}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.ba-l,.ba-r{position:absolute;top:12px;padding:4px 10px;border-radius:999px;background:rgba(1,6,42,.75);font:700 12.5px Inter,sans-serif;pointer-events:none}.ba-l{left:12px}.ba-r{right:12px}
 .sv .foot{position:sticky;bottom:0;display:flex;gap:12px;flex-wrap:wrap;padding:16px 28px;background:rgba(5,12,54,.94);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
 .sv .foot .btn{flex:1 1 220px}
 @media(max-width:700px){dialog.sv{border-radius:0;max-height:100%;height:100%;width:100%;max-width:100%}.sv .body{max-height:100dvh}.sv .cols{grid-template-columns:minmax(0,1fr)}.sv .in,.sv .foot{padding-inline:18px}.sv .top{padding:18px}}
@@ -464,7 +470,7 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
      ideal:['Negocios nuevos','Marcas que quieren renovarse','Emprendedores que venden en redes'],
      inc:['3 propuestas iniciales','Dos rondas de cambios','Archivos en SVG, PNG y PDF','Versiones horizontal, vertical, ícono y a un color','Paleta de colores y tipografías','Foto de perfil lista para redes'],
      pasos:['Nos cuenta su negocio y los estilos que le gustan','Le presentamos 3 propuestas','Afinamos la elegida y le entregamos todos los archivos'],
-     gal:[['servicio-logos','Diseño de identidad'],['og-image','Nuestra propia marca: la cinta de AI Creadores']]},
+     top:'logo-mockups', gal:[['logo-mockups','Identidad completa de una marca de ejemplo'],['servicio-logos','Diseño de identidad'],['og-image','Nuestra propia marca: la cinta de AI Creadores']]},
     {id:'web', q:'landing', c:'s5', img:'servicio-web', h:'Páginas web', p:'Sitios rápidos, con WhatsApp, mapa y catálogo.', f:'Desde L 3,000', t:'1 a 3 semanas',
      intro:'Una página que trabaja por usted las 24 horas: la gente lo encuentra, ve lo que ofrece y le escribe directo a WhatsApp. Esta misma página la hicimos nosotros.',
      ideal:['Negocios que quieren aparecer en Google','Profesionales independientes','Tiendas que venden por WhatsApp'],
@@ -484,13 +490,13 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
      inc:['5 fotos profesionales por paquete','Fondos y escenas a su gusto','Formatos para redes, catálogo y web','Dos rondas de cambios'],
      pasos:['Nos envía fotos de su producto tomadas con celular','Elegimos juntos el estilo de las escenas','Recibe sus fotos listas para vender'],
      gal:[['real-perfume','Perfume'],['real-cafe','Café'],['real-joyeria','Joyería'],['real-baleada','Comida típica'],['real-cosmetico','Cosmética'],['real-tenis','Calzado'],['real-pastel','Repostería'],['real-herramientas','Ferretería']], note:'Todas estas fotos fueron creadas con IA.'},
-    {id:'apps', q:null, c:'s8', img:'estudio-1', h:'Apps y proyectos a la medida', p:'Aplicaciones móviles, sistemas, plataformas y automatizaciones para empresas e instituciones.', f:'Precio según proyecto', t:'Según el proyecto',
+    {id:'apps', q:null, c:'s8', img:'app-ejemplo', h:'Apps y proyectos a la medida', p:'Aplicaciones móviles, sistemas, plataformas y automatizaciones para empresas e instituciones.', f:'Precio según proyecto', t:'Según el proyecto',
      intro:'Además del contenido creativo, desarrollamos tecnología: apps para Android y iPhone, sistemas web con panel de administración, plataformas y asistentes con IA. Trabajamos con Flutter y Firebase, y estamos desarrollando nuestra propia app, Alerta Barrio.',
      ideal:['Empresas que quieren su propia app','Instituciones y proyectos comunitarios','Sistemas de reservas, pedidos o inventario','Chatbots y automatizaciones con IA'],
      inc:['Análisis del proyecto y propuesta técnica','Diseño de pantallas para aprobar antes de programar','Desarrollo para Android, iPhone y web','Base de datos y panel de administración','Publicación en tiendas de aplicaciones','Soporte y mejoras por plan mensual'],
      pasos:['Reunión para entender el problema y los objetivos','Propuesta con alcance, tiempos y precio por etapas','Desarrollo por fases, con entregas que usted prueba'],
      extra:['Pagos por etapas','Los proyectos grandes se dividen en fases, y se paga cada una al aprobarla.'],
-     gal:[['web-ejemplo','Web y móvil conectadas'],['estudio-1','Desarrollo con IA']]}
+     gal:[['app-ejemplo','App de pedidos para un restaurante (ejemplo)'],['web-ejemplo','Web y móvil conectadas'],['estudio-1','Desarrollo con IA']]}
   ];
   $('#bento').innerHTML = svc.map(s => `<article class="tile rv ${s.c}" data-id="${s.id}"><img src="img/${s.img}.webp" alt="" loading="lazy"><div class="tx"><h3>${esc(s.h)}</h3><p>${esc(s.p)}</p><span class="from">${esc(s.f)}</span><button class="more" type="button" data-id="${s.id}">Ver detalles →</button></div></article>`).join('');
   const dlg = $('#sv'), svBody = $('#svBody');
@@ -504,12 +510,15 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
       <div><h4>Cómo funciona</h4><ol>${li(s.pasos)}</ol></div>
       ${s.extra ? `<div class="feat"><div><b>${esc(s.extra[0])}</b><span>${esc(s.extra[1])}</span></div></div>` : ''}
       ${s.audio ? `<div><h4>Escuche una muestra</h4><button class="sound" type="button" aria-label="Reproducir el jingle de AI Creadores"><span class="pb"></span><span><span class="lbl">Dale play, te hacemos tu canción</span><small>Creado con IA · 2:18</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></div>` : ''}
+      ${s.id === 'foto' ? `<div><h4>Antes y después</h4><div class="ba" style="--p:50%"><img src="img/producto-despues.webp" alt="Foto publicitaria creada con IA"><div class="ba-b"><img src="img/producto-antes.webp" alt="Foto casera original"></div><span class="ba-l">Antes</span><span class="ba-r">Después</span><input type="range" min="0" max="100" value="50" aria-label="Comparar la foto antes y después"></div><p class="note">Arrastre la línea: de una foto casera a una foto publicitaria.</p></div>` : ''}
       <div><h4>Muestras</h4><div class="gal">${s.gal.map(g => `<figure><img src="${gimg(g)}" alt="${esc(g[1])}" loading="lazy"><figcaption>${esc(g[1])}</figcaption></figure>`).join('')}</div>${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}</div></div>
       <div class="foot"><a class="btn main" href="${wa('Hola AI Creadores, me interesa: ' + s.h + '.')}">Pedir por WhatsApp</a>${s.q ? `<button class="btn ghost" type="button" id="svAdd">Agregar al cotizador</button>` : ''}</div>`;
     const add = $('#svAdd');
     if (add) add.addEventListener('click', () => { const i = document.querySelector(`#opts input[value="${s.q}"]`); if (i) { i.checked = true; upd(); } dlg.close(); $('#cotizador').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); });
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
     svBody.scrollTop = 0; syncSound();
+    const ba = svBody.querySelector('.ba');
+    if (ba) ba.querySelector('input').addEventListener('input', e => ba.style.setProperty('--p', e.target.value + '%'));
   };
   $('#bento').addEventListener('click', e => { const t = e.target.closest('[data-id]'); if (t) openSvc(t.dataset.id); });
   $('#svClose').addEventListener('click', () => dlg.close());
