@@ -97,7 +97,7 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
     <p class="slogan"><span class="g">Pensamos con Inteligencia.</span></p>
     <p class="lead">Combinamos las mejores herramientas de inteligencia artificial con <b style="color:var(--ink)">dirección creativa humana</b>. Tú traes la idea; nosotros la inteligencia para convertirla en contenido listo para publicar.</p>
     <div class="cta"><a class="btn main" href="#cotizador">Cotizar mi proyecto</a><a class="btn ghost" href="#real">¿Real o IA? Juega</a></div>
-    <div style="margin-top:18px"><button class="sound" type="button" aria-label="Reproducir el jingle de AI Creadores"><span class="pb"></span><span><span class="lbl">Dale play, te hacemos tu canción</span><small>Creado con IA · 2:18</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></div>
+    <div style="margin-top:18px"><button class="sound" type="button" aria-label="Reproducir el jingle de AI Creadores"><span class="pb"></span><span><span class="lbl">Dale play, te hacemos tu canción</span><small>Creado con IA · 2:57</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></div>
   </div></div>
   <div class="scroll" aria-hidden="true"></div>
 </section>
@@ -424,7 +424,7 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
   const L = n => 'L ' + n.toLocaleString('es-HN');
   const wa = t => WHATSAPP ? 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(t) : '#contacto';
 
-  const song = new Audio('audio/pensamos-con-inteligencia.mp3'); song.preload = 'none';
+  const song = new Audio('audio/ai-creadores.mp3'); song.preload = 'none';
   const syncSound = () => document.querySelectorAll('.sound').forEach(b => { const on = !song.paused; b.classList.toggle('on', on); const l = b.querySelector('.lbl'); if (l) l.textContent = on ? 'Sonando… toca para pausar' : 'Dale play, te hacemos tu canción'; });
   song.addEventListener('play', syncSound); song.addEventListener('pause', syncSound); song.addEventListener('ended', syncSound);
   document.addEventListener('click', e => { if (!e.target.closest('.sound')) return; if (song.paused) song.play().catch(() => {}); else song.pause(); });
@@ -506,7 +506,7 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
       <div class="cols"><div><h4>Qué incluye</h4><ul>${li(s.inc)}</ul></div><div><h4>Ideal para</h4><ul>${li(s.ideal)}</ul>${s.tags ? `<h4 style="margin-top:18px">Estilos</h4><div class="tags">${s.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</div></div>
       <div><h4>Cómo funciona</h4><ol>${li(s.pasos)}</ol></div>
       ${s.extra ? `<div class="feat"><div><b>${esc(s.extra[0])}</b><span>${esc(s.extra[1])}</span></div></div>` : ''}
-      ${s.audio ? `<div><h4>Escuche una muestra</h4><button class="sound" type="button" aria-label="Reproducir el jingle de AI Creadores"><span class="pb"></span><span><span class="lbl">Dale play, te hacemos tu canción</span><small>Creado con IA · 2:18</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></div>` : ''}
+      ${s.audio ? `<div><h4>Escucha una muestra</h4><button class="sound" type="button" aria-label="Reproducir el jingle de AI Creadores"><span class="pb"></span><span><span class="lbl">Dale play, te hacemos tu canción</span><small>Creado con IA · 2:57</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></div>` : ''}
       ${s.id === 'foto' ? `<div><h4>Antes y después</h4><div class="ba" style="--p:50%"><img src="img/producto-despues.webp" alt="Foto publicitaria creada con IA"><div class="ba-b"><img src="img/producto-antes.webp" alt="Foto casera original"></div><span class="ba-l">Antes</span><span class="ba-r">Después</span><input type="range" min="0" max="100" value="50" aria-label="Comparar la foto antes y después"></div><p class="note">Arrastra la línea: de una foto casera a una foto publicitaria.</p></div>` : ''}
       <div><h4>Muestras</h4><div class="gal">${s.gal.map(g => `<figure><img src="${gimg(g)}" alt="${esc(g[1])}" loading="lazy"><figcaption>${esc(g[1])}</figcaption></figure>`).join('')}</div>${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}</div></div>
       <div class="foot"><a class="btn main" href="${wa('Hola AI Creadores, me interesa: ' + s.h + '.')}">Pedir por WhatsApp</a>${s.q ? `<button class="btn ghost" type="button" id="svAdd">Agregar al cotizador</button>` : ''}</div>`;
