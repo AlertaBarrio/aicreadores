@@ -278,11 +278,42 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
 .mock .it div{padding:7px 8px;font:700 11.5px Inter,sans-serif}.mock .it span{display:block;color:var(--cyan);font-size:11px}
 .mock .buy{margin-top:12px;height:42px;border-radius:21px;background:var(--cyan);display:grid;place-items:center;color:#01062A;font:800 13px Inter,sans-serif}
 @media(max-width:860px){.prod{grid-template-columns:minmax(0,1fr)}}
+.ab{border-color:#2F6BFF}
+.ab .badge{background:rgba(37,211,102,.15);color:#3EE08A}
+.abm{border-color:#FF3B3B;box-shadow:0 40px 80px -30px rgba(255,59,59,.45);display:flex;flex-direction:column;gap:12px}
+.abm .hd{font:800 13px Montserrat,sans-serif;text-align:center}.abm .hd span{display:block;color:var(--mute);font:600 10.5px Inter,sans-serif;margin-top:2px}
+.radar{position:relative;width:70%;aspect-ratio:1;margin:4px auto;border-radius:50%;background:repeating-radial-gradient(circle,rgba(0,229,255,.18) 0 1px,transparent 1px 22%),#07103F;border:1px solid rgba(0,229,255,.35);overflow:hidden}
+.radar::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(0,229,255,.55),transparent 22%);animation:spin 3.2s linear infinite}
+.radar i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#FF3B3B;box-shadow:0 0 12px #FF3B3B;animation:blink 1.6s ease-in-out infinite}
+.radar i.y{background:#FFC83D;box-shadow:0 0 12px #FFC83D;animation-delay:.8s}
+@keyframes blink{50%{opacity:.25}}
+.al{display:flex;gap:9px;align-items:center;padding:9px 10px;border-radius:12px;background:#111C55;font:700 11px Inter,sans-serif}
+.al b{flex:none;width:9px;height:9px;border-radius:50%;background:#FF3B3B}.al.y b{background:#FFC83D}.al small{display:block;color:var(--mute);font-weight:500;font-size:10px}
+.sos{margin-top:auto;height:42px;border-radius:21px;background:#FF3B3B;display:grid;place-items:center;color:#fff;font:800 13px Inter,sans-serif}
+.prods{display:grid;gap:26px}
+
 </style>
 <section class="band qz" id="productos">
   <div class="wrap">
-    <h2 class="rv">Nuestro producto: <span class="g">AI Tienda</span></h2>
-    <p class="lead rv">Además de crear para ti, desarrollamos herramientas propias para negocios hondureños.</p>
+    <h2 class="rv">Nuestros <span class="g">productos</span></h2>
+    <p class="lead rv">Además de crear para ti, desarrollamos aplicaciones propias para Honduras.</p>
+    <div class="prods">
+    <article class="prod ab rv">
+      <div>
+        <span class="badge">Disponible para Android</span>
+        <h3>Alerta Barrio: tu colonia, conectada en tiempo real</h3>
+        <ul><li>Alertas de emergencia en un toque, organizadas por colonia, ciudad y país.</li><li>Muro vecinal para publicar avisos, fotos y comentarios.</li><li>"Ayuda a encontrar" personas, mascotas y vehículos perdidos.</li><li>Servicios y negocios del barrio, con chat privado y tu número protegido.</li></ul>
+        <div class="cta" style="margin-top:26px"><a class="btn main" href="https://alertabarrio.com/descargar.html" target="_blank" rel="noopener">Descargar para Android</a><a class="btn ghost" href="https://www.alertabarrio.com" target="_blank" rel="noopener">Conocer más</a></div>
+        <p class="note" style="margin-top:12px">App desarrollada por AI Creadores con Flutter y Firebase. iPhone, próximamente.</p>
+      </div>
+      <div class="mock abm" aria-hidden="true">
+        <div class="hd">Alerta Barrio<span>Tu colonia, en tiempo real</span></div>
+        <div class="radar"><i style="left:30%;top:38%"></i><i class="y" style="left:66%;top:60%"></i><i class="y" style="left:58%;top:26%"></i></div>
+        <div class="al"><b></b><div>Alerta roja · Emergencia<small>Hace 2 min · tu colonia</small></div></div>
+        <div class="al y"><b></b><div>Aviso preventivo<small>Hace 15 min · colonia vecina</small></div></div>
+        <div class="sos">Enviar alerta</div>
+      </div>
+    </article>
     <article class="prod rv">
       <div>
         <span class="badge">Próximamente</span>
@@ -297,7 +328,8 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
         <div class="it"><img src="img/tienda-salsa.webp" alt=""><div>Salsa picante<span>L 120</span></div></div>
       </div><div class="buy">Pedir por WhatsApp</div></div>
     </article>
-    <p class="note" style="margin-top:12px">Vista de ejemplo con productos y precios ilustrativos.</p>
+    </div>
+    <p class="note" style="margin-top:12px">Las pantallas son ilustraciones. En AI Tienda, los productos y precios son de ejemplo.</p>
   </div>
 </section>
 
@@ -488,7 +520,7 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
      pasos:['Nos envías fotos de tu producto tomadas con celular','Elegimos juntos el estilo de las escenas','Recibes tus fotos listas para vender'],
      gal:[['real-perfume','Perfume'],['real-cafe','Café'],['real-joyeria','Joyería'],['real-baleada','Comida típica'],['real-cosmetico','Cosmética'],['real-tenis','Calzado'],['real-pastel','Repostería'],['real-herramientas','Ferretería']], note:'Todas estas fotos fueron creadas con IA.'},
     {id:'apps', q:null, c:'s8', img:'app-ejemplo', h:'Apps y proyectos a la medida', p:'Aplicaciones móviles, sistemas, plataformas y automatizaciones para empresas e instituciones.', f:'Precio según proyecto', t:'Según el proyecto',
-     intro:'Además del contenido creativo, desarrollamos tecnología: apps para Android y iPhone, sistemas web con panel de administración, plataformas y asistentes con IA. Trabajamos con Flutter y Firebase, y estamos desarrollando nuestra propia app, Alerta Barrio.',
+     intro:'Además del contenido creativo, desarrollamos tecnología: apps para Android y iPhone, sistemas web con panel de administración, plataformas y asistentes con IA. Trabajamos con Flutter y Firebase, y creamos nuestra propia app, Alerta Barrio, ya disponible para Android.',
      ideal:['Empresas que quieren su propia app','Instituciones y proyectos comunitarios','Sistemas de reservas, pedidos o inventario','Chatbots y automatizaciones con IA'],
      inc:['Análisis del proyecto y propuesta técnica','Diseño de pantallas para aprobar antes de programar','Desarrollo para Android, iPhone y web','Base de datos y panel de administración','Publicación en tiendas de aplicaciones','Soporte y mejoras por plan mensual'],
      pasos:['Reunión para entender el problema y los objetivos','Propuesta con alcance, tiempos y precio por etapas','Desarrollo por fases, con entregas que tú pruebas'],
