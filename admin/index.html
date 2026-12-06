@@ -315,7 +315,7 @@ dialog.wide{width:min(620px,94vw)}
 <body>
 <div class="app">
   <aside class="rail">
-    <div class="brand"><img src="img/logo.png" alt=""><div><b>AI Creadores</b><small>Panel general</small></div></div>
+    <div class="brand"><img src="img/logo-ai.png" alt=""><div><b>AI Creadores</b><small>Panel general</small></div></div>
     <button type="button" class="qbtn" data-pal><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>Buscar<kbd>Ctrl K</kbd></button>
     <nav class="nav" id="nav" aria-label="Secciones"></nav>
     <div class="note" id="railNote"><b>Datos de ejemplo</b>Al conectar Firebase verás tus solicitudes, tiendas y cobros reales.</div>
@@ -479,7 +479,7 @@ dialog.wide{width:min(620px,94vw)}
     const f = new Date(t - t.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
     return {id:d.folio, cliente:r.nombre || 'Sin nombre', whatsapp:r.whatsapp || '', servicio:d.servicio, fecha:f, estado:'Nuevo', monto:0, costo:0, entrega:r.fecha || '', notas:r.ciudad ? 'Ciudad: ' + r.ciudad : '', resumen:d.resumen || '', respuestas:r, detalle:d.detalle || [], extras:d.extras || [], archivos:d.archivos || {}, origen:'formulario', nueva:true};
   };
-  function gate(html) { const g = $('#gate'); g.hidden = !html; g.innerHTML = html ? `<div class="card"><img src="img/logo.png" alt=""><h1>Panel de AI Creadores</h1>${html}</div>` : ''; }
+  function gate(html) { const g = $('#gate'); g.hidden = !html; g.innerHTML = html ? `<div class="card"><img src="img/logo-ai.png" alt=""><h1>Panel de AI Creadores</h1>${html}</div>` : ''; }
   async function startLive() {
     gate('<p>Conectando…</p><div class="spin"></div>');
     const b = 'https://www.gstatic.com/firebasejs/10.12.2/';
@@ -617,7 +617,7 @@ dialog.wide{width:min(620px,94vw)}
   }
   $('#sheet').onclick = e => { if (e.target.id === 'sheet') e.target.classList.remove('open'); };
 
-  const head = (t, p, tools = '') => `<div class="mhead"><img src="img/logo.png" alt=""><b>AI Creadores</b><button type="button" class="qicon" data-pal aria-label="Buscar">${I('search')}</button></div><div class="demo">${I('info')}Datos de ejemplo para ver cómo funciona el panel.</div><div class="top"><div><h1>${t}</h1><p>${p}</p></div><div class="acts-top">${tools}</div></div>`;
+  const head = (t, p, tools = '') => `<div class="mhead"><img src="img/logo-ai.png" alt=""><b>AI Creadores</b><button type="button" class="qicon" data-pal aria-label="Buscar">${I('search')}</button></div><div class="demo">${I('info')}Datos de ejemplo para ver cómo funciona el panel.</div><div class="top"><div><h1>${t}</h1><p>${p}</p></div><div class="acts-top">${tools}</div></div>`;
   const empty = (b, s) => `<div class="empty"><b>${b}</b>${s}</div>`;
 
   const R = {};
@@ -791,7 +791,7 @@ dialog.wide{width:min(620px,94vw)}
     const det = (r.detalle || []).filter(s => s.t !== 'Tus datos');
     const answers = det.length ? det.map(s => `<h3>${esc(s.t)}</h3><dl>${s.items.map(i => `<dt>${esc(i.l === 'Elige los que quieras' ? 'Extras' : i.l)}</dt><dd>${i.files ? files(i.files) : esc(/^\d{4}-\d\d-\d\d$/.test(i.v) ? longDay(i.v) : i.v)}</dd>`).join('')}</dl>`).join('') : `<dl><dt>Notas</dt><dd>${esc(r.notas || 'Sin detalles. Se registró a mano.')}</dd></dl>`;
     const extraCols = A(r, 'correo') || A(r, 'ciudad');
-    return `<div class="mhead"><img src="img/logo.png" alt=""><b>AI Creadores</b></div>
+    return `<div class="mhead"><img src="img/logo-ai.png" alt=""><b>AI Creadores</b></div>
     <button type="button" class="back" data-go="solicitudes">${I('dn')}Solicitudes</button>
     <div class="fhead">${av(r.cliente)}<div><h1>${esc(r.cliente)}</h1><p>${esc(SERVICES[r.servicio])} · ${esc(r.id)} · llegó el ${longDay(r.fecha)}</p></div>${chip(r.estado)}</div>
     <p class="lede">${story(r, true)}</p>
