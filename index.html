@@ -23,7 +23,7 @@
 <meta name="twitter:title" content="AI Creadores · Pensamos con Inteligencia">
 <meta name="twitter:description" content="Tú traes la idea, nosotros la inteligencia. Contenido con IA y dirección creativa humana, en Honduras.">
 <meta name="twitter:image" content="https://alertabarrio.github.io/aicreadores/img/og-image.jpg?v=2">
-<link rel="icon" href="img/logo-ai.png">
+<link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" as="image" href="img/hero-bg.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -257,7 +257,8 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
         <div class="usd" id="usd">Elige uno o más servicios</div>
         <div class="save" id="save">Precio de paquete: 10% menos</div>
         <ul class="picked" id="picked"></ul>
-        <a class="btn main" id="waQuote" href="#contacto">Enviar cotización por WhatsApp</a>
+        <a class="btn main" id="formQuote" href="formulario.html">Empezar mi pedido</a>
+        <a class="btn ghost" id="waQuote" href="#contacto" style="margin-top:10px">Cotizar por WhatsApp</a>
         <p class="note">Rangos de referencia. El precio final se confirma antes de empezar, con 50% de anticipo y dos rondas de cambios incluidas.</p>
       </aside>
     </div>
@@ -430,7 +431,7 @@ footer .in{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;al
     <p class="slogan rv" style="justify-content:center;margin:0 0 18px"><span class="g">Pensamos con Inteligencia.</span></p>
     <h2 class="rv">Llevemos tu idea <span class="g">al siguiente nivel</span></h2>
     <p class="lead rv">Tú traes la idea, nosotros la inteligencia. Cuéntanos tu proyecto, desde un video o una canción hasta una app completa, y te respondemos con una propuesta y una cotización sin compromiso.</p>
-    <div class="cta rv"><a class="btn main" id="waMain" href="#contacto">Escribir por WhatsApp</a><a class="btn ghost" href="#cotizador">Usar el cotizador</a></div>
+    <div class="cta rv"><a class="btn main" href="formulario.html">Hacer mi pedido</a><a class="btn ghost" id="waMain" href="#contacto">Escribir por WhatsApp</a></div>
     <p class="contact" id="waText"></p>
   </div>
 </section>
@@ -578,7 +579,7 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
       ${s.audio ? `<div><h4>Escucha una muestra</h4><button class="sound" type="button" aria-label="Reproducir el jingle de AI Creadores"><span class="pb"></span><span><span class="lbl">Dale play, te hacemos tu canción</span><small>Creado con IA · 2:58</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></div>` : ''}
       ${s.id === 'foto' ? `<div><h4>Antes y después</h4><div class="ba" style="--p:50%"><img src="img/producto-despues.webp" alt="Foto publicitaria creada con IA"><div class="ba-b"><img src="img/producto-antes.webp" alt="Foto casera original"></div><span class="ba-l">Antes</span><span class="ba-r">Después</span><input type="range" min="0" max="100" value="50" aria-label="Comparar la foto antes y después"></div><p class="note">Arrastra la línea: de una foto casera a una foto publicitaria.</p></div>` : ''}
       <div><h4>Muestras</h4><div class="gal">${s.gal.map(g => `<figure><img src="${gimg(g)}" alt="${esc(g[1])}" loading="lazy"><figcaption>${esc(g[1])}</figcaption></figure>`).join('')}</div>${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}</div></div>
-      <div class="foot"><a class="btn main" href="${wa('Hola AI Creadores, me interesa: ' + s.h + '.')}">Pedir por WhatsApp</a>${s.q ? `<button class="btn ghost" type="button" id="svAdd">Agregar al cotizador</button>` : ''}</div>`;
+      <div class="foot"><a class="btn main" href="formulario.html?s=${s.id}">Empezar mi pedido</a><a class="btn ghost" href="${wa('Hola AI Creadores, me interesa: ' + s.h + '.')}">Preguntar por WhatsApp</a>${s.q ? `<button class="btn ghost" type="button" id="svAdd">Agregar al cotizador</button>` : ''}</div>`;
     const add = $('#svAdd');
     if (add) add.addEventListener('click', () => { const i = document.querySelector(`#opts input[value="${s.q}"]`); if (i) { i.checked = true; upd(); } dlg.close(); $('#cotizador').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); });
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
@@ -644,6 +645,8 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
     $('#total').textContent = sel.length ? `${L(lo)} – ${L(hi)}` : 'L 0';
     $('#usd').textContent = sel.length ? `Aproximadamente $${Math.round(lo / RATE)} – $${Math.round(hi / RATE)}` : 'Elige uno o más servicios';
     $('#picked').innerHTML = sel.length ? sel.map(s => `<li><span>${esc(s.n)}</span><span>${L(s.lo)} – ${L(s.hi)}</span></li>`).join('') : '<li style="color:var(--mute)">Aún no has elegido servicios.</li>';
+    const fk = [...new Set(sel.map(x => ({pack4:'video', pack:'video', landing:'web', tienda:'web'})[x.id] || x.id))];
+    $('#formQuote').href = 'formulario.html' + (fk.length === 1 ? '?s=' + fk[0] : '');
     $('#waQuote').href = wa(sel.length ? `Hola AI Creadores, quiero cotizar: ${sel.map(s => s.n).join(', ')}. Rango estimado: ${L(lo)} – ${L(hi)}.` : 'Hola AI Creadores, quiero una cotización.');
     try { localStorage.setItem('aic-q', JSON.stringify(sel.map(s => s.id))); } catch (e) {}
   };
