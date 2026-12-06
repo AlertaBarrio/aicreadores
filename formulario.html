@@ -56,6 +56,16 @@ input::placeholder,textarea::placeholder{color:#6B77A8}
 .chip:hover{border-color:rgba(0,229,255,.6)}
 .chip[aria-pressed=true]{background:rgba(0,229,255,.14);border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.12)}
 .chip[aria-pressed=true]::before{content:"✓ ";color:var(--cyan)}
+.xcards{display:grid;gap:10px}
+.xc{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;text-align:left;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:rgba(1,6,42,.5);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.xc:hover{border-color:rgba(0,229,255,.6)}
+.xc .bx{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;margin-top:1px;font-size:14px;color:transparent}
+.xc b{display:block;font-size:15.5px}.xc span{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
+.xc[aria-pressed=true]{background:rgba(0,229,255,.1);border-color:var(--cyan)}
+.xc[aria-pressed=true] .bx{background:var(--cyan);border-color:var(--cyan);color:#01062A}
+.xc .tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:rgba(255,31,209,.16);color:#ff8fe9;font-size:11.5px;font-weight:700;vertical-align:2px}
+.err .xc{border-color:var(--red)}
+.fmsg{color:#ffb36b;font-size:13.5px;margin-top:8px}
 .check{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:rgba(1,6,42,.5);cursor:pointer}
 .check input{width:20px;height:20px;margin-top:2px;accent-color:#00E5FF;flex:none}
 .check span{font-size:15px}
@@ -126,22 +136,42 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
   const S = {
     song:{ic:'🎵', n:'Canción personalizada', d:'Una canción original con tu historia.', steps:[
       {t:'La canción', s:'Para quién es y por qué.', f:[
-        {k:'ocasion', l:'Ocasión', type:'one', req:true, o:['Cumpleaños','Aniversario','Boda','Día de la madre','Graduación','Declaración de amor','Homenaje','Otra']},
-        {k:'para', l:'¿Para quién es?', type:'text', req:true, ph:'Nombre de la persona'},
+        {k:'ocasion', l:'Ocasión', type:'one', req:true, o:['Cumpleaños','Aniversario','Boda','Día de la madre','Día del padre','Graduación','Declaración de amor','Homenaje','Otra']},
+        {k:'para', l:'¿Para quién es?', type:'text', req:true, ph:'Ej. Mi mamá, Ana Martínez'},
         {k:'pronuncia', l:'¿Cómo se pronuncia su nombre?', type:'text', hint:'Escríbelo como suena. Ej.: Yésica, Maicol.'},
         {k:'de', l:'¿De parte de quién?', type:'text', ph:'Ej. De sus hijos Carlos y Ana'}]},
       {t:'La historia', s:'Entre más real, más bonita queda.', f:[
         {k:'historia', l:'Cuéntanos la historia', type:'area', req:true, hint:'3 a 5 recuerdos o detalles: cómo se conocieron, una frase que siempre dice, un lugar especial, lo que más admiras.'},
+        {k:'nota', l:'¿Prefieres contarla con tu voz? (opcional)', type:'file', accept:'audio/*,.opus,.ogg,.m4a,.mp3', max:3, hint:'Sube notas de voz. Si las subes, arriba basta con un resumen corto.'},
         {k:'incluir', l:'Palabras o frases que sí quieres en la letra', type:'area'},
         {k:'evitar', l:'Algo que NO debe decir', type:'area'}]},
       {t:'El estilo', s:'Cómo quieres que suene.', f:[
-        {k:'emocion', l:'¿Qué debe sentir quien la escuche?', type:'many', req:true, o:['Alegría','Romance','Emoción','Risa','Ganas de bailar','Fe']},
-        {k:'genero', l:'Género', type:'one', req:true, o:['Pop latino','Balada','Bachata','Cumbia','Punta','Ranchera','Reguetón suave','Rock','Cristiana','Recomiéndenme']},
+        {k:'emocion', l:'¿Qué debe sentir quien la escuche?', type:'many', req:true, o:['Alegría','Romance','Emoción hasta llorar','Risa','Ganas de bailar','Fe']},
+        {k:'genero', l:'Ritmo', type:'one', req:true, o:['Pop latino','Balada','Bachata','Cumbia','Punta','Ranchera','Banda','Reguetón suave','Rock','Cristiana','Recomiéndenme']},
+        {k:'tempo', l:'Velocidad', type:'one', o:['Lenta','Media','Movida para bailar','Recomiéndenme']},
         {k:'voz', l:'Voz', type:'one', o:['Voz de mujer','Voz de hombre','Dúo','Recomiéndenme']},
-        fecha,
-        {k:'video', l:'Video', type:'check', c:'También quiero un video con la letra y fotos'}]},
-      {t:'Fotos (opcional)', s:'Solo si pediste video con fotos.', f:[
-        {k:'fotos', l:'Fotos para el video', type:'file', accept:'image/*', max:15, hint:'Hasta 15 fotos. Las mejores son nítidas y de buena luz.'}]}
+        {k:'referencia', l:'Una canción que te guste como ejemplo (opcional)', type:'text', ph:'Nombre y artista, o enlace de YouTube', hint:'Nos guía en el estilo. Tu canción será 100 % original.'}]},
+      {t:'Hazla más especial', s:'Extras opcionales. Cada uno tiene un costo adicional que te confirmamos en la cotización.', f:[
+        {k:'extras', l:'Elige los que quieras', type:'cards', o:[
+          {v:'Portada diseñada', d:'Una imagen con su foto y el título de la canción, lista para compartir.'},
+          {v:'Video con la letra y sus fotos', d:'Sus fotos pasando al ritmo de la canción, con la letra en pantalla.'},
+          {v:'Video de su historia', d:'Un mini documental con fotos, videos y la canción. El regalo que hace llorar.', tag:'El favorito'},
+          {v:'Dedicatoria hablada', d:'Unas palabras al inicio, antes de que empiece la música.'},
+          {v:'Versión instrumental', d:'Para cantarla en vivo o en karaoke.'},
+          {v:'Entrega urgente', d:'Lista en 24 a 48 horas.'}]},
+        {k:'dedicatoria', l:'¿Qué dice la dedicatoria?', type:'area', req:true, when:['extras','Dedicatoria hablada'], hint:'Ej. "Mamá, esta canción es para ti, por todo lo que nos diste."'},
+        {k:'dedvoz', l:'¿Quién la dice?', type:'one', when:['extras','Dedicatoria hablada'], o:['Yo, con mi voz (subo el audio)','La voz de la canción','Recomiéndenme']},
+        {k:'dedaudio', l:'Tu audio de la dedicatoria', type:'file', accept:'audio/*,.opus,.ogg,.m4a,.mp3', max:2, when:['dedvoz','Yo, con mi voz (subo el audio)'], hint:'Grábalo en un lugar sin ruido, con el teléfono cerca de la boca.'},
+        fecha]},
+      {t:'La portada', s:'La imagen que acompaña tu canción en WhatsApp y redes.', when:['extras','Portada diseñada'], f:[
+        {k:'fotoportada', l:'Foto para la portada', type:'file', accept:'image/*', max:3, req:true, hint:'La más bonita y nítida. Puede ser de la persona o de los dos juntos.'},
+        {k:'tituloportada', l:'Texto en la portada', type:'text', ph:'Ej. Para ti, mamá', hint:'Si lo dejas vacío, usamos el nombre de la canción.'},
+        {k:'estiloportada', l:'Estilo', type:'one', o:['Elegante','Romántica','Divertida','Como póster de película','Recomiéndenme']}]},
+      {t:'Tu video', s:'Con tus fotos armamos un video con la canción.', when:['extras','Video con la letra y sus fotos','Video de su historia'], tips:['Fotos nítidas, sin capturas de pantalla borrosas.','Mejor si van de lo más antiguo a lo más reciente.','Fotos donde se vean las caras.'], f:[
+        {k:'fotosvideo', l:'Fotos para el video', type:'file', accept:'image/*', max:40, req:true, hint:'De 15 a 40 fotos.'},
+        {k:'clips', l:'Videos cortos (opcional)', type:'file', accept:'video/*', max:8, when:['extras','Video de su historia'], hint:'Clips de hasta 20 segundos: risas, bailes, momentos especiales.'},
+        {k:'momentos', l:'Momentos que no pueden faltar', type:'area', when:['extras','Video de su historia'], hint:'Ej. Su boda en 1998, el nacimiento de los hijos, el viaje a Roatán.'},
+        {k:'formatovideo', l:'Formato', type:'one', o:['Vertical (WhatsApp, Reels, TikTok)','Horizontal (TV o proyector)','Los dos']}]}
     ]},
     jingle:{ic:'📻', n:'Jingle para negocio', d:'Música pegajosa para tu marca.', steps:[
       {t:'Tu negocio', s:'Lo que el jingle debe vender.', f:[
@@ -156,7 +186,14 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
         {k:'nodecir', l:'Algo que NO debe decir', type:'area', hint:'Precios o datos que cambian seguido.'},
         fecha]},
       {t:'Tu logo (opcional)', s:'Nos ayuda a captar el estilo de tu marca.', f:[
-        {k:'logo', l:'Logo', type:'file', accept:'image/*', max:2}]}
+        {k:'logo', l:'Logo', type:'file', accept:'image/*', max:2}]},
+      {t:'Extras', s:'Opcionales. Cada uno tiene un costo adicional que te confirmamos en la cotización.', f:[
+        {k:'extras', l:'Elige los que quieras', type:'cards', o:[
+          {v:'Video para redes con el jingle', d:'Tu jingle con imágenes de tu negocio, listo para Reels y Facebook.'},
+          {v:'Cuña de radio con locutor', d:'Un anuncio hablado con el jingle de fondo.'},
+          {v:'Versión instrumental', d:'Para usar de fondo en tus videos.'},
+          {v:'Entrega urgente', d:'Lista en 48 a 72 horas.'}]},
+        {k:'cuna', l:'¿Qué debe decir el locutor?', type:'area', when:['extras','Cuña de radio con locutor'], hint:'Oferta, dirección, teléfono. Lo pulimos contigo.'}]}
     ]},
     video:{ic:'🎬', n:'Video con avatar', d:'Un presentador que habla por tu marca.', steps:[
       {t:'Qué promocionamos', s:'El mensaje del video.', f:[
@@ -171,7 +208,15 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
         fecha]},
       {t:'Fotos y videos', s:'Tomas de tu producto o local para meter entre escenas.', f:[
         {k:'material', l:'Fotos o videos', type:'file', accept:'image/*,video/*', max:20, hint:'Graba en vertical, con buena luz y sin hablar encima.'},
-        {k:'logo', l:'Logo (opcional)', type:'file', accept:'image/*', max:2}]}
+        {k:'logo', l:'Logo (opcional)', type:'file', accept:'image/*', max:2}]},
+      {t:'Extras', s:'Opcionales. Cada uno tiene un costo adicional que te confirmamos en la cotización.', f:[
+        {k:'extras', l:'Elige los que quieras', type:'cards', o:[
+          {v:'Paquete mensual', d:'Varios videos al mes con un mejor precio por video.', tag:'Ahorras'},
+          {v:'Subtítulos', d:'Se entiende aunque lo vean sin sonido.'},
+          {v:'Música original de fondo', d:'Hecha para tu marca, sin problemas de derechos.'},
+          {v:'Versión en inglés', d:'El mismo video con voz en inglés.'},
+          {v:'Entrega urgente', d:'Listo en 24 a 48 horas.'}]},
+        {k:'paquete', l:'¿Cuántos videos al mes?', type:'one', req:true, when:['extras','Paquete mensual'], o:['4 videos al mes','8 videos al mes','Más de 8']}]}
     ]},
     logo:{ic:'✏️', n:'Logo', d:'La identidad de tu marca.', steps:[
       {t:'Tu marca', s:'Lo esencial para diseñar.', f:[
@@ -184,7 +229,14 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
         {k:'usos', l:'¿Dónde lo vas a usar?', type:'many', o:['Rótulo','Redes sociales','Uniformes','Empaques','Vehículos','Papelería']},
         fecha]},
       {t:'Referencias (opcional)', s:'Logos que te gustan o un boceto tuyo.', f:[
-        {k:'refs', l:'Imágenes de referencia', type:'file', accept:'image/*', max:6}]}
+        {k:'refs', l:'Imágenes de referencia', type:'file', accept:'image/*', max:6}]},
+      {t:'Extras', s:'Opcionales. Cada uno tiene un costo adicional que te confirmamos en la cotización.', f:[
+        {k:'extras', l:'Elige los que quieras', type:'cards', o:[
+          {v:'Manual de marca', d:'Colores, letras y reglas para usar tu logo siempre igual.'},
+          {v:'Tarjetas de presentación', d:'Diseño listo para imprimir.'},
+          {v:'Kit para redes', d:'Foto de perfil y portadas para Facebook, Instagram y WhatsApp.'},
+          {v:'Logo animado', d:'Tu logo en movimiento para videos y presentaciones.'},
+          {v:'Mockups', d:'Tu logo en rótulo, camiseta, taza y empaque.'}]}]}
     ]},
     foto:{ic:'📸', n:'Fotos de producto', d:'De foto casera a foto publicitaria.', steps:[
       {t:'Tus productos', s:'Qué vamos a fotografiar.', f:[
@@ -193,7 +245,12 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
         {k:'usos', l:'¿Dónde vas a usar las fotos?', type:'many', o:['Catálogo de WhatsApp','Facebook e Instagram','Tienda en línea','Impresión']},
         {k:'estilo', l:'Estilo de foto', type:'many', req:true, o:['Fondo blanco de catálogo','Escena de ambiente','Publicitaria con efectos','Recomiéndenme']}]},
       {t:'Sube tus fotos', s:'Con el celular basta. Sigue estos consejos:', tips:['Luz de día, cerca de una ventana. Sin flash.','Una de frente, una de lado y una de cerca a la etiqueta.','Fondo limpio, sin cosas alrededor.','Sin filtros ni edición.','Que la foto esté enfocada: toca la pantalla sobre el producto antes de tomarla.'], f:[
-        {k:'fotos', l:'Fotos de tus productos', type:'file', accept:'image/*', max:40, req:true}]}
+        {k:'fotos', l:'Fotos de tus productos', type:'file', accept:'image/*', max:40, req:true}]},
+      {t:'Extras', s:'Opcionales. Cada uno tiene un costo adicional que te confirmamos en la cotización.', f:[
+        {k:'extras', l:'Elige los que quieras', type:'cards', o:[
+          {v:'Fondos de temporada', d:'Navidad, Día de la Madre, Feria Juniana y más.'},
+          {v:'Video corto del producto', d:'Tu producto en movimiento para Reels y estados.'},
+          {v:'Textos para publicar', d:'Descripciones que venden, listas para copiar y pegar.'}]}]}
     ]},
     web:{ic:'🌐', n:'Página web', d:'Tu negocio abierto las 24 horas.', steps:[
       {t:'Tu negocio', s:'De qué trata tu página.', f:[
@@ -210,7 +267,13 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
         fecha]},
       {t:'Logo y fotos', s:'Si no tienes fotos buenas, las hacemos con IA.', f:[
         {k:'logo', l:'Logo', type:'file', accept:'image/*', max:2},
-        {k:'fotos', l:'Fotos del negocio y productos', type:'file', accept:'image/*', max:20}]}
+        {k:'fotos', l:'Fotos del negocio y productos', type:'file', accept:'image/*', max:20}]},
+      {t:'Extras', s:'Opcionales. Cada uno tiene un costo adicional que te confirmamos en la cotización.', f:[
+        {k:'extras', l:'Elige los que quieras', type:'cards', o:[
+          {v:'Tienda con pedidos por WhatsApp', d:'Catálogo con carrito: el pedido te llega directo al WhatsApp.', tag:'AI Store'},
+          {v:'Fotos de producto con IA', d:'Fotos profesionales a partir de fotos de celular.'},
+          {v:'Textos escritos por nosotros', d:'Redactamos todo el contenido de tu página.'},
+          {v:'Mantenimiento mensual', d:'Cambios, ofertas nuevas y soporte cada mes.'}]}]}
     ]},
     twin:{ic:'🧬', n:'Gemelo digital', d:'Tu avatar que habla por ti.', steps:[
       {t:'Tu avatar', s:'Para qué lo vas a usar.', f:[
@@ -220,7 +283,11 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
         {k:'voz', l:'Voz', type:'one', o:['Clonar mi voz','Usar otra voz','Recomiéndenme']}]},
       {t:'Permiso', s:'Tu cara y tu voz son tuyas: solo las usamos con tu autorización.', tips:['La grabación se hace con nosotros: unos minutos frente a la cámara.','Ropa lisa, sin rayas finas ni logos.','Te mostramos el primer video para que lo apruebes.'], f:[
         {k:'permiso', l:'Autorización', type:'check', req:true, c:'Autorizo a AI Creadores a crear un avatar con mi imagen y mi voz, solo para los usos que acordemos.'},
-        {k:'foto', l:'Una foto de frente (opcional)', type:'file', accept:'image/*', max:2}]}
+        {k:'foto', l:'Una foto de frente (opcional)', type:'file', accept:'image/*', max:2}]},
+      {t:'Extras', s:'Opcionales. Cada uno tiene un costo adicional que te confirmamos en la cotización.', f:[
+        {k:'extras', l:'Elige los que quieras', type:'cards', o:[
+          {v:'Paquete de videos mensual', d:'Videos cada semana con tu gemelo.'},
+          {v:'Versión en inglés', d:'Tu gemelo también habla inglés con tu voz.'}]}]}
     ]},
     apps:{ic:'📱', n:'App o proyecto a la medida', d:'Software para tu negocio o idea.', steps:[
       {t:'Tu idea', s:'Qué quieres construir.', f:[
@@ -266,14 +333,19 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
   }
 
   document.title = svc.n + ' · Formulario · AI Creadores';
-  const steps = [contacto, ...svc.steps, {t:'Revisa y envía', s:'Confirma que todo está bien.', review:true}];
+  const ALL = [contacto, ...svc.steps, {t:'Revisa y envía', s:'Confirma que todo está bien.', review:true}];
+  // when: [clave, valor1, valor2…] → se muestra si la respuesta incluye alguno de esos valores
+  const on = w => { if (!w) return true; const v = data[w[0]]; return w.slice(1).some(x => Array.isArray(v) ? v.includes(x) : v === x); };
+  const DEPS = new Set(ALL.flatMap(st => [st.when, ...(st.f || []).map(f => f.when)]).filter(Boolean).map(w => w[0]));
+  const vf = st => (st.f || []).filter(f => on(f.when));
+  let steps = [];
   const KEY = 'aic-form-' + svcId;
   let data = {};
   try { data = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
   const files = {};
   let step = 0;
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} };
-  const allFields = () => steps.flatMap(s => s.f || []);
+  const allFields = () => steps.flatMap(vf);
 
   function field(f) {
     const v = data[f.k];
@@ -283,6 +355,10 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
     if (f.type === 'one' || f.type === 'many') {
       const sel = f.type === 'one' ? [v] : (v || []);
       return `<div class="f" data-k="${f.k}"><span class="lb">${esc(f.l)}${req}</span>${hint}<div class="chips" role="group" aria-label="${esc(f.l)}">${f.o.map(o => `<button type="button" class="chip" data-v="${esc(o)}" aria-pressed="${sel.includes(o)}">${esc(o)}</button>`).join('')}</div>${msg}</div>`;
+    }
+    if (f.type === 'cards') {
+      const sel = v || [];
+      return `<div class="f" data-k="${f.k}"><span class="lb">${esc(f.l)}${req}</span>${hint}<div class="xcards" role="group" aria-label="${esc(f.l)}">${f.o.map(o => `<button type="button" class="xc" data-v="${esc(o.v)}" aria-pressed="${sel.includes(o.v)}"><span class="bx">✓</span><div><b>${esc(o.v)}${o.tag ? `<span class="tag">${esc(o.tag)}</span>` : ''}</b><span>${esc(o.d)}</span></div></button>`).join('')}</div>${msg}</div>`;
     }
     if (f.type === 'check') return `<div class="f" data-k="${f.k}"><span class="lb">${esc(f.l)}${req}</span><label class="check"><input type="checkbox" ${v ? 'checked' : ''}><span>${esc(f.c)}</span></label>${msg}</div>`;
     if (f.type === 'file') return `<div class="f" data-k="${f.k}"><span class="lb">${esc(f.l)}${req}</span>${hint}<label class="drop"><input type="file" accept="${f.accept}" multiple hidden><span class="big">⬆️</span><b>Toca para elegir archivos</b><span>o arrástralos aquí · hasta ${f.max}</span></label><div class="thumbs"></div>${msg}</div>`;
@@ -301,22 +377,30 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
     box.querySelectorAll('button').forEach(b => b.onclick = () => { list.splice(+b.dataset.i, 1); drawThumbs(f, box); });
   }
 
+  const redraw = () => { const y = scrollY; render(); scrollTo(0, y); };
   function bind(st) {
-    (st.f || []).forEach(f => {
+    vf(st).forEach(f => {
       const el = app.querySelector(`.f[data-k="${f.k}"]`);
       if (!el) return;
-      if (f.type === 'one' || f.type === 'many') {
-        el.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+      if (f.type === 'one' || f.type === 'many' || f.type === 'cards') {
+        el.querySelectorAll('.chip,.xc').forEach(c => c.onclick = () => {
           const o = c.dataset.v;
           if (f.type === 'one') { data[f.k] = data[f.k] === o ? '' : o; el.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === data[f.k])); }
           else { const a = new Set(data[f.k] || []); a.has(o) ? a.delete(o) : a.add(o); data[f.k] = [...a]; c.setAttribute('aria-pressed', a.has(o)); }
           el.classList.remove('err'); save();
+          if (DEPS.has(f.k)) redraw();
         });
       } else if (f.type === 'check') {
         el.querySelector('input').onchange = e => { data[f.k] = e.target.checked; el.classList.remove('err'); save(); };
       } else if (f.type === 'file') {
         const inp = el.querySelector('input'), box = el.querySelector('.thumbs'), drop = el.querySelector('.drop');
-        const add = list => { files[f.k] = [...(files[f.k] || []), ...list].slice(0, f.max); drawThumbs(f, box); el.classList.remove('err'); };
+        const add = list => {
+          const big = list.filter(x => x.size > (x.type.startsWith('video/') ? 60 : 25) * 1048576);
+          const okList = list.filter(x => !big.includes(x));
+          files[f.k] = [...(files[f.k] || []), ...okList].slice(0, f.max); drawThumbs(f, box); el.classList.remove('err');
+          let m = el.querySelector('.fmsg'); if (!m) { m = document.createElement('p'); m.className = 'fmsg'; el.append(m); }
+          m.textContent = big.length ? `${big.length === 1 ? 'Un archivo pesa' : big.length + ' archivos pesan'} demasiado (máximo 60 MB por video y 25 MB por foto o audio). Recórtalo o envíalo después por WhatsApp.` : '';
+        };
         inp.onchange = () => { add([...inp.files]); inp.value = ''; };
         drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
         drop.ondragleave = () => drop.classList.remove('over');
@@ -331,10 +415,10 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 
   function valid(st) {
     let ok = true, first = null;
-    (st.f || []).forEach(f => {
+    vf(st).forEach(f => {
       if (!f.req) return;
       const v = data[f.k];
-      const filled = f.type === 'file' ? (files[f.k] || []).length > 0 : f.type === 'many' ? (v || []).length > 0 : f.type === 'check' ? !!v : String(v || '').trim().length > 0;
+      const filled = f.type === 'file' ? (files[f.k] || []).length > 0 : (f.type === 'many' || f.type === 'cards') ? (v || []).length > 0 : f.type === 'check' ? !!v : String(v || '').trim().length > 0;
       if (!filled) { ok = false; const el = app.querySelector(`.f[data-k="${f.k}"]`); el.classList.add('err'); first = first || el; }
     });
     if (first) first.scrollIntoView({behavior:'smooth', block:'center'});
@@ -344,7 +428,7 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
   const show = v => Array.isArray(v) ? v.join(', ') : v === true ? 'Sí' : v;
   function summary() {
     return steps.filter(s => s.f).map(s => {
-      const rows = s.f.map(f => {
+      const rows = vf(s).map(f => {
         if (f.type === 'file') { const n = (files[f.k] || []).length; return n ? `<div class="it"><dt>${esc(f.l)}</dt><dd>${n} archivo${n > 1 ? 's' : ''}</dd></div>` : ''; }
         const v = show(data[f.k]);
         return v ? `<div class="it"><dt>${esc(f.l)}</dt><dd>${esc(v)}</dd></div>` : '';
@@ -354,10 +438,12 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
   }
 
   function render() {
+    steps = ALL.filter(st => on(st.when));
+    if (step >= steps.length) step = steps.length - 1;
     const st = steps[step];
     const pct = Math.round((step + 1) / steps.length * 100);
     const tips = st.tips ? `<div class="tips"><b>Consejos</b><ul>${st.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : '';
-    const body = st.review ? `<dl class="sum">${summary()}</dl><div class="f" data-k="_ok"><label class="check"><input type="checkbox" id="okChk"><span>Confirmo que la información es correcta.</span></label><p class="msg">Confirma para enviar.</p></div>` : tips + st.f.map(field).join('');
+    const body = st.review ? `<dl class="sum">${summary()}</dl><div class="f" data-k="_ok"><label class="check"><input type="checkbox" id="okChk"><span>Confirmo que la información es correcta.</span></label><p class="msg">Confirma para enviar.</p></div>` : tips + vf(st).map(field).join('');
     app.innerHTML = `<h1>${svc.ic} <span class="g">${esc(svc.n)}</span></h1><div class="prog"><div class="row"><b>${esc(st.t)}</b><span>Paso ${step + 1} de ${steps.length}</span></div><div class="bar"><i></i></div></div><form class="card" novalidate><p class="sub">${esc(st.s)}</p>${body}<div class="nav">${step ? '<button type="button" class="btn ghost" id="back">Atrás</button>' : ''}<button type="submit" class="btn main">${st.review ? 'Enviar' : 'Continuar'}</button></div></form>`;
     requestAnimationFrame(() => { const b = app.querySelector('.bar i'); if (b) b.style.width = pct + '%'; });
     bind(st);
@@ -374,7 +460,7 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 
   function texto(code) {
     const lines = ['Hola AI Creadores, envío mi formulario.', 'Servicio: ' + svc.n, 'Folio: ' + code, ''];
-    steps.filter(s => s.f).forEach(s => s.f.forEach(f => {
+    steps.filter(s => s.f).forEach(s => vf(s).forEach(f => {
       if (f.type === 'file') { const n = (files[f.k] || []).length; if (n) lines.push(`${f.l}: ${n} archivo(s), los adjunto en este chat`); return; }
       const v = show(data[f.k]); if (v) lines.push(`${f.l}: ${v}`);
     }));
@@ -394,6 +480,9 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
     } catch (e) { return file; }
   }
 
+  const mime = f => f.type || ({opus:'audio/ogg', ogg:'audio/ogg', m4a:'audio/mp4', mp3:'audio/mpeg', wav:'audio/wav', aac:'audio/aac', mp4:'video/mp4', mov:'video/quicktime', jpg:'image/jpeg', jpeg:'image/jpeg', png:'image/png', heic:'image/heic', pdf:'application/pdf'})[(f.name.split('.').pop() || '').toLowerCase()] || 'application/octet-stream';
+  // lo que llega al panel: cada paso con sus preguntas y respuestas, en el orden del formulario
+  const detalle = () => steps.filter(s => s.f).map(s => ({t:s.t, items:vf(s).map(f => f.type === 'file' ? ((files[f.k] || []).length ? {l:f.l, files:f.k} : null) : (show(data[f.k]) ? {l:f.l, k:f.k, v:show(data[f.k])} : null)).filter(Boolean)})).filter(s => s.items.length);
   async function sendFirebase(code) {
     const v = '10.12.2', base = 'https://www.gstatic.com/firebasejs/' + v + '/';
     const {initializeApp} = await import(base + 'firebase-app.js');
@@ -402,15 +491,16 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
     const fb = initializeApp(FIREBASE), db = getFirestore(fb), st = getStorage(fb);
     const archivos = {};
     for (const [k, list] of Object.entries(files)) {
+      if (!list.length || !allFields().some(f => f.k === k)) continue;
       archivos[k] = [];
       for (const [i, f0] of list.entries()) {
         const f = await shrink(f0);
         const r = ref(st, `solicitudes/${code}/${k}-${i + 1}-${f.name.replace(/[^\w.-]/g, '_')}`);
-        await uploadBytes(r, f, {contentType: f.type});
+        await uploadBytes(r, f, {contentType: mime(f)});
         archivos[k].push(r.fullPath);
       }
     }
-    await setDoc(doc(db, 'solicitudes', code), {folio: code, servicio: svcId, servicioNombre: svc.n, respuestas: data, resumen: texto(code), archivos, estado: 'nuevo', creado: serverTimestamp()});
+    await setDoc(doc(db, 'solicitudes', code), {folio: code, servicio: svcId, servicioNombre: svc.n, respuestas: Object.fromEntries(allFields().filter(f => f.type !== 'file' && data[f.k] !== undefined && data[f.k] !== '').map(f => [f.k, data[f.k]])), resumen: texto(code), detalle: detalle(), extras: data.extras || [], archivos, estado: 'nuevo', creado: serverTimestamp()});
   }
 
   async function send() {

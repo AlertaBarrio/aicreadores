@@ -56,6 +56,7 @@ main{min-width:0;padding:30px 36px 80px;max-width:1280px}
 .btn.sm{min-height:34px;padding:0 12px;font-size:13px;border-radius:10px}
 .btn.wa{color:#7ff0a6;border-color:rgba(63,208,106,.35)}
 .btn svg.i{width:17px;height:17px}
+.live .demo{display:none!important}
 .demo{display:flex;gap:10px;align-items:center;padding:10px 14px;margin-bottom:22px;border-radius:12px;background:rgba(251,179,21,.07);color:#f4d38a;font-size:13.5px}
 .demo svg.i{color:var(--warn)}
 
@@ -243,6 +244,57 @@ dialog.pal[open]{display:flex}
 .mhead img{width:34px;height:34px;border-radius:10px}
 .mhead b{font:800 14px Montserrat,sans-serif}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* solicitudes */
+.rq{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;padding:18px 4px;border-top:1px solid var(--line);cursor:pointer}
+.rq:first-child{border-top:0}
+.rq:hover .say b.cl{color:var(--cyan)}
+.say{font-size:15px;line-height:1.5;color:var(--ink2)}
+.say b{color:var(--ink);font-weight:650}
+.lede .ex{display:block;margin-top:6px;font-size:15px}
+.media .more{min-height:92px;width:92px;border-radius:12px;border:1px dashed var(--line2);background:none;color:var(--ink2);font-weight:650;cursor:pointer}
+.say .ex{display:block;margin-top:4px;font-size:13.5px;color:var(--mute)}
+.say .ex b{color:#ff8fe9;font-weight:600}
+.rq .meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--mute);font-size:13px;margin-top:8px}
+.rq .meta span{display:inline-flex;align-items:center;gap:5px}.rq .meta svg.i{width:14px;height:14px}
+.rq .side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right}
+.nx{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;color:var(--cyan)}
+.nx svg.i{width:14px;height:14px}
+.fresh{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(0,229,255,.15);display:inline-block;margin-right:6px;vertical-align:2px}
+@media(max-width:600px){.rq{grid-template-columns:40px minmax(0,1fr);gap:12px}.rq .side{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;text-align:left}}
+/* ficha de una solicitud */
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);background:none;border:0;font-weight:600;cursor:pointer;margin-bottom:14px;padding:6px 0}
+.back svg.i{transform:rotate(90deg)}
+.fhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.fhead .av{width:56px;height:56px;font-size:18px}
+.fhead h1{font:800 26px/1.15 Montserrat,sans-serif}
+.fhead p{color:var(--mute);font-size:14px;margin-top:2px}
+.fhead .st{margin-left:auto}
+.lede{font-size:17px;line-height:1.6;color:var(--ink2);margin-bottom:18px}.lede b{color:var(--ink)}
+.nextbox{border:1px solid rgba(0,229,255,.3);background:linear-gradient(135deg,rgba(0,229,255,.08),rgba(138,43,255,.06));border-radius:var(--r-lg);padding:20px;margin-bottom:16px}
+.nextbox h2{font:800 17px Montserrat,sans-serif;margin-bottom:4px}
+.nextbox p{color:var(--ink2);font-size:14px;margin-bottom:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.qt{list-style:none;display:grid;gap:8px;margin:6px 0 12px}
+.qt li{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink2)}
+.qt li.tot{border-top:1px solid var(--line);padding-top:10px;color:var(--ink);font-weight:700;font-size:15.5px}
+.qt .num{white-space:nowrap}
+.ans h3{font:700 13px Inter,sans-serif;letter-spacing:.2px;color:var(--cyan);margin:18px 0 8px}
+.ans h3:first-child{margin-top:0}
+.ans dl{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:8px 16px;font-size:14.5px}
+.ans dt{color:var(--mute)}.ans dd{white-space:pre-wrap;color:var(--ink)}
+@media(max-width:600px){.ans dl{grid-template-columns:1fr;gap:0}.ans dd{margin-bottom:10px}}
+.media{display:flex;flex-wrap:wrap;gap:8px}
+.media a.ph{display:block;width:92px;height:92px;border-radius:12px;overflow:hidden;background:var(--raise);border:1px solid var(--line)}
+.media a.ph img{width:100%;height:100%;object-fit:cover}
+.media audio{width:min(320px,100%);height:40px}
+.media video{width:min(260px,100%);border-radius:12px;background:#000}
+.media .fn{font-size:12.5px;color:var(--mute);padding:8px 10px;border:1px dashed var(--line2);border-radius:10px}
+.cp{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.cp .num{font-weight:650}
+dialog.wide{width:min(620px,94vw)}
+.msg{width:100%;min-height:220px;font:400 14.5px/1.5 Inter,sans-serif}
+.hintline{font-size:12.5px;color:var(--mute);margin-top:6px}
+.prices .setrow input{width:120px}
 /* acceso */
 .gate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;background:radial-gradient(900px 500px at 50% -10%,rgba(47,107,255,.22),transparent 60%),var(--bg)}
 .gate .card{width:min(400px,100%);text-align:center;padding:36px 28px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel)}
@@ -326,6 +378,7 @@ dialog.pal[open]{display:flex}
     sliders:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
     history:'<path d="M4 12a8 8 0 103-6.2"/><path d="M4 4v4h4"/><path d="M12 8v4l3 2"/>',
     target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>',
+    arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
     phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/>'
   };
   const I = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
@@ -336,7 +389,11 @@ dialog.pal[open]{display:flex}
     monthly: [ // ingresos de ejemplo por mes del año: [servicios, suscripciones AI Store]
       [0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[3200,0],[8900,0],[14600,2196]],
     requests: [
-      {id:'AIC-261206-K3P9', cliente:'María Fernández', whatsapp:'9999-0001', servicio:'song', fecha:'2026-12-06', estado:'Nuevo', monto:1200, notas:'Cumpleaños de su mamá, estilo bachata.'},
+      {id:'AIC-261206-K3P9', cliente:'María Fernández', whatsapp:'9999-0001', servicio:'song', fecha:'2026-12-06', estado:'Nuevo', monto:0, notas:'Ciudad: San Pedro Sula', origen:'formulario', nueva:true, entrega:'2026-12-20',
+        respuestas:{nombre:'María Fernández', whatsapp:'9999-0001', ciudad:'San Pedro Sula', ocasion:'Cumpleaños', para:'Mi mamá, Rosa Elena', de:'Sus hijos María y Daniel', historia:'Mi mamá crió sola a mis hermanos y a mí. Siempre canta mientras cocina y nos dice "con fe todo se puede". Cumple 60 años.', emocion:['Emoción hasta llorar','Fe'], genero:'Bachata', tempo:'Media', voz:'Voz de mujer', fecha:'2026-12-20'},
+        extras:['Portada diseñada','Video de su historia'],
+        detalle:[{t:'Tus datos', items:[{l:'Tu nombre', v:'María Fernández'}, {l:'Tu WhatsApp', v:'9999-0001'}, {l:'Ciudad', v:'San Pedro Sula'}]}, {t:'La canción', items:[{l:'Ocasión', v:'Cumpleaños'}, {l:'¿Para quién es?', v:'Mi mamá, Rosa Elena'}, {l:'¿De parte de quién?', v:'Sus hijos María y Daniel'}]}, {t:'La historia', items:[{l:'Cuéntanos la historia', v:'Mi mamá crió sola a mis hermanos y a mí. Siempre canta mientras cocina y nos dice "con fe todo se puede". Cumple 60 años.'}, {l:'¿Prefieres contarla con tu voz?', files:'nota'}]}, {t:'El estilo', items:[{l:'¿Qué debe sentir quien la escuche?', v:'Emoción hasta llorar, Fe'}, {l:'Ritmo', v:'Bachata'}, {l:'Velocidad', v:'Media'}, {l:'Voz', v:'Voz de mujer'}]}, {t:'Hazla más especial', items:[{l:'Elige los que quieras', v:'Portada diseñada, Video de su historia'}, {l:'¿Para cuándo lo necesitas?', v:'2026-12-20'}]}, {t:'La portada', items:[{l:'Foto para la portada', files:'fotoportada'}, {l:'Texto en la portada', v:'60 años de fe'}]}, {t:'Tu video', items:[{l:'Fotos para el video', files:'fotosvideo'}, {l:'Momentos que no pueden faltar', v:'Su graduación de enfermera, el día que nos llevó a la playa por primera vez.'}]}],
+        archivos:{nota:['solicitudes/demo/nota-1.ogg'], fotoportada:['solicitudes/demo/portada-1.jpg'], fotosvideo:Array.from({length:22}, (_, i) => `solicitudes/demo/foto-${i + 1}.jpg`)}},
       {id:'AIC-261205-QW21', cliente:'El Fogón de Tencha', whatsapp:'9999-0002', servicio:'video', fecha:'2026-12-05', estado:'Cotizado', monto:1800, notas:'Video de 30 s para promoción de baleadas.'},
       {id:'AIC-261204-ZX88', cliente:'Café Tres Neblinas', whatsapp:'9999-0003', servicio:'foto', fecha:'2026-12-04', estado:'En producción', monto:800, entrega:'2026-12-07', costo:60, notas:'10 fotos de bolsas de café.'},
       {id:'AIC-261203-LM45', cliente:'Pulpería El Guayabito', whatsapp:'9999-0004', servicio:'jingle', fecha:'2026-12-03', estado:'En revisión', monto:3500, entrega:'2026-12-09', costo:250, notas:'Jingle de punta, versiones 15 y 30 s.'},
@@ -374,11 +431,23 @@ dialog.pal[open]{display:flex}
     ]
   });
 
+  // Precios internos para la cotización sugerida (se ajustan en Control). [mínimo, máximo] en lempiras.
+  const PRECIOS = {
+    song:{base:[900, 1800], extras:{'Portada diseñada':[250, 400], 'Video con la letra y sus fotos':[600, 900], 'Video de su historia':[1500, 2500], 'Dedicatoria hablada':[150, 250], 'Versión instrumental':[150, 250], 'Entrega urgente':[300, 500]}},
+    jingle:{base:[2500, 4000], extras:{'Video para redes con el jingle':[800, 1200], 'Cuña de radio con locutor':[600, 1000], 'Versión instrumental':[300, 500], 'Entrega urgente':[500, 800]}},
+    video:{base:[1200, 1800], extras:{'Paquete mensual':[2600, 6200], 'Subtítulos':[100, 200], 'Música original de fondo':[400, 700], 'Versión en inglés':[500, 800], 'Entrega urgente':[400, 600]}},
+    logo:{base:[1200, 2500], extras:{'Manual de marca':[800, 1500], 'Tarjetas de presentación':[300, 500], 'Kit para redes':[500, 800], 'Logo animado':[600, 1000], 'Mockups':[300, 500]}},
+    foto:{base:[1000, 1600], extras:{'Fondos de temporada':[300, 600], 'Video corto del producto':[500, 900], 'Textos para publicar':[200, 400]}},
+    web:{base:[6000, 10000], extras:{'Tienda con pedidos por WhatsApp':[4000, 8000], 'Fotos de producto con IA':[1000, 1600], 'Textos escritos por nosotros':[800, 1500], 'Mantenimiento mensual':[500, 1000]}},
+    twin:{base:[4000, 8000], extras:{'Paquete de videos mensual':[3000, 6000], 'Versión en inglés':[800, 1200]}},
+    apps:{base:[20000, 50000], extras:{}}
+  };
   const blank = () => ({rate:RATE, year:+TODAY.slice(0, 4), monthly:Array.from({length:12}, () => [0, 0]), requests:[], stores:[], payments:[], pending:[], expenses:seed().expenses, inventory:[], log:[], importados:[]});
   var db;
   const prep = () => {
   if (LIVE) { db.importados = db.importados || []; db.archivo = db.archivo || {}; const y = +TODAY.slice(0, 4); if (db.year && db.year !== y) { db.archivo[db.year] = db.monthly; db.monthly = Array.from({length:12}, () => [0, 0]); } db.year = y; }
-  db.settings = Object.assign({meta:25000, whatsapp:'', formularios:true, registroTiendas:true, servicios:Object.fromEntries(Object.keys(SERVICES).map(k => [k, true]))}, db.settings || {});
+  db.settings = Object.assign({firma:'Edgar, de AI Creadores', anticipo:50, meta:25000, whatsapp:'', formularios:true, registroTiendas:true, servicios:Object.fromEntries(Object.keys(SERVICES).map(k => [k, true]))}, db.settings || {});
+  db.settings.precios = Object.assign(JSON.parse(JSON.stringify(PRECIOS)), db.settings.precios || {});
   db.clientOff = db.clientOff || {};
   db.log = db.log || (LIVE ? [] : [{t:'2026-12-05 16:20', m:'Pago de El Fogón de Tencha: L 799'}, {t:'2026-12-05 10:05', m:'Carlos Mejía: de En revisión a Entregado'}, {t:'2026-12-04 18:40', m:'Café Tres Neblinas: de Ganado a En producción'}]);
   db.requests.forEach(r => { if (r.costo == null) r.costo = 0; if (r.entrega == null) r.entrega = ''; });
@@ -408,7 +477,7 @@ dialog.pal[open]{display:flex}
   const fromForm = d => {
     const r = d.respuestas || {}, t = d.creado && d.creado.toDate ? d.creado.toDate() : new Date();
     const f = new Date(t - t.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-    return {id:d.folio, cliente:r.nombre || 'Sin nombre', whatsapp:r.whatsapp || '', servicio:d.servicio, fecha:f, estado:'Nuevo', monto:0, costo:0, entrega:r.fecha || '', notas:r.ciudad ? 'Ciudad: ' + r.ciudad : '', resumen:d.resumen || '', archivos:d.archivos || {}, origen:'formulario'};
+    return {id:d.folio, cliente:r.nombre || 'Sin nombre', whatsapp:r.whatsapp || '', servicio:d.servicio, fecha:f, estado:'Nuevo', monto:0, costo:0, entrega:r.fecha || '', notas:r.ciudad ? 'Ciudad: ' + r.ciudad : '', resumen:d.resumen || '', respuestas:r, detalle:d.detalle || [], extras:d.extras || [], archivos:d.archivos || {}, origen:'formulario', nueva:true};
   };
   function gate(html) { const g = $('#gate'); g.hidden = !html; g.innerHTML = html ? `<div class="card"><img src="img/logo.png" alt=""><h1>Panel de AI Creadores</h1>${html}</div>` : ''; }
   async function startLive() {
@@ -535,12 +604,13 @@ dialog.pal[open]{display:flex}
     {id:'historial', ic:'history', t:'Historial'}
   ];
   const TAB = ['resumen','solicitudes','tiendas','cobros'];
-  let view = (location.hash || '#resumen').slice(1);
+  let view = (location.hash || '#resumen').slice(1); if (view === 'ficha') view = 'solicitudes';
   const go = v => { view = v; history.replaceState(null, '', '#' + v); $('#sheet').classList.remove('open'); render(); scrollTo(0, 0); };
   function drawNav() {
-    $('#nav').innerHTML = VIEWS.map(v => { const n = v.n ? v.n() : 0; return `<button type="button" data-v="${v.id}" ${v.id === view ? 'aria-current="page"' : ''}>${I(v.ic)}<span>${v.t}</span>${n ? `<span class="badge">${n}</span>` : ''}</button>`; }).join('');
-    const inMore = !TAB.includes(view), moreN = VIEWS.filter(v => !TAB.includes(v.id) && v.n && v.n()).length;
-    $('#tabbar').innerHTML = TAB.map(id => { const v = VIEWS.find(x => x.id === id), n = v.n ? v.n() : 0; return `<button type="button" data-v="${id}" ${id === view ? 'aria-current="page"' : ''}>${I(v.ic)}${v.t}${n ? '<i class="dot"></i>' : ''}</button>`; }).join('') + `<button type="button" id="moreBtn" ${inMore ? 'aria-current="page"' : ''}>${I('more')}Más${moreN ? '<i class="dot"></i>' : ''}</button>`;
+    const cur = view === 'ficha' ? 'solicitudes' : view;
+    $('#nav').innerHTML = VIEWS.map(v => { const n = v.n ? v.n() : 0; return `<button type="button" data-v="${v.id}" ${v.id === cur ? 'aria-current="page"' : ''}>${I(v.ic)}<span>${v.t}</span>${n ? `<span class="badge">${n}</span>` : ''}</button>`; }).join('');
+    const inMore = !TAB.includes(cur), moreN = VIEWS.filter(v => !TAB.includes(v.id) && v.n && v.n()).length;
+    $('#tabbar').innerHTML = TAB.map(id => { const v = VIEWS.find(x => x.id === id), n = v.n ? v.n() : 0; return `<button type="button" data-v="${id}" ${id === cur ? 'aria-current="page"' : ''}>${I(v.ic)}${v.t}${n ? '<i class="dot"></i>' : ''}</button>`; }).join('') + `<button type="button" id="moreBtn" ${inMore ? 'aria-current="page"' : ''}>${I('more')}Más${moreN ? '<i class="dot"></i>' : ''}</button>`;
     $('#sheetIn').innerHTML = VIEWS.filter(v => !TAB.includes(v.id)).map(v => { const n = v.n ? v.n() : 0; return `<button type="button" data-v="${v.id}">${I(v.ic)}${v.t}${n ? `<span class="badge">${n}</span>` : ''}</button>`; }).join('');
     document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => go(b.dataset.v));
     $('#moreBtn').onclick = () => $('#sheet').classList.toggle('open');
@@ -583,13 +653,169 @@ dialog.pal[open]{display:flex}
     </div>`;
   };
 
+  // ===== Solicitudes, explicadas como personas =====
+  const A = (r, k) => (r.respuestas || {})[k];
+  const first = n => String(n || '').trim().split(/\s+/)[0] || '';
+  const lc = t => String(t || '').charAt(0).toLowerCase() + String(t || '').slice(1);
+  const pl = t => /^(mi|mis|su|sus|tu|tus|nuestr[oa]s?|el|la|los|las)\s/i.test(String(t || '')) ? lc(t) : String(t || '');
+  const kindOf = p => /\.(jpe?g|png|webp|gif|heic)$/i.test(p) ? 'foto' : /\.(ogg|opus|m4a|mp3|wav|aac)$/i.test(p) ? 'audio' : /\.(mp4|mov|webm|3gp)$/i.test(p) ? 'video' : 'doc';
+  const fileCount = r => { const c = {foto:0, audio:0, video:0, doc:0}; Object.values(r.archivos || {}).flat().forEach(p => c[kindOf(p)]++); return c; };
+  const fileLine = r => { const c = fileCount(r), parts = []; if (c.foto) parts.push(c.foto + (c.foto > 1 ? ' fotos' : ' foto')); if (c.video) parts.push(c.video + (c.video > 1 ? ' videos' : ' video')); if (c.audio) parts.push(c.audio + (c.audio > 1 ? ' notas de voz' : ' nota de voz')); if (c.doc) parts.push(c.doc + (c.doc > 1 ? ' documentos' : ' documento')); return parts.length ? 'Envió ' + parts.join(', ').replace(/, ([^,]*)$/, ' y $1') + '.' : ''; };
+  const frase = r => ({song:() => 'la canción para ' + (pl(A(r, 'para')) || 'tu ser querido'), jingle:() => 'el jingle de ' + (A(r, 'negocio') || 'tu negocio'), video:() => 'el video de ' + (A(r, 'negocio') || 'tu negocio'), logo:() => 'el logo de ' + (A(r, 'negocio') || 'tu negocio'), foto:() => 'las fotos de tus productos', web:() => 'la página web de ' + (A(r, 'negocio') || 'tu negocio'), twin:() => 'tu gemelo digital', apps:() => A(r, 'proyecto') ? 'el proyecto ' + A(r, 'proyecto') : 'tu proyecto'}[r.servicio] || (() => 'tu ' + lc(SERVICES[r.servicio])))();
+  const cut = (t, n = 110) => { t = String(t || ''); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t; };
+  function story(r, long) {
+    const n = `<b class="cl">${esc(r.cliente)}</b>`, x = k => esc(A(r, k) || '');
+    const join = a => a.filter(Boolean).join(', ');
+    let t = {
+      song:() => `${n} quiere una <b>canción</b> para <b>${esc(pl(A(r, 'para'))) || 'un ser querido'}</b>${A(r, 'ocasion') ? ` por su ${esc(lc(A(r, 'ocasion')))}` : ''}${A(r, 'de') ? `, de parte de ${esc(pl(String(A(r, 'de')).replace(/^de\s+/i, '')))}` : ''}. ${join([A(r, 'genero') && 'Ritmo ' + esc(lc(A(r, 'genero'))), A(r, 'voz') && esc(lc(A(r, 'voz'))), (A(r, 'emocion') || []).length && 'que transmita ' + esc(lc([].concat(A(r, 'emocion')).join(' y ')))])}.`,
+      jingle:() => `${n} quiere un <b>jingle</b> para <b>${x('negocio') || 'su negocio'}</b>${A(r, 'estilo') ? ` en ritmo ${esc(lc(A(r, 'estilo')))}` : ''}${(A(r, 'usos') || []).length ? `, para ${esc(lc([].concat(A(r, 'usos')).join(', ')))}` : ''}.`,
+      video:() => `${n} quiere un <b>video con avatar</b> para <b>${x('negocio') || 'su negocio'}</b>${A(r, 'promo') ? `: ${esc(cut(A(r, 'promo'), long ? 400 : 90))}` : ''}.${A(r, 'presentador') ? ` Presentador: ${x('presentador')}.` : ''}`,
+      logo:() => `${n} quiere un <b>logo</b> para <b>${x('negocio') || 'su negocio'}</b>${A(r, 'giro') ? `, ${esc(cut(lc(A(r, 'giro')), long ? 300 : 70))}` : ''}${(A(r, 'valores') || []).length ? `. Debe transmitir ${esc(lc([].concat(A(r, 'valores')).join(', ')))}` : ''}.`,
+      foto:() => `${n} quiere <b>fotos de producto</b> para <b>${x('cantidad') || 'sus'} productos</b>${A(r, 'productos') ? `: ${esc(cut(A(r, 'productos'), long ? 300 : 70))}` : ''}.`,
+      web:() => `${n} quiere una <b>página web</b> para <b>${x('negocio') || 'su negocio'}</b>${A(r, 'vende') ? `: ${esc(cut(A(r, 'vende'), long ? 300 : 70))}` : ''}.`,
+      twin:() => `${n} quiere un <b>gemelo digital</b> de <b>${x('gemelo') || 'sí mismo'}</b>${A(r, 'uso') ? ` para ${esc(cut(lc(A(r, 'uso')), long ? 300 : 70))}` : ''}.`,
+      apps:() => `${n} quiere desarrollar <b>${x('proyecto') || 'una app'}</b>${A(r, 'descripcion') ? `: ${esc(cut(A(r, 'descripcion'), long ? 400 : 80))}` : ''}.${A(r, 'presupuesto') ? ` Presupuesto: ${x('presupuesto')}.` : ''}`
+    }[r.servicio];
+    const ART = {song:'una canción personalizada', jingle:'un jingle', video:'un video con avatar', logo:'un logo', foto:'fotos de producto', web:'una página web', twin:'un gemelo digital', apps:'una app a la medida'};
+    t = r.respuestas && t ? t() : `${n} quiere <b>${ART[r.servicio] || esc(lc(SERVICES[r.servicio]))}</b>.${r.notas ? ' ' + esc(r.notas) : ''}`;
+    const ex = (r.extras || []).length ? `Pidió además: <b>${esc((r.extras || []).join(', '))}</b>. ` : '';
+    const fl = fileLine(r);
+    return t + (ex || fl ? `<span class="ex">${ex}${esc(fl)}</span>` : '');
+  }
+  function quote(r) {
+    const pr = db.settings.precios[r.servicio] || {base:[0, 0], extras:{}};
+    const items = [{l:SERVICES[r.servicio], lo:pr.base[0], hi:pr.base[1]}];
+    (r.extras || []).forEach(e => { const v = pr.extras[e]; items.push({l:e, lo:v ? v[0] : 0, hi:v ? v[1] : 0, nd:!v}); });
+    if (r.servicio === 'foto') { const m = {'6 a 10':2, '11 a 20':3.5, 'Más de 20':5}[A(r, 'cantidad')]; if (m) { items[0].lo = Math.round(items[0].lo * m / 50) * 50; items[0].hi = Math.round(items[0].hi * m / 50) * 50; items[0].l += ` (${A(r, 'cantidad')} productos)`; } }
+    const lo = items.reduce((a, i) => a + i.lo, 0), hi = items.reduce((a, i) => a + i.hi, 0);
+    return {items, lo, hi, mid:Math.round((lo + hi) / 2 / 50) * 50};
+  }
+  const NEXT = {
+    'Nuevo':{t:'Revísala y envía la cotización', d:'Lee lo que pidió y mándale el precio por WhatsApp. Si falta algo, pregúntale primero.', a:[['cotizar', 'Cotizar', 'main'], ['info', 'Pedir más información'], ['perder', 'Descartar']]},
+    'Cotizado':{t:'Espera el anticipo', d:'Ya tiene el precio. Cuando pague el anticipo, márcala como ganada para empezar.', a:[['ganar', 'Recibí el anticipo', 'main'], ['recordar', 'Recordarle'], ['cotizar', 'Cambiar precio'], ['perder', 'No la aceptó']]},
+    'Ganado':{t:'Empieza la producción', d:'El cliente ya pagó el anticipo. Ponla en producción cuando empieces a trabajar.', a:[['producir', 'Empezar producción', 'main'], ['confirmar', 'Confirmarle el pago']]},
+    'En producción':{t:'Envíale la primera versión', d:'Cuando tengas el avance, mándaselo para que lo revise.', a:[['revision', 'Enviar para revisión', 'main']]},
+    'En revisión':{t:'Espera sus comentarios', d:'Si pide cambios, vuelve a producción. Si la aprueba, entrégala y cobra el saldo.', a:[['entregar', 'Aprobada: entregar y cobrar', 'main'], ['producir', 'Pidió cambios']]},
+    'Entregado':{t:'Proyecto terminado', d:'Pídele una reseña o una recomendación: es tu mejor publicidad.', a:[['resena', 'Pedir reseña', 'main']]},
+    'Perdido':{t:'Solicitud descartada', d:'Puedes reabrirla si el cliente vuelve a escribir.', a:[['reabrir', 'Reabrir', 'main']]}
+  };
+  const longDay = d => { if (!d) return ''; const [y, m, dd] = d.split('-').map(Number); return `${dd} de ${MONTHS_L[m - 1]}`; };
+  const plusDays = n => { const d = new Date(Date.parse(TODAY) + n * 864e5); return d.toISOString().slice(0, 10); };
+  const DIAS = {song:3, jingle:5, video:3, logo:5, foto:3, web:15, twin:7, apps:30};
+  function msgFor(kind, r, o = {}) {
+    const N = first(r.cliente), F = db.settings.firma, fr = frase(r);
+    switch (kind) {
+      case 'cotizar': {
+        const ex = (r.extras || []).map(e => `• ${e}`).join('\n');
+        return `Hola ${N}, soy ${F}.\n\nYa revisé tu solicitud ${r.id}: ${fr}. ¡Nos encanta la idea!\n\nTu propuesta incluye:\n• ${SERVICES[r.servicio]}${ex ? '\n' + ex : ''}\n\nInversión total: ${L(o.precio)}\nPara empezar pedimos el ${o.pct} % (${L(o.anticipo)}) y el resto al entregar.\nEntrega: ${longDay(o.entrega)}.\n\n¿Te parece si empezamos?`;
+      }
+      case 'info': return `Hola ${N}, soy ${F}. Recibimos tu solicitud ${r.id}: ${fr}.\n\nPara que quede perfecta, ¿me ayudas con esto?\n• `;
+      case 'recordar': return `Hola ${N}, ¿pudiste ver la propuesta para ${fr}? Si tienes dudas o quieres ajustar algo, aquí estoy.${r.entrega ? ` Si confirmas hoy, la tenemos lista para el ${longDay(r.entrega)}.` : ''}`;
+      case 'confirmar': return `¡Gracias, ${N}! Recibimos tu anticipo${r.anticipo ? ' de ' + L(r.anticipo) : ''}. Ya empezamos con ${fr}; te escribo cuando tenga la primera versión.`;
+      case 'revision': return `Hola ${N}, ¡ya está lista la primera versión de ${fr}! Te la envío para que la revises. Si quieres algún cambio, dímelo con confianza.`;
+      case 'entregar': return `¡Listo, ${N}! Aquí tienes la versión final de ${fr}.${o.saldo ? ` El saldo pendiente es de ${L(o.saldo)}.` : ''} Gracias por confiar en AI Creadores.`;
+      case 'resena': return `Hola ${N}, ¿qué tal te pareció ${fr}? Si te gustó, ¿nos regalas una reseña o nos recomiendas con alguien? Nos ayuda muchísimo. ¡Gracias!`;
+    }
+    return `Hola ${N}, `;
+  }
+  const openWA = (r, text) => { if (!r.whatsapp) return toast('Esta solicitud no tiene WhatsApp'); window.open(wa(r.whatsapp, text), '_blank', 'noopener'); };
+  function composer(r, kind, title, after) {
+    dlg.className = 'wide';
+    dlg.innerHTML = `<form method="dialog"><div class="dh">${av(r.cliente)}<div><h2>${title}</h2><span style="color:var(--mute);font-size:13px">Para ${esc(r.cliente)}, ${esc(r.whatsapp || 'sin WhatsApp')}</span></div></div><div class="fld"><label for="d_msg">Mensaje</label><textarea id="d_msg" class="msg">${esc(msgFor(kind, r))}</textarea><p class="hintline">Puedes editarlo antes de enviarlo. Se abre WhatsApp con el mensaje listo.</p></div><div class="dacts"><button class="btn" value="cancel" formnovalidate>Cancelar</button><button class="btn main" value="ok">${I('chat')}Abrir WhatsApp</button></div></form>`;
+    dlg.showModal();
+    dlg.querySelector('form').onsubmit = e => { if (!e.submitter || e.submitter.value !== 'ok') return; openWA(r, $('#d_msg').value); if (after) after(); save(); render(); };
+  }
+  function setState(r, st, note) { const prev = r.estado; r.estado = st; r.nueva = false; log(note || `${r.cliente}: de ${prev} a ${st}`); }
+  const addIncome = (fecha, cliente, concepto, metodo, monto) => { db.payments.push({fecha, cliente, concepto, metodo, monto}); if (fecha.slice(0, 7) === TODAY.slice(0, 7)) db.monthly[monthIdx][0] += monto; };
+  const METODOS = ['Transferencia','Depósito','Efectivo','Enlace de pago','Tigo Money'];
+  function act(kind, r) {
+    if (kind === 'cotizar') {
+      const q = quote(r), pct = db.settings.anticipo, precio = r.monto || q.mid, ent = r.entrega || plusDays(DIAS[r.servicio] || 5);
+      dlg.className = 'wide';
+      dlg.innerHTML = `<form method="dialog"><div class="dh">${av(r.cliente)}<div><h2>Cotizar</h2><span style="color:var(--mute);font-size:13px">${esc(SERVICES[r.servicio])} para ${esc(r.cliente)}</span></div></div>
+        <p style="font-size:13px;color:var(--mute);margin-bottom:4px">Sugerido según lo que pidió</p>
+        <ul class="qt">${q.items.map(i => `<li><span>${esc(i.l)}</span><span class="num">${i.nd ? 'Sin precio en Control' : L(i.lo) + ' a ' + L(i.hi)}</span></li>`).join('')}<li class="tot"><span>Rango</span><span class="num">${L(q.lo)} a ${L(q.hi)}</span></li></ul>
+        <div class="two"><div class="fld"><label for="d_precio">Precio final (L)</label><input id="d_precio" type="number" min="0" step="50" value="${precio}" required></div><div class="fld"><label for="d_pct">Anticipo (%)</label><input id="d_pct" type="number" min="0" max="100" step="5" value="${pct}"></div></div>
+        <div class="two"><div class="fld"><label for="d_ent">Fecha de entrega</label><input id="d_ent" type="date" value="${ent}"></div><div class="fld"><label>Anticipo a cobrar</label><input id="d_ant" disabled></div></div>
+        <div class="fld"><label for="d_msg">Mensaje para el cliente</label><textarea id="d_msg" class="msg"></textarea><p class="hintline">Se actualiza al cambiar el precio. Puedes editarlo antes de enviarlo.</p></div>
+        <div class="dacts"><button class="btn" value="cancel" formnovalidate>Cancelar</button><button class="btn" value="save">Solo guardar</button><button class="btn main" value="ok">${I('chat')}Guardar y enviar</button></div></form>`;
+      dlg.showModal();
+      let edited = false;
+      const vals = () => { const precio = +$('#d_precio').value || 0, p = +$('#d_pct').value || 0; return {precio, pct:p, anticipo:Math.round(precio * p / 100 / 10) * 10, entrega:$('#d_ent').value}; };
+      const upd = () => { const v = vals(); $('#d_ant').value = L(v.anticipo); if (!edited) $('#d_msg').value = msgFor('cotizar', r, v); };
+      ['#d_precio', '#d_pct', '#d_ent'].forEach(k => $(k).oninput = upd); $('#d_msg').oninput = () => edited = true; upd();
+      dlg.querySelector('form').onsubmit = e => {
+        if (!e.submitter || e.submitter.value === 'cancel') return;
+        const v = vals(); r.monto = v.precio; r.anticipo = v.anticipo; r.entrega = v.entrega;
+        if (r.estado === 'Nuevo' || r.estado === 'Cotizado') setState(r, 'Cotizado', `Cotizaste a ${r.cliente}: ${L(v.precio)}`); else log(`Nuevo precio para ${r.cliente}: ${L(v.precio)}`);
+        if (e.submitter.value === 'ok') openWA(r, $('#d_msg').value);
+        save(); render(); toast('Cotización guardada');
+      };
+      return;
+    }
+    if (kind === 'ganar') {
+      dlg.className = '';
+      dlg.innerHTML = `<form method="dialog"><div class="dh">${av(r.cliente)}<div><h2>Anticipo recibido</h2><span style="color:var(--mute);font-size:13px">${esc(SERVICES[r.servicio])}, total ${L(r.monto)}</span></div></div><div class="two"><div class="fld"><label for="d_a">Monto recibido (L)</label><input id="d_a" type="number" min="0" value="${r.anticipo || Math.round(r.monto / 2)}"></div><div class="fld"><label for="d_m">Cómo pagó</label><select id="d_m">${METODOS.map(m => `<option>${m}</option>`).join('')}</select></div></div><p class="hintline">Se anota en Cobros y el saldo queda pendiente para la fecha de entrega.</p><div class="dacts"><button class="btn" value="cancel" formnovalidate>Cancelar</button><button class="btn main" value="ok">Guardar</button></div></form>`;
+      dlg.showModal();
+      dlg.querySelector('form').onsubmit = e => { if (!e.submitter || e.submitter.value !== 'ok') return; const a = +$('#d_a').value || 0; r.anticipo = a; r.pagado = a; if (a) addIncome(TODAY, r.cliente, 'Anticipo ' + lc(SERVICES[r.servicio]), $('#d_m').value, a); const saldo = r.monto - a; db.pending = db.pending.filter(p => p.folio !== r.id); if (saldo > 0) db.pending.push({cliente:r.cliente, concepto:'Saldo ' + lc(SERVICES[r.servicio]), monto:saldo, vence:r.entrega || TODAY, folio:r.id}); setState(r, 'Ganado', `${r.cliente} pagó el anticipo: ${L(a)}`); save(); render(); toast('Anticipo registrado'); composer(r, 'confirmar', 'Confirmarle el pago'); };
+      return;
+    }
+    if (kind === 'entregar') {
+      const saldo = Math.max(0, (r.monto || 0) - (r.pagado || 0));
+      dlg.className = '';
+      dlg.innerHTML = `<form method="dialog"><div class="dh">${av(r.cliente)}<div><h2>Entregar</h2><span style="color:var(--mute);font-size:13px">Saldo pendiente: ${L(saldo)}</span></div></div>${saldo ? `<div class="two"><div class="fld"><label for="d_s">Saldo cobrado (L)</label><input id="d_s" type="number" min="0" value="${saldo}"></div><div class="fld"><label for="d_m">Cómo pagó</label><select id="d_m">${METODOS.map(m => `<option>${m}</option>`).join('')}</select></div></div><p class="hintline">Si todavía no te paga, pon 0 y queda en Por cobrar.</p>` : '<p class="hintline">Este proyecto ya está pagado completo.</p>'}<div class="dacts"><button class="btn" value="cancel" formnovalidate>Cancelar</button><button class="btn main" value="ok">Marcar entregado</button></div></form>`;
+      dlg.showModal();
+      dlg.querySelector('form').onsubmit = e => { if (!e.submitter || e.submitter.value !== 'ok') return; const c = saldo ? (+$('#d_s').value || 0) : 0; if (c) { addIncome(TODAY, r.cliente, 'Saldo ' + lc(SERVICES[r.servicio]), $('#d_m').value, c); r.pagado = (r.pagado || 0) + c; const p = db.pending.find(p => p.folio === r.id); if (p) { p.monto -= c; if (p.monto <= 0) db.pending = db.pending.filter(x => x !== p); } } setState(r, 'Entregado', `Entregaste a ${r.cliente}${c ? ' y cobraste ' + L(c) : ''}`); save(); render(); toast('Proyecto entregado'); composer(r, 'entregar', 'Mensaje de entrega'); };
+      return;
+    }
+    if (kind === 'perder') {
+      dlg.className = '';
+      dlg.innerHTML = `<form method="dialog"><div class="dh">${av(r.cliente)}<div><h2>Descartar solicitud</h2></div></div><div class="fld"><label for="d_p">Motivo</label><select id="d_p">${['Le pareció caro','No respondió','Lo hizo con otro','Ya no lo necesita','No es un cliente real','Otro'].map(m => `<option>${m}</option>`).join('')}</select></div><p class="hintline">El motivo te ayuda a ver por qué se pierden ventas.</p><div class="dacts"><button class="btn" value="cancel" formnovalidate>Cancelar</button><button class="btn main" value="ok">Descartar</button></div></form>`;
+      dlg.showModal();
+      dlg.querySelector('form').onsubmit = e => { if (!e.submitter || e.submitter.value !== 'ok') return; r.motivo = $('#d_p').value; db.pending = db.pending.filter(p => p.folio !== r.id); setState(r, 'Perdido', `${r.cliente}: descartada (${r.motivo})`); save(); render(); toast('Solicitud descartada'); };
+      return;
+    }
+    if (kind === 'producir') { setState(r, 'En producción'); save(); render(); return toast('En producción'); }
+    if (kind === 'reabrir') { setState(r, r.monto ? 'Cotizado' : 'Nuevo'); r.motivo = ''; save(); render(); return toast('Solicitud reabierta'); }
+    if (kind === 'revision') return composer(r, 'revision', 'Enviar para revisión', () => setState(r, 'En revisión'));
+    const T = {info:'Pedir más información', recordar:'Recordarle la propuesta', confirmar:'Confirmarle el pago', resena:'Pedir reseña'};
+    composer(r, kind, T[kind] || 'Mensaje', () => log(`Mensaje a ${r.cliente}: ${(T[kind] || 'mensaje').toLowerCase()}`));
+  }
+  const fid = id => { R.fid = id; const r = db.requests.find(x => x.id === id); if (r && r.nueva) { r.nueva = false; save(); } go('ficha'); };
+
+  R.ficha = () => {
+    const r = db.requests.find(x => x.id === R.fid);
+    if (!r) { view = 'solicitudes'; return R.solicitudes(); }
+    const nx = NEXT[r.estado] || NEXT['Nuevo'], q = quote(r);
+    const files = k => { const list = (r.archivos || {})[k] || []; return `<div class="media" data-media>${list.map((p, i) => { const kd = kindOf(p); return kd === 'foto' ? `<a class="ph" data-path="${esc(p)}" target="_blank" rel="noopener" aria-label="Abrir foto"></a>` : kd === 'audio' ? `<audio controls preload="none" data-path="${esc(p)}"></audio>` : kd === 'video' ? `<video controls preload="metadata" data-path="${esc(p)}"></video>` : `<a class="fn" data-path="${esc(p)}" target="_blank" rel="noopener">${esc(p.split('/').pop())}</a>`; }).map((h, i) => i >= 12 ? h.replace(/^<(\w+)/, '<$1 hidden') : h).join('')}${list.length > 12 ? `<button type="button" class="more" data-showall>Ver las ${list.length}</button>` : ''}</div>`; };
+    const det = (r.detalle || []).filter(s => s.t !== 'Tus datos');
+    const answers = det.length ? det.map(s => `<h3>${esc(s.t)}</h3><dl>${s.items.map(i => `<dt>${esc(i.l === 'Elige los que quieras' ? 'Extras' : i.l)}</dt><dd>${i.files ? files(i.files) : esc(/^\d{4}-\d\d-\d\d$/.test(i.v) ? longDay(i.v) : i.v)}</dd>`).join('')}</dl>`).join('') : `<dl><dt>Notas</dt><dd>${esc(r.notas || 'Sin detalles. Se registró a mano.')}</dd></dl>`;
+    const extraCols = A(r, 'correo') || A(r, 'ciudad');
+    return `<div class="mhead"><img src="img/logo.png" alt=""><b>AI Creadores</b></div>
+    <button type="button" class="back" data-go="solicitudes">${I('dn')}Solicitudes</button>
+    <div class="fhead">${av(r.cliente)}<div><h1>${esc(r.cliente)}</h1><p>${esc(SERVICES[r.servicio])} · ${esc(r.id)} · llegó el ${longDay(r.fecha)}</p></div>${chip(r.estado)}</div>
+    <p class="lede">${story(r, true)}</p>
+    <div class="cols">
+      <div>
+        <section class="nextbox"><h2>${nx.t}</h2><p>${nx.d}</p><div class="acts">${nx.a.map(([k, t, c]) => `<button type="button" class="btn ${c || ''}" data-act="${k}">${t}</button>`).join('')}</div></section>
+        <section class="panel ans"><header style="margin-bottom:14px"><div><h2>Lo que nos pidió</h2><p class="sub">Sus respuestas en el formulario</p></div></header>${answers}</section>
+      </div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <section class="panel"><header><div><h2>Contacto</h2></div></header><div class="cp"><span class="num">${esc(r.whatsapp || 'Sin WhatsApp')}</span>${r.whatsapp ? `<a class="btn sm wa" target="_blank" rel="noopener" href="${wa(r.whatsapp)}">${I('chat')}WhatsApp</a><button type="button" class="btn sm" data-copy="${esc(r.whatsapp)}">Copiar</button>` : ''}</div>${extraCols ? `<p style="color:var(--mute);font-size:13.5px;margin-top:10px">${esc([A(r, 'correo'), A(r, 'ciudad')].filter(Boolean).join(' · '))}</p>` : ''}${r.entrega ? `<p style="font-size:13.5px;margin-top:10px">${I('calendar')} Entrega: <b>${longDay(r.entrega)}</b> ${dueTxtSafe(r)}</p>` : ''}</section>
+        <section class="panel"><header><div><h2>${r.monto ? 'Precio acordado' : 'Precio sugerido'}</h2><p class="sub">${r.monto ? `Pagado ${L(r.pagado || 0)} de ${L(r.monto)}` : 'Según lo que pidió. Ajusta los precios en Control.'}</p></div></header><ul class="qt">${q.items.map(i => `<li><span>${esc(i.l)}</span><span class="num">${i.nd ? '—' : L(i.lo) + ' a ' + L(i.hi)}</span></li>`).join('')}<li class="tot"><span>${r.monto ? 'Cotizado' : 'Rango'}</span><span class="num">${r.monto ? L(r.monto) : L(q.lo) + ' a ' + L(q.hi)}</span></li></ul>${r.motivo ? `<p class="hintline">Motivo de descarte: ${esc(r.motivo)}</p>` : ''}</section>
+        <section class="panel"><header><div><h2>Datos internos</h2><p class="sub">Costo, fechas y notas que el cliente no ve</p></div></header><button type="button" class="btn" data-act="interno">${I('pen')}Editar</button></section>
+      </div>
+    </div>`;
+  };
+  const dueTxtSafe = r => { const d = daysTo(r.entrega); return r.estado === 'Entregado' || r.estado === 'Perdido' ? '' : d < 0 ? '<span class="st crit">Atrasado</span>' : d === 0 ? '<span class="st warn">Hoy</span>' : d <= 2 ? `<span class="st warn">En ${d} d</span>` : ''; };
+
   R.solicitudes = () => {
     const q = QS.solicitudes || '', est = R.e || 'Todas';
     const groups = {'Todas':null, 'Nuevas':['Nuevo'], 'Cotizadas':['Cotizado'], 'Ganadas':WON, 'Perdidas':['Perdido']};
-    const rows = db.requests.filter(r => (!groups[est] || groups[est].includes(r.estado)) && match(r.cliente + ' ' + r.id + ' ' + r.notas + ' ' + SERVICES[r.servicio] + ' ' + r.whatsapp, q)).sort((a, b) => q ? match(b.cliente + ' ' + r0(b), q) - match(a.cliente + ' ' + r0(a), q) : 0);
-    return head('Solicitudes', 'Lo que llega por los formularios y WhatsApp.', `<button class="btn" data-csv="requests">${I('down')}CSV</button><button class="btn main" id="newReq">${I('plus')}Nueva</button>`) + `
+    const rows = db.requests.filter(r => (!groups[est] || groups[est].includes(r.estado)) && match(r.cliente + ' ' + r.id + ' ' + r.notas + ' ' + SERVICES[r.servicio] + ' ' + r.whatsapp + ' ' + Object.values(r.respuestas || {}).flat().join(' ') + ' ' + (r.extras || []).join(' '), q)).sort((a, b) => q ? match(b.cliente + ' ' + r0(b), q) - match(a.cliente + ' ' + r0(a), q) : 0);
+    return head('Solicitudes', 'Cada pedido explicado en una frase. Tócalo para ver todo y decidir qué hacer.', `<button class="btn" data-csv="requests">${I('down')}CSV</button><button class="btn main" id="newReq">${I('plus')}Nueva</button>`) + `
     <section class="panel"><div class="filters">${searchBar('solicitudes', 'Buscar cliente, folio, servicio o teléfono')}<div class="pills">${Object.keys(groups).map(g => `<button type="button" class="pill" data-g="${g}" aria-pressed="${g === est}">${g}</button>`).join('')}</div></div>
-    <p class="count">${rows.length} ${rows.length === 1 ? 'solicitud' : 'solicitudes'}</p><ul class="list">${rows.map(r => `<li class="row click" data-id="${r.id}" tabindex="0">${av(r.cliente)}<div class="who"><b>${hl(r.cliente, q)}</b><div class="meta"><span>${I(SVC_IC[r.servicio])}${SERVICES[r.servicio]}</span><span>${I('calendar')}${day(r.fecha)}</span></div></div><div class="side"><span class="amt">${L(r.monto)}</span>${chip(r.estado)}</div></li>`).join('') || `<li>${empty('Sin resultados', 'Prueba con otro nombre o quita el filtro.')}</li>`}</ul></section>`;
+    <p class="count">${rows.length} ${rows.length === 1 ? 'solicitud' : 'solicitudes'}</p><ul class="list">${rows.map(r => { const qq = quote(r); return `<li class="rq" data-id="${r.id}" tabindex="0" role="button">${av(r.cliente)}<div><p class="say">${r.nueva ? '<i class="fresh" aria-label="Nueva"></i>' : ''}${q ? story(r).replace(esc(r.cliente), hl(r.cliente, q)) : story(r)}</p><div class="meta"><span>${I(SVC_IC[r.servicio])}${SERVICES[r.servicio]}</span>${r.whatsapp ? `<span>${I('chat')}${esc(r.whatsapp)}</span>` : ''}<span>${I('calendar')}Llegó ${day(r.fecha)}</span>${r.entrega && !['Entregado','Perdido'].includes(r.estado) ? `<span>${I('clock')}Para el ${day(r.entrega)}</span>` : ''}</div></div><div class="side">${chip(r.estado)}<span class="amt">${r.monto ? L(r.monto) : `<span style="color:var(--mute);font-weight:500;font-size:13px">Sugerido ${L(qq.lo)}–${L(qq.hi).slice(2)}</span>`}</span><span class="nx">${(NEXT[r.estado] || {}).a ? (NEXT[r.estado].a[0][1]) : ''}${I('arrow')}</span></div></li>`; }).join('') || `<li>${empty('Sin resultados', 'Prueba con otro nombre o quita el filtro.')}</li>`}</ul></section>`;
   };
 
   R.proyectos = () => {
@@ -657,6 +883,11 @@ dialog.pal[open]{display:flex}
           <div class="setrow"><div class="av ic">${I('inbox')}</div><div><b>Formularios abiertos</b><span class="d">Los clientes pueden enviar solicitudes</span></div>${sw(st.formularios, 'data-set="formularios"', '')}</div>
           <div class="setrow"><div class="av ic">${I('store')}</div><div><b>Registro de tiendas</b><span class="d">Nuevos negocios pueden pedir su tienda</span></div>${sw(st.registroTiendas, 'data-set="registroTiendas"', '')}</div>
         </section>
+        <section class="panel"><header><div><h2>Precios para cotizar</h2><p class="sub">Solo los ves tú. Arman la cotización sugerida de cada solicitud.</p></div></header>${Object.entries(SERVICES).map(([k, n]) => { const pr = st.precios[k]; return `<div class="setrow">${svcAv(k)}<div><b>${n}</b><span class="d">${L(pr.base[0])} a ${L(pr.base[1])} · ${Object.keys(pr.extras).length} extras</span></div><button type="button" class="btn sm" data-price="${k}">Editar</button></div>`; }).join('')}</section>
+        <section class="panel"><header><div><h2>Mensajes a clientes</h2><p class="sub">Cómo firmas y cuánto pides de anticipo</p></div></header>
+          <div class="setrow"><div class="av ic">${I('chat')}</div><div><b>Firma</b><span class="d">Ej. Edgar, de AI Creadores</span></div><input type="text" data-text="firma" value="${esc(st.firma)}" aria-label="Firma" style="width:200px"></div>
+          <div class="setrow"><div class="av ic">${I('wallet')}</div><div><b>Anticipo</b><span class="d">Porcentaje para empezar</span></div><input type="number" min="0" max="100" step="5" data-num="anticipo" value="${st.anticipo}" aria-label="Anticipo"></div>
+        </section>
         <section class="panel"><header><div><h2>Datos del negocio</h2><p class="sub">Se usan en todo el panel</p></div></header>
           <div class="setrow"><div class="av ic">${I('target')}</div><div><b>Meta mensual</b><span class="d">En lempiras</span></div><input type="number" data-num="meta" value="${st.meta}" aria-label="Meta mensual"></div>
           <div class="setrow"><div class="av ic">${I('wallet')}</div><div><b>Tipo de cambio</b><span class="d">Lempiras por dólar</span></div><input type="number" step="0.01" data-rate value="${db.rate}" aria-label="Tipo de cambio"></div>
@@ -672,13 +903,16 @@ dialog.pal[open]{display:flex}
   // diálogos
   const dlg = $('#dlg');
   function form(title, fields, onSave, done = 'Guardado') {
+    dlg.className = '';
     dlg.innerHTML = `<form method="dialog"><div class="dh"><h2>${title}</h2></div>${fields.map(f => `<div class="fld"><label for="d_${f.k}">${f.l}</label>${f.o ? `<select id="d_${f.k}">${f.o.map(o => `<option ${o === f.v ? 'selected' : ''}>${o}</option>`).join('')}</select>` : f.area ? `<textarea id="d_${f.k}">${esc(f.v || '')}</textarea>` : `<input id="d_${f.k}" type="${f.t || 'text'}" value="${esc(f.v ?? '')}" ${f.req ? 'required' : ''}>`}</div>`).join('')}<div class="dacts"><button class="btn" value="cancel" formnovalidate>Cancelar</button><button class="btn main" value="ok">Guardar</button></div></form>`;
     dlg.showModal();
     dlg.querySelector('form').onsubmit = e => { if (e.submitter && e.submitter.value === 'cancel') return; const v = {}; fields.forEach(f => { const el = $('#d_' + f.k); v[f.k] = f.t === 'number' ? +el.value : el.value; }); onSave(v); save(); render(); toast(done); };
   }
-  function reqDetail(id) {
+  function reqDetail(id) { fid(id); }
+  function editReq(id) {
     const r = db.requests.find(x => x.id === id);
-    dlg.innerHTML = `<form method="dialog"><div class="dh">${av(r.cliente)}<div><h2>${esc(r.cliente)}</h2><span style="color:var(--mute);font-size:13px">${esc(r.id)}</span></div></div><dl class="det"><dt>Servicio</dt><dd>${SERVICES[r.servicio]}</dd><dt>Recibida</dt><dd>${day(r.fecha)}</dd><dt>WhatsApp</dt><dd>${esc(r.whatsapp)}</dd><dt>Notas</dt><dd>${esc(r.notas)}</dd>${r.resumen ? `<dt>Formulario</dt><dd>${esc(r.resumen.split('\n').slice(4).join('\n'))}</dd>` : ''}${r.archivos && Object.values(r.archivos).flat().length ? `<dt>Archivos</dt><dd><div class="files" id="dfiles">${Object.values(r.archivos).flat().map(p => `<a data-path="${esc(p)}" target="_blank" rel="noopener">${esc(p.split('/').pop())}</a>`).join('')}</div></dd>` : ''}</dl><div class="two"><div class="fld"><label for="d_est">Estado</label><select id="d_est">${ST_REQ.map(s => `<option ${s === r.estado ? 'selected' : ''}>${s}</option>`).join('')}</select></div><div class="fld"><label for="d_monto">Monto cobrado (L)</label><input id="d_monto" type="number" value="${r.monto}"></div></div><div class="two"><div class="fld"><label for="d_ent">Fecha de entrega</label><input id="d_ent" type="date" value="${esc(r.entrega || '')}"></div><div class="fld"><label for="d_costo">Costo del proyecto (L)</label><input id="d_costo" type="number" value="${r.costo || 0}"></div></div><div class="dacts"><a class="btn wa" target="_blank" rel="noopener" href="${wa(r.whatsapp)}">${I('chat')}WhatsApp</a><button class="btn" value="cancel">Cerrar</button><button class="btn main" value="ok">Guardar cambios</button></div></form>`;
+    dlg.className = '';
+    dlg.innerHTML = `<form method="dialog"><div class="dh">${av(r.cliente)}<div><h2>${esc(r.cliente)}</h2><span style="color:var(--mute);font-size:13px">${esc(r.id)}</span></div></div><dl class="det"><dt>Servicio</dt><dd>${SERVICES[r.servicio]}</dd><dt>Recibida</dt><dd>${day(r.fecha)}</dd><dt>WhatsApp</dt><dd>${esc(r.whatsapp)}</dd><dt>Notas</dt><dd>${esc(r.notas)}</dd>${r.archivos && Object.values(r.archivos).flat().length ? `<dt>Archivos</dt><dd><div class="files" id="dfiles">${Object.values(r.archivos).flat().map(p => `<a data-path="${esc(p)}" target="_blank" rel="noopener">${esc(p.split('/').pop())}</a>`).join('')}</div></dd>` : ''}</dl><div class="two"><div class="fld"><label for="d_est">Estado</label><select id="d_est">${ST_REQ.map(s => `<option ${s === r.estado ? 'selected' : ''}>${s}</option>`).join('')}</select></div><div class="fld"><label for="d_monto">Monto cobrado (L)</label><input id="d_monto" type="number" value="${r.monto}"></div></div><div class="two"><div class="fld"><label for="d_ent">Fecha de entrega</label><input id="d_ent" type="date" value="${esc(r.entrega || '')}"></div><div class="fld"><label for="d_costo">Costo del proyecto (L)</label><input id="d_costo" type="number" value="${r.costo || 0}"></div></div><div class="dacts"><a class="btn wa" target="_blank" rel="noopener" href="${wa(r.whatsapp)}">${I('chat')}WhatsApp</a><button class="btn" value="cancel">Cerrar</button><button class="btn main" value="ok">Guardar cambios</button></div></form>`;
     dlg.showModal();
     if (FB) dlg.querySelectorAll('#dfiles a').forEach(async a => { try { const u = await FB.url(FB.ref(FB.st, a.dataset.path)); a.href = u; if (/\.(jpe?g|png|webp|gif)$/i.test(a.dataset.path)) a.innerHTML = `<img src="${u}" alt="">`; } catch (e) { a.textContent = 'No disponible'; } });
     dlg.querySelector('form').onsubmit = e => { if (!e.submitter || e.submitter.value !== 'ok') return; const prev = r.estado; r.estado = $('#d_est').value; r.monto = +$('#d_monto').value; r.entrega = $('#d_ent').value; r.costo = +$('#d_costo').value; log(prev !== r.estado ? `${r.cliente}: de ${prev} a ${r.estado}` : `Editaste la solicitud de ${r.cliente}`); save(); render(); toast('Cambios guardados'); };
@@ -702,6 +936,17 @@ dialog.pal[open]{display:flex}
     const ts = $('#tsort'); if (ts) ts.onchange = () => { R.ts = ['Vencimiento','Nombre','Mensualidad'][ts.selectedIndex]; render(); };
     m.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { R.e = b.dataset.g; render(); });
     m.querySelectorAll('li[data-id]').forEach(li => { li.onclick = () => reqDetail(li.dataset.id); li.onkeydown = e => { if (e.key === 'Enter') reqDetail(li.dataset.id); }; });
+    if (view === 'ficha') {
+      const r = db.requests.find(x => x.id === R.fid);
+      m.querySelectorAll('[data-act]').forEach(b => b.onclick = () => b.dataset.act === 'interno' ? editReq(r.id) : act(b.dataset.act, r));
+      m.querySelectorAll('[data-showall]').forEach(b => b.onclick = () => { b.parentNode.querySelectorAll('[hidden]').forEach(x => x.hidden = false); b.remove(); });
+      m.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); toast('Número copiado'); } catch (e) {} });
+      m.querySelectorAll('[data-path]').forEach(async el => {
+        const p = el.dataset.path;
+        if (!FB) { if (el.tagName === 'A' && el.classList.contains('ph')) el.innerHTML = `<span class="fn" style="display:grid;place-items:center;height:100%;border:0">${I('camera')}</span>`; if (el.tagName !== 'A') el.replaceWith(Object.assign(document.createElement('span'), {className:'fn', textContent:p.split('/').pop()})); return; }
+        try { const u = await FB.url(FB.ref(FB.st, p)); if (el.tagName === 'A') { el.href = u; if (el.classList.contains('ph')) el.innerHTML = `<img src="${u}" alt="" loading="lazy">`; } else el.src = u; } catch (e) { el.replaceWith(Object.assign(document.createElement('span'), {className:'fn', textContent:'No disponible'})); }
+      });
+    }
     m.querySelectorAll('[data-move]').forEach(s => s.onchange = () => { { const r = db.requests.find(r => r.id === s.dataset.move); log(`${r.cliente}: de ${r.estado} a ${s.value}`); r.estado = s.value; } save(); render(); toast('Proyecto movido'); });
     m.querySelectorAll('[data-pay]').forEach(b => b.onclick = () => { const s = db.stores.find(x => x.id === b.dataset.pay); db.payments.push({fecha:TODAY, cliente:s.tienda, concepto:'AI Store, plan ' + s.plan, metodo:'Transferencia', monto:s.cuota}); db.monthly[monthIdx][1] += s.cuota; const d = new Date(Date.parse(s.proximo || TODAY)); d.setUTCMonth(d.getUTCMonth() + 1); s.proximo = d.toISOString().slice(0, 10); s.estado = 'Al día'; db.pending = db.pending.filter(p => p.cliente !== s.tienda || !p.concepto.startsWith('AI Store')); log(`Pago de ${s.tienda}: ${L(s.cuota)}`); save(); render(); toast('Pago registrado'); });
     m.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => { const s = db.stores.find(x => x.id === b.dataset.toggle); s.estado = s.estado === 'Pausada' ? (s.proximo && daysTo(s.proximo) < 0 ? 'Vencida' : 'Al día') : 'Pausada'; log(`${s.estado === 'Pausada' ? 'Apagaste' : 'Encendiste'} la tienda ${s.tienda}`); save(); render(); toast(s.estado === 'Pausada' ? 'Tienda apagada' : 'Tienda en línea'); });
@@ -712,9 +957,15 @@ dialog.pal[open]{display:flex}
     m.querySelectorAll('[data-client]').forEach(b => b.onclick = () => { const n = b.dataset.client; db.clientOff[n] = !db.clientOff[n]; log(`${db.clientOff[n] ? 'Suspendiste' : 'Reactivaste'} a ${n}`); save(); render(); toast(db.clientOff[n] ? 'Cliente suspendido' : 'Cliente activo'); });
     m.querySelectorAll('[data-svc]').forEach(b => b.onclick = () => { const k = b.dataset.svc; db.settings.servicios[k] = !db.settings.servicios[k]; log(`${db.settings.servicios[k] ? 'Encendiste' : 'Apagaste'} el servicio ${SERVICES[k]}`); save(); render(); toast(db.settings.servicios[k] ? 'Servicio encendido' : 'Servicio apagado'); });
     m.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { const k = b.dataset.set; db.settings[k] = !db.settings[k]; log(`${db.settings[k] ? 'Abriste' : 'Cerraste'}: ${k === 'formularios' ? 'formularios' : 'registro de tiendas'}`); save(); render(); toast(db.settings[k] ? 'Encendido' : 'Apagado'); });
-    m.querySelectorAll('[data-num]').forEach(i => i.onchange = () => { db.settings[i.dataset.num] = +i.value || 0; log(`Meta mensual: ${L(+i.value || 0)}`); save(); toast('Guardado'); });
-    m.querySelectorAll('[data-text]').forEach(i => i.onchange = () => { db.settings[i.dataset.text] = i.value.trim(); log('Cambiaste el WhatsApp del negocio'); save(); toast('Guardado'); });
+    m.querySelectorAll('[data-num]').forEach(i => i.onchange = () => { db.settings[i.dataset.num] = +i.value || 0; log(i.dataset.num === 'meta' ? `Meta mensual: ${L(+i.value || 0)}` : `Anticipo: ${+i.value || 0} %`); save(); toast('Guardado'); });
+    m.querySelectorAll('[data-text]').forEach(i => i.onchange = () => { db.settings[i.dataset.text] = i.value.trim(); log(i.dataset.text === 'firma' ? 'Cambiaste la firma de los mensajes' : 'Cambiaste el WhatsApp del negocio'); save(); toast('Guardado'); });
     m.querySelectorAll('[data-rate]').forEach(i => i.onchange = () => { db.rate = +i.value || RATE; log(`Tipo de cambio: L ${db.rate}`); save(); toast('Guardado'); });
+    m.querySelectorAll('[data-price]').forEach(b => b.onclick = () => {
+      const k = b.dataset.price, pr = db.settings.precios[k], rng = v => v[0] + ' - ' + v[1];
+      const fields = [{k:'base', l:'Precio base (mínimo - máximo)', v:rng(pr.base)}, ...Object.entries(pr.extras).map(([e, v], i) => ({k:'e' + i, l:e, v:rng(v)})), {k:'nuevo', l:'Agregar extra (nombre exacto como en el formulario)', v:''}, {k:'nuevop', l:'Precio del extra nuevo (mínimo - máximo)', v:''}];
+      const parse = t => { const n = String(t).match(/\d[\d,]*/g); return n ? [+n[0].replace(/,/g, ''), +(n[1] || n[0]).replace(/,/g, '')] : null; };
+      form('Precios: ' + SERVICES[k], fields, v => { const b0 = parse(v.base); if (b0) pr.base = b0; Object.keys(pr.extras).forEach((e, i) => { const x = parse(v['e' + i]); if (x) pr.extras[e] = x; else delete pr.extras[e]; }); if (v.nuevo.trim() && parse(v.nuevop)) pr.extras[v.nuevo.trim()] = parse(v.nuevop); log('Actualizaste los precios de ' + SERVICES[k]); }, 'Precios guardados');
+    });
     const lo = $('#logout'); if (lo) lo.onclick = () => FB && FB.out(); paintSync();
     const rs = $('#resetDemo'); if (rs) rs.onclick = () => form('¿Reiniciar los datos de ejemplo?', [], () => { db = seed(); db.settings = undefined; try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); }, 'Datos reiniciados');
     const sm = $('#setMeta'); if (sm) sm.onclick = () => form('Meta del mes', [{k:'meta', l:'Meta de ingresos (L)', t:'number', v:db.settings.meta}], v => { db.settings.meta = v.meta || 0; log(`Meta mensual: ${L(v.meta)}`); }, 'Meta actualizada');
@@ -769,7 +1020,7 @@ dialog.pal[open]{display:flex}
   function render() { if (!R[view]) view = 'resumen'; drawNav(); $('#main').innerHTML = R[view](); hideTip(); bind(); }
   addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v !== view && R[v]) { view = v; render(); } });
   let rw = innerWidth; addEventListener('resize', () => { if ((rw < 600) !== (innerWidth < 600)) render(); rw = innerWidth; });
-  if (LIVE) startLive(); else render();
+  if (LIVE) { document.body.classList.add('live'); startLive(); } else render();
 })();
 </script>
 </body>
