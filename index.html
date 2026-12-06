@@ -46,14 +46,15 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 22px Montserrat,sans-serif;white-space:nowrap}
 .brand img{width:66px;height:66px;border-radius:16px}
 .brand b{background:linear-gradient(90deg,#00E5FF,#2F6BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
-.links{display:flex;gap:24px;margin-left:auto}.links a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;transition:color .2s}.links a:hover{color:var(--ink)}
+.links{display:flex;gap:24px;margin-left:auto}.links a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;transition:color .2s;white-space:nowrap}
+@media(max-width:1200px){.links{gap:16px}.links a{font-size:14px}}.links a:hover{color:var(--ink)}
 .nav .btn{min-height:40px;padding:0 16px;font-size:14px}
-@media(max-width:900px){.links{display:none}.nav .btn{margin-left:auto}}
+@media(max-width:1080px){.links{display:none}.nav .btn{margin-left:auto}}
 @media(max-width:400px){.nav .btn{padding:0 14px;font-size:14px}.brand span{display:none}}
 </style>
 <header class="nav" id="nav"><div class="in">
   <a class="brand" href="#inicio"><img src="img/logo.png" alt="Logo de AI Creadores"><span><b>AI</b> CREADORES</span></a>
-  <nav class="links" aria-label="Secciones"><a href="#real">¿Real o IA?</a><a href="#servicios">Servicios</a><a href="#avatares">Avatares</a><a href="#cotizador">Cotizador</a><a href="#productos">Productos</a><a href="#preguntas">Preguntas</a></nav>
+  <nav class="links" aria-label="Secciones"><a href="#real">¿Real o IA?</a><a href="#servicios">Servicios</a><a href="#avatares">Avatares</a><a href="#cotizador">Cotizador</a><a href="#proyectos">Proyectos</a><a href="#productos">Productos</a><a href="#preguntas">Preguntas</a></nav>
   <a class="btn ghost" href="#contacto">Contáctanos</a>
 </div></header>
 
@@ -303,18 +304,18 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
 .prods{display:grid;gap:26px}
 
 </style>
-<section class="band qz" id="productos">
+<section class="band" id="proyectos">
   <div class="wrap">
-    <h2 class="rv">Nuestros <span class="g">productos</span></h2>
-    <p class="lead rv">Además de crear para ti, desarrollamos aplicaciones propias para Honduras.</p>
-    <div class="prods">
+    <h2 class="rv">Proyectos <span class="g">realizados</span></h2>
+    <p class="lead rv">Apps y sistemas que hemos desarrollado para nuestros clientes.</p>
+    <div class="prods" style="margin-top:36px">
     <article class="prod ab rv">
       <div>
-        <span class="badge">Disponible para Android</span>
+        <span class="badge">Cliente · Disponible para Android</span>
         <h3>Alerta Barrio: tu colonia, conectada en tiempo real</h3>
         <ul><li>Alertas de emergencia en un toque, organizadas por colonia, ciudad y país.</li><li>Muro vecinal para publicar avisos, fotos y comentarios.</li><li>"Ayuda a encontrar" personas, mascotas y vehículos perdidos.</li><li>Servicios y negocios del barrio, con chat privado y tu número protegido.</li></ul>
         <div class="cta" style="margin-top:26px"><a class="btn main" href="https://alertabarrio.com/descargar.html" target="_blank" rel="noopener">Descargar para Android</a><a class="btn ghost" href="https://www.alertabarrio.com" target="_blank" rel="noopener">Conocer más</a></div>
-        <p class="note" style="margin-top:12px">App desarrollada por AI Creadores con Flutter y Firebase. iPhone, próximamente.</p>
+        <p class="note" style="margin-top:12px"><b style="color:var(--ink)">Lo que hicimos:</b> diseño y desarrollo de la app para Android con Flutter y Firebase. Alerta Barrio es una empresa independiente; AI Creadores desarrolló su aplicación.</p>
       </div>
       <div class="mock abm" aria-hidden="true">
         <div class="hd">Alerta Barrio<span>Tu colonia, en tiempo real</span></div>
@@ -324,6 +325,16 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
         <div class="sos">Enviar alerta</div>
       </div>
     </article>
+    </div>
+    <p class="note" style="margin-top:12px">La pantalla del celular es una ilustración de la app.</p>
+  </div>
+</section>
+
+<section class="band qz" id="productos">
+  <div class="wrap">
+    <h2 class="rv">Nuestro producto: <span class="g">AI Tienda</span></h2>
+    <p class="lead rv">Además de crear para ti, desarrollamos herramientas propias para negocios hondureños.</p>
+    <div class="prods">
     <article class="prod rv">
       <div>
         <span class="badge">Próximamente</span>
@@ -339,7 +350,7 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
       </div><div class="buy">Pedir por WhatsApp</div></div>
     </article>
     </div>
-    <p class="note" style="margin-top:12px">Las pantallas son ilustraciones. En AI Tienda, los productos y precios son de ejemplo.</p>
+    <p class="note" style="margin-top:12px">Vista de ejemplo con productos y precios ilustrativos.</p>
   </div>
 </section>
 
@@ -531,7 +542,7 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
      pasos:['Nos envías fotos de tu producto tomadas con celular','Elegimos juntos el estilo de las escenas','Recibes tus fotos listas para vender'],
      gal:[['real-perfume','Perfume'],['real-cafe','Café'],['real-joyeria','Joyería'],['real-baleada','Comida típica'],['real-cosmetico','Cosmética'],['real-tenis','Calzado'],['real-pastel','Repostería'],['real-herramientas','Ferretería']], note:'Todas estas fotos fueron creadas con IA.'},
     {id:'apps', q:null, c:'s8', img:'app-ejemplo', h:'Apps y proyectos a la medida', p:'Aplicaciones móviles, sistemas, plataformas y automatizaciones para empresas e instituciones.', f:'Precio según proyecto', t:'Según el proyecto',
-     intro:'Además del contenido creativo, desarrollamos tecnología: apps para Android y iPhone, sistemas web con panel de administración, plataformas y asistentes con IA. Trabajamos con Flutter y Firebase, y creamos nuestra propia app, Alerta Barrio, ya disponible para Android.',
+     intro:'Además del contenido creativo, desarrollamos tecnología: apps para Android y iPhone, sistemas web con panel de administración, plataformas y asistentes con IA. Trabajamos con Flutter y Firebase, y desarrollamos Alerta Barrio, la app de alertas vecinales ya disponible para Android.',
      ideal:['Empresas que quieren su propia app','Instituciones y proyectos comunitarios','Sistemas de reservas, pedidos o inventario','Chatbots y automatizaciones con IA'],
      inc:['Análisis del proyecto y propuesta técnica','Diseño de pantallas para aprobar antes de programar','Desarrollo para Android, iPhone y web','Base de datos y panel de administración','Publicación en tiendas de aplicaciones','Soporte y mejoras por plan mensual'],
      pasos:['Reunión para entender el problema y los objetivos','Propuesta con alcance, tiempos y precio por etapas','Desarrollo por fases, con entregas que tú pruebas'],
