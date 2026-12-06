@@ -123,7 +123,17 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
 .pic[aria-pressed=true] .mk::after{content:"";width:8px;height:14px;border:solid #01062A;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
 .pic .lab{position:absolute;inset:auto 0 0;padding:28px 14px 12px;background:linear-gradient(0deg,rgba(1,6,42,.95),transparent);font:700 14px Inter,sans-serif;text-align:left;opacity:0;transform:translateY(10px);transition:.5s}
 .pic .lab span{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--grad);color:#fff;font-size:12px;margin-bottom:6px}
-.revealed .pic .lab{opacity:1;transform:none}.revealed .pic{cursor:default}
+.revealed .pic .lab{opacity:1;transform:none}.revealed .pic{cursor:zoom-in}
+.pw{position:relative}
+.zoom{position:absolute;top:12px;left:12px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(1,6,42,.7);border:2px solid rgba(255,255,255,.7);display:grid;place-items:center;padding:0;color:#fff;transition:background .2s,transform .2s}
+.zoom:hover{background:var(--grad);transform:scale(1.08)}.zoom svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.sv .gal img{cursor:zoom-in}
+.lb{max-width:min(92vw,900px);max-height:92vh;padding:0;border:0;background:transparent;overflow:visible}
+.lb::backdrop{background:rgba(1,6,42,.88);backdrop-filter:blur(6px)}
+.lb img{display:block;max-width:100%;max-height:82vh;border-radius:20px;box-shadow:0 30px 80px -20px #000}
+.lb p{text-align:center;color:#C9D1F0;font:600 15px Inter,sans-serif;margin-top:12px}
+.lb .x{position:absolute;top:-16px;right:-16px;width:44px;height:44px;border-radius:50%;border:2px solid var(--cyan);background:#01062A;color:#fff;font-size:24px;line-height:1}
+@media(max-width:600px){.lb .x{top:-54px;right:0}}
 .rbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:28px}
 .verdict{display:none;margin-top:24px;padding:26px;border-radius:22px;background:linear-gradient(120deg,rgba(0,229,255,.12),rgba(255,31,209,.12));border:1px solid var(--line)}
 .verdict h3{font-size:clamp(22px,2.6vw,30px);font-weight:900}.verdict p{color:#C9D1F0;margin-top:8px}
@@ -228,7 +238,7 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
       <aside class="sum" aria-live="polite">
         <small>Inversión estimada</small>
         <div class="total" id="total">L 0</div>
-        <div class="usd" id="usd">Seleccione uno o más servicios</div>
+        <div class="usd" id="usd">Elige uno o más servicios</div>
         <div class="save" id="save">Precio de paquete: 10% menos</div>
         <ul class="picked" id="picked"></ul>
         <a class="btn main" id="waQuote" href="#contacto">Enviar cotización por WhatsApp</a>
@@ -442,6 +452,7 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
 .sv .foot .btn{flex:1 1 220px}
 @media(max-width:700px){dialog.sv{border-radius:0;max-height:100%;height:100%;width:100%;max-width:100%}.sv .body{max-height:100dvh}.sv .cols{grid-template-columns:minmax(0,1fr)}.sv .in,.sv .foot{padding-inline:18px}.sv .top{padding:18px}}
 </style>
+<dialog class="lb" id="lb" aria-label="Foto ampliada"><button class="x" id="lbClose" type="button" aria-label="Cerrar">×</button><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
 <dialog class="sv" id="sv" aria-labelledby="svTitle"><button class="x" id="svClose" type="button" aria-label="Cerrar">×</button><div class="body" id="svBody"></div></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -555,9 +566,18 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
 
   const real = [['real-perfume','Perfume'],['real-cafe-casa','Café'],['real-joyeria','Joyería'],['real-baleada','Baleada'],['real-tenis','Calzado'],['real-pastel','Repostería'],['real-herramientas','Ferretería'],['real-cosmetico','Cosmética']];
   const pics = $('#pics'), score = $('#score b');
-  pics.innerHTML = real.map(([f, n]) => `<button class="pic" type="button" aria-pressed="false" aria-label="Foto de ${esc(n)}"><img src="img/${f}.webp" alt="Fotografía de ${esc(n)}" loading="lazy"><span class="mk"></span><span class="lab"><span>Creada con IA</span><br>${esc(n)}</span></button>`).join('');
+  pics.innerHTML = real.map(([f, n]) => `<div class="pw"><button class="zoom" type="button" aria-label="Ver foto de ${esc(n)} más grande" data-src="img/${f}.webp" data-cap="${esc(n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button><button class="pic" type="button" aria-pressed="false" aria-label="Foto de ${esc(n)}"><img src="img/${f}.webp" alt="Fotografía de ${esc(n)}" loading="lazy"><span class="mk"></span><span class="lab"><span>Creada con IA</span><br>${esc(n)}</span></button></div>`).join('');
   let done = false;
-  pics.addEventListener('click', e => { const b = e.target.closest('.pic'); if (!b || done) return; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); score.textContent = pics.querySelectorAll('[aria-pressed=true]').length; });
+  const lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap');
+  const openLb = (src, cap) => { lbImg.src = src; lbImg.alt = cap; lbCap.textContent = cap; lb.showModal(); };
+  $('#lbClose').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  $('#svBody').addEventListener('click', e => { const i = e.target.closest('.gal img'); if (i) openLb(i.src, i.alt); });
+  pics.addEventListener('click', e => {
+    const z = e.target.closest('.zoom');
+    if (z) { openLb(z.dataset.src, done ? z.dataset.cap + ' · Creada con IA' : z.dataset.cap); return; }
+    if (done) { const p = e.target.closest('.pw'); if (p) { const zz = p.querySelector('.zoom'); openLb(zz.dataset.src, zz.dataset.cap + ' · Creada con IA'); } return; }
+    const b = e.target.closest('.pic'); if (!b) return; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); score.textContent = pics.querySelectorAll('[aria-pressed=true]').length; });
   $('#reveal').addEventListener('click', () => {
     done = true; const n = pics.querySelectorAll('[aria-pressed=true]').length;
     pics.classList.add('revealed'); $('#verdict').classList.add('show'); $('#reveal').hidden = true; $('#again').hidden = false;
@@ -596,8 +616,8 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
     const pack = sel.length >= 3; if (pack) { lo = Math.round(lo * .9 / 100) * 100; hi = Math.round(hi * .9 / 100) * 100; }
     $('#save').style.display = pack ? 'block' : 'none';
     $('#total').textContent = sel.length ? `${L(lo)} – ${L(hi)}` : 'L 0';
-    $('#usd').textContent = sel.length ? `Aproximadamente $${Math.round(lo / RATE)} – $${Math.round(hi / RATE)}` : 'Seleccione uno o más servicios';
-    $('#picked').innerHTML = sel.length ? sel.map(s => `<li><span>${esc(s.n)}</span><span>${L(s.lo)} – ${L(s.hi)}</span></li>`).join('') : '<li style="color:var(--mute)">Aún no ha elegido servicios.</li>';
+    $('#usd').textContent = sel.length ? `Aproximadamente $${Math.round(lo / RATE)} – $${Math.round(hi / RATE)}` : 'Elige uno o más servicios';
+    $('#picked').innerHTML = sel.length ? sel.map(s => `<li><span>${esc(s.n)}</span><span>${L(s.lo)} – ${L(s.hi)}</span></li>`).join('') : '<li style="color:var(--mute)">Aún no has elegido servicios.</li>';
     $('#waQuote').href = wa(sel.length ? `Hola AI Creadores, quiero cotizar: ${sel.map(s => s.n).join(', ')}. Rango estimado: ${L(lo)} – ${L(hi)}.` : 'Hola AI Creadores, quiero una cotización.');
     try { localStorage.setItem('aic-q', JSON.stringify(sel.map(s => s.id))); } catch (e) {}
   };
