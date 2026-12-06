@@ -106,7 +106,14 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 (() => {
   // Configuración: número de WhatsApp (solo dígitos, con 504) y Firebase cuando exista el proyecto.
   const WHATSAPP = '';
-  const FIREBASE = null; // { apiKey:'', authDomain:'', projectId:'', storageBucket:'', appId:'' }
+  const FIREBASE = {
+    apiKey: 'AIzaSyCBmaAtw_W2vCWOKQp3-Gz4fBhnxdzO4Fk',
+    authDomain: 'aicreadores-hn.firebaseapp.com',
+    projectId: 'aicreadores-hn',
+    storageBucket: 'aicreadores-hn.firebasestorage.app',
+    messagingSenderId: '867403917697',
+    appId: '1:867403917697:web:90e994039c433256fca080'
+  };
 
   const contacto = { t:'Tus datos', s:'Para enviarte avances y la entrega.', f:[
     {k:'nombre', l:'Tu nombre', type:'text', req:true, ph:'Nombre y apellido'},
@@ -375,7 +382,7 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
     const v = '10.12.2', base = 'https://www.gstatic.com/firebasejs/' + v + '/';
     const {initializeApp} = await import(base + 'firebase-app.js');
     const {getFirestore, doc, setDoc, serverTimestamp} = await import(base + 'firebase-firestore.js');
-    const {getStorage, ref, uploadBytes, getDownloadURL} = await import(base + 'firebase-storage.js');
+    const {getStorage, ref, uploadBytes} = await import(base + 'firebase-storage.js');
     const fb = initializeApp(FIREBASE), db = getFirestore(fb), st = getStorage(fb);
     const archivos = {};
     for (const [k, list] of Object.entries(files)) {
@@ -384,7 +391,7 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
         const f = await shrink(f0);
         const r = ref(st, `solicitudes/${code}/${k}-${i + 1}-${f.name.replace(/[^\w.-]/g, '_')}`);
         await uploadBytes(r, f, {contentType: f.type});
-        archivos[k].push(await getDownloadURL(r));
+        archivos[k].push(r.fullPath);
       }
     }
     await setDoc(doc(db, 'solicitudes', code), {folio: code, servicio: svcId, servicioNombre: svc.n, respuestas: data, archivos, estado: 'nuevo', creado: serverTimestamp()});
