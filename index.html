@@ -553,7 +553,7 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
   $('#svClose').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
-  const real = [['real-perfume','Perfume'],['real-cafe','Café'],['real-joyeria','Joyería'],['real-baleada','Baleada'],['real-tenis','Calzado'],['real-pastel','Repostería'],['real-herramientas','Ferretería'],['real-cosmetico','Cosmética']];
+  const real = [['real-perfume','Perfume'],['real-cafe-casa','Café'],['real-joyeria','Joyería'],['real-baleada','Baleada'],['real-tenis','Calzado'],['real-pastel','Repostería'],['real-herramientas','Ferretería'],['real-cosmetico','Cosmética']];
   const pics = $('#pics'), score = $('#score b');
   pics.innerHTML = real.map(([f, n]) => `<button class="pic" type="button" aria-pressed="false" aria-label="Foto de ${esc(n)}"><img src="img/${f}.webp" alt="Fotografía de ${esc(n)}" loading="lazy"><span class="mk"></span><span class="lab"><span>Creada con IA</span><br>${esc(n)}</span></button>`).join('');
   let done = false;
