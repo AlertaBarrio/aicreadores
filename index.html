@@ -27,6 +27,9 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" as="image" href="img/hero-bg.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "AI Creadores", "alternateName": "AI Creadores · Laboratorio de Inteligencia Artificial", "slogan": "Pensamos con Inteligencia", "url": "https://aicreadores.com/", "logo": "https://aicreadores.com/img/logo-512.png", "image": "https://aicreadores.com/img/og-image.jpg", "email": "hola@aicreadores.com", "areaServed": {"@type": "Country", "name": "Honduras"}, "address": {"@type": "PostalAddress", "addressCountry": "HN"}, "knowsLanguage": "es", "description": "Laboratorio de inteligencia artificial en Honduras: videos con presentador virtual, canciones personalizadas, jingles, logos, fotos de producto con IA, páginas web, gemelos digitales y apps a la medida, con dirección creativa humana.", "priceRange": "L 900 – L 18,000"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Los videos con avatar se ven reales?", "acceptedAnswer": {"@type": "Answer", "text": "Se ven muy naturales, con gestos y voz en español. Aun así revisamos cada video antes de entregarlo, y si algo no queda bien lo corregimos."}}, {"@type": "Question", "name": "¿Usan la cara o la voz de otras personas?", "acceptedAnswer": {"@type": "Answer", "text": "Nunca sin permiso. Para crear el avatar de una persona pedimos su consentimiento por escrito, y no imitamos a famosos, políticos ni a nadie que no lo haya autorizado."}}, {"@type": "Question", "name": "¿Las fotos de producto con IA muestran mi producto real?", "acceptedAnswer": {"@type": "Answer", "text": "Partimos de fotos de tu producto y creamos escenas profesionales a su alrededor. Cuidamos que el producto se vea como es, para no engañar a tus clientes."}}, {"@type": "Question", "name": "¿De quién es el contenido que me entregan?", "acceptedAnswer": {"@type": "Answer", "text": "Puedes usarlo para tu negocio. Trabajamos con planes de pago que permiten uso comercial, y te explicamos cualquier condición de la plataforma antes de empezar."}}, {"@type": "Question", "name": "¿Cuánto tardan?", "acceptedAnswer": {"@type": "Answer", "text": "Una canción o un video, de 2 a 4 días. Un logo, de 3 a 5 días. Una página web, de 1 a 3 semanas según su tamaño."}}, {"@type": "Question", "name": "¿Cómo se paga?", "acceptedAnswer": {"@type": "Answer", "text": "50% de anticipo para empezar y 50% al entregar, por transferencia bancaria o depósito."}}]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: espectáculo seguro, cercano, hondureño y tecnológico
@@ -41,7 +44,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-u
 h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(32px,4.6vw,54px);font-weight:900;letter-spacing:-.01em}
 p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max-width:100%}
-.band{padding:clamp(64px,9vw,130px) max(5vw,18px)}.wrap{max-width:1220px;margin:0 auto}
+.band{padding:clamp(56px,7vw,104px) max(5vw,18px)}.wrap{max-width:1220px;margin:0 auto}
 .lead{color:var(--mute);font-size:clamp(16px,1.4vw,18px);max-width:62ch;margin-top:16px}
 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font:700 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
@@ -66,12 +69,36 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
 .nav .btn{min-height:40px;padding:0 16px;font-size:14px}
 @media(max-width:1080px){.links{display:none}.nav .btn{margin-left:auto}}
 @media(max-width:400px){.nav .btn{padding:0 14px;font-size:14px}.brand span{display:none}}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.burger{display:none;position:relative;width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid rgba(169,180,221,.35);background:rgba(10,19,69,.5);cursor:pointer;backdrop-filter:blur(8px)}
+.burger i{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s,top .3s}
+.burger i:first-child{top:16px}.burger i:last-child{top:25px}
+.burger[aria-expanded=true] i:first-child{top:20.5px;transform:rotate(45deg)}.burger[aria-expanded=true] i:last-child{top:20.5px;transform:rotate(-45deg)}
+@media(max-width:1080px){.burger{display:block}.nav .btn{margin-left:auto}}
+@media(max-width:520px){.nav .btn.ghost{display:none}.burger{margin-left:auto}}
+.menu{position:fixed;inset:0;z-index:29;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:110px max(7vw,24px) 40px;background:radial-gradient(80% 60% at 100% 0%,rgba(138,43,255,.28),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(0,229,255,.18),transparent 60%),rgba(1,6,42,.97);backdrop-filter:blur(16px);animation:menuin .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes menuin{from{opacity:0;transform:translateY(-12px)}}
+.menu nav{display:grid;gap:4px}
+.menu nav a{font:800 clamp(26px,7vw,40px)/1.25 Montserrat,sans-serif;text-decoration:none;color:var(--ink);opacity:0;transform:translateY(10px);animation:menuit .45s cubic-bezier(.2,.7,.2,1) forwards}
+.menu nav a:nth-child(2){animation-delay:.03s}.menu nav a:nth-child(3){animation-delay:.06s}.menu nav a:nth-child(4){animation-delay:.09s}.menu nav a:nth-child(5){animation-delay:.12s}.menu nav a:nth-child(6){animation-delay:.15s}.menu nav a:nth-child(7){animation-delay:.18s}
+@keyframes menuit{to{opacity:1;transform:none}}
+.menu nav a:hover{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mcta{display:grid;gap:10px;max-width:420px}.mfoot{font:800 18px Montserrat,sans-serif}
+body.lock{overflow:hidden}body.lock .wa,body.lock .qbar{display:none}
 </style>
 <header class="nav" id="nav"><div class="in">
   <a class="brand" href="#inicio"><img src="img/logo-ai.png" alt="Logo de AI Creadores"><span><b>AI</b> CREADORES</span></a>
-  <nav class="links" aria-label="Secciones"><a href="#real">¿Real o IA?</a><a href="#servicios">Servicios</a><a href="#avatares">Avatares</a><a href="#cotizador">Cotizador</a><a href="#proyectos">Proyectos</a><a href="#productos">Productos</a><a href="#preguntas">Preguntas</a></nav>
+  <nav class="links" aria-label="Secciones"><a href="#real">¿Real o IA?</a><a href="#servicios">Servicios</a><a href="#avatares">Avatares</a><a href="#cotizador">Cotizador</a><a href="#proyectos">Proyectos</a><a href="#productos">AI Store</a><a href="#preguntas">Preguntas</a></nav>
   <a class="btn ghost" href="#contacto">Contáctanos</a>
-</div></header>
+  <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</div><div class="prog" id="prog" aria-hidden="true"></div></header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menú">
+    <a href="#real">¿Real o IA?</a><a href="#servicios">Servicios</a><a href="#avatares">Avatares</a><a href="#cotizador">Cotizador</a><a href="#proyectos">Proyectos</a><a href="#productos">AI Store</a><a href="#preguntas">Preguntas</a>
+  </nav>
+  <div class="mcta"><a class="btn main" href="formulario.html">Hacer mi pedido</a><a class="btn ghost" href="#contacto" data-wa>Escribir por WhatsApp</a></div>
+  <p class="mfoot"><span class="g">Pensamos con Inteligencia.</span></p>
+</div>
 
 <style>
 .hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;padding:110px max(5vw,18px) 80px}
@@ -96,13 +123,14 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
 @keyframes eq{0%,100%{height:25%}50%{height:100%}}
 .sound small{display:block;color:var(--mute);font:500 12.5px Inter,sans-serif}
 .hero .lead{font-size:clamp(17px,1.6vw,20px);color:#C9D1F0}
-.slogan{display:flex;align-items:center;gap:14px;margin-top:22px;font:800 clamp(20px,2.2vw,28px) Montserrat,sans-serif}
+.slogan{display:flex;align-items:center;gap:14px;margin-top:22px;font:800 clamp(18px,2.2vw,28px) Montserrat,sans-serif}
+@media(max-width:420px){.slogan::before{width:30px}}
 .slogan::before{content:"";width:46px;height:4px;border-radius:4px;background:var(--grad);flex:none}
 .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
 .scroll{position:absolute;left:50%;bottom:26px;z-index:2;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(169,180,221,.5);border-radius:14px}
 .scroll::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--cyan);animation:wheel 1.8s infinite}
 @keyframes wheel{to{transform:translateY(14px);opacity:0}}
-@media(max-width:700px){.hero .bg{background-position:72% center}.hero::after{background:linear-gradient(0deg,#01062A 8%,rgba(1,6,42,.82) 55%,rgba(1,6,42,.45))}}
+@media(max-width:700px){.scroll{display:none}.hero .bg{background-position:72% center}.hero::after{background:linear-gradient(0deg,#01062A 8%,rgba(1,6,42,.82) 55%,rgba(1,6,42,.45))}}
 </style>
 <section class="hero" id="inicio">
   <div class="bg" role="img" aria-label="Estudio creativo nocturno con pantallas holográficas y una cinta de luz"></div>
@@ -176,26 +204,29 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
 .tile h3{font-size:clamp(21px,2vw,26px);font-weight:800}
 .tile p{color:#C3CBEA;margin-top:8px;font-size:15.5px;max-width:42ch}
 .tile .from{display:inline-block;margin-top:14px;padding:5px 12px;border-radius:999px;background:rgba(0,229,255,.14);color:var(--cyan);font:700 13.5px Inter,sans-serif;white-space:nowrap}
-.s1{grid-column:span 3;min-height:440px}.s2{grid-column:span 3;min-height:440px}.s3,.s4,.s5{grid-column:span 2}.s6,.s7,.s8{grid-column:span 2;min-height:400px}.s8 img{object-position:center 40%}
+.s1{grid-column:span 3;min-height:380px}.s2{grid-column:span 3;min-height:380px}.s3,.s4,.s5{grid-column:span 2;min-height:290px}.s6,.s7,.s8{grid-column:span 2;min-height:330px}.s8 img{object-position:center 40%}
 .tile{cursor:pointer}
 .more{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0 10px;padding:6px 14px;border-radius:999px;border:1.5px solid rgba(244,246,255,.35);background:rgba(1,6,42,.4);color:var(--ink);font:700 13.5px Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
 .tile:hover .more{background:var(--cyan);border-color:var(--cyan);color:#01062A}
+.dots{display:none;justify-content:center;gap:6px;margin-top:16px}.dots i{width:7px;height:7px;border-radius:99px;background:var(--line);transition:width .3s,background .3s}.dots i.on{width:22px;background:var(--grad)}
+@media(max-width:600px){.dots{display:flex}}
 .s6 img{object-position:center 30%}
 @media(max-width:960px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.s1,.s2,.s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 1;min-height:340px}}
-@media(max-width:600px){.bento{grid-template-columns:minmax(0,1fr)}.s1,.s2,.s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 1;min-height:0;padding-top:62%}.tile img{height:74%;bottom:auto}.tile::before{background:linear-gradient(0deg,#0A1345 30%,rgba(10,19,69,.5) 44%,transparent 62%)}}
+@media(max-width:600px){.bento{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:36px calc(-1 * max(5vw,18px)) 0;padding:4px max(5vw,18px) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.bento::-webkit-scrollbar{display:none}.tile{flex:0 0 84%;scroll-snap-align:center}.s1,.s2,.s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 1;min-height:0;padding-top:62%}.tile img{height:74%;bottom:auto}.tile::before{background:linear-gradient(0deg,#0A1345 30%,rgba(10,19,69,.5) 44%,transparent 62%)}}
 </style>
 <section class="band" id="servicios">
   <div class="wrap">
     <h2 class="rv">Todo lo que tu marca necesita,<br><span class="g">en un solo laboratorio</span></h2>
     <p class="lead rv">Presentadores virtuales, canciones originales, fotografía de producto, logos, páginas web y aplicaciones a la medida. Tu negocio con imagen de gran empresa, a un precio accesible.</p>
     <div class="bento" id="bento"></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
     <div class="whyus rv">
       <div class="wl"><h3>Cualquiera tiene una app.<br><span class="g">No cualquiera sabe qué pedirle.</span></h3><p>Las herramientas de IA están al alcance de todos; el resultado profesional, no. Detrás de cada trabajo hay criterio, revisión y oficio humano.</p></div>
       <div class="wg">
-        <div><b>Dirección creativa</b><span>Analizamos tu idea y te sugerimos lo que más va a impactar a tu público.</span></div>
-        <div><b>Los comandos correctos</b><span>Trabajamos con un manual propio de instrucciones probadas, para no adivinar ni gastar días en pruebas.</span></div>
-        <div><b>Revisión humana</b><span>Corregimos lo que la IA hace mal: manos, letras, pronunciación, ritmo y sincronía, antes de que tú lo veas.</span></div>
-        <div><b>Acabado profesional</b><span>Sonido mejorado, imágenes naturales y archivos listos para usar, con herramientas en plan profesional y licencia comercial.</span></div>
+        <div><b>Dirección creativa</b><span>Te sugerimos lo que más impacta a tu público.</span></div>
+        <div><b>Los comandos correctos</b><span>Un manual propio de instrucciones probadas.</span></div>
+        <div><b>Revisión humana</b><span>Corregimos manos, letras, pronunciación y sincronía.</span></div>
+        <div><b>Acabado profesional</b><span>Archivos listos para usar, con licencia comercial.</span></div>
       </div>
     </div>
   </div>
@@ -208,13 +239,14 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
 .whyus .wg div{padding-top:14px;background:var(--grad) top left/100% 2px no-repeat}
 .whyus .wg b{display:block;font-size:16.5px;margin-bottom:4px}
 .whyus .wg span{color:var(--mute);font-size:15px}
-@media(max-width:860px){.whyus{grid-template-columns:minmax(0,1fr)}.whyus .wg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.whyus{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.whyus{padding:22px;gap:20px}.whyus .wg{gap:16px 14px}.whyus .wg b{font-size:14.5px}.whyus .wg span{font-size:13.5px;line-height:1.45;display:block}.whyus .wl p{font-size:15px}}
 </style>
 
 <style>
 .av{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center}
-.phone{position:relative;max-width:520px;margin:0 auto}
-.phone img{border-radius:28px;width:100%;box-shadow:0 40px 90px -30px rgba(138,43,255,.6)}
+.phone{position:relative;max-width:440px;margin:0 auto}
+.phone img{border-radius:28px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 15%;box-shadow:0 40px 90px -30px rgba(138,43,255,.6)}
 .phone .live{position:absolute;left:18px;top:18px;display:flex;gap:8px;align-items:center;padding:7px 14px;border-radius:999px;background:rgba(1,6,42,.8);font:600 13px Inter,sans-serif;backdrop-filter:blur(6px)}
 .phone .live i{width:8px;height:8px;border-radius:50%;background:#FF3B5C;animation:pulse 1.4s infinite}
 .feats{display:grid;gap:14px;margin-top:28px}
@@ -222,7 +254,8 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
 .feat b{display:block;font-size:16.5px}.feat span{color:var(--mute);font-size:15px}
 .feat .n{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:800 16px Montserrat,sans-serif;color:#01062A}
 .split{position:relative;margin-top:28px;border-radius:22px;overflow:hidden;aspect-ratio:16/10;border:1px solid var(--line)}
-@media(max-width:860px){.av{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.av{grid-template-columns:minmax(0,1fr)}.phone{max-width:340px}}
+@media(max-width:600px){.phone img{aspect-ratio:1}.feats{gap:10px;margin-top:22px}.feat{padding:14px;gap:12px}.feat .n{width:34px;height:34px;font-size:14px}.feat b{font-size:15px}.feat span{font-size:14px}}
 </style>
 <section class="band" id="avatares">
   <div class="wrap av">
@@ -262,7 +295,11 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
 .picked li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:8px}.picked li span:last-child{white-space:nowrap;color:var(--mute)}
 .sum .btn{width:100%}.note{color:var(--mute);font-size:13px;margin-top:14px}
 @media(max-width:920px){.quote{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
-@media(max-width:540px){.opts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){.opts{grid-template-columns:minmax(0,1fr);gap:8px}.opt{min-height:0;padding:11px 12px;gap:12px;border-radius:15px}.opt .ico{width:40px;height:40px;border-radius:11px}.opt .ico svg{width:21px;height:21px}.opt b{font-size:14.5px}.opt span{font-size:12.5px}.sum{padding:24px}}
+.qbar{position:fixed;left:12px;right:88px;bottom:20px;z-index:39;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(14,26,85,.94);border:1px solid rgba(0,229,255,.35);box-shadow:0 14px 34px -12px rgba(0,0,0,.7);backdrop-filter:blur(12px);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.qbar.on{transform:none}.qbar b{font:800 15px Montserrat,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qbar small{display:block;color:var(--mute);font:600 11px Inter,sans-serif}
+.qbar a{flex:none;min-height:40px;padding:0 16px;font-size:14px}
+@media(min-width:921px){.qbar{display:none}}
 </style>
 <section class="band qz" id="cotizador">
   <div class="wrap">
@@ -281,6 +318,7 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
         <p class="note">Rangos de referencia. El precio final se confirma antes de empezar, con 50% de anticipo y dos rondas de cambios incluidas.</p>
       </aside>
     </div>
+    <div class="qbar" id="qbar" aria-hidden="true"><div><small>Inversión estimada</small><b id="qbarT">L 0</b></div><a class="btn main" href="#total" tabindex="-1">Ver resumen</a></div>
   </div>
 </section>
 
@@ -293,7 +331,7 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
 .step .n{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:900 20px Montserrat,sans-serif;color:#01062A;border:5px solid var(--bg);margin-bottom:18px}
 .step h3{font-size:19px;font-weight:800}.step p{color:var(--mute);font-size:15px;margin-top:8px}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}.line{display:none}}
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.steps{gap:26px 16px;margin-top:36px}.step .n{width:44px;height:44px;font-size:16px;border-width:4px;margin-bottom:12px}.step h3{font-size:16px}.step p{font-size:13.5px;line-height:1.45}}
 </style>
 <section class="band" id="proceso" style="background:radial-gradient(70% 60% at 50% 40%,rgba(1,6,42,.55),#01062A 80%),url(img/textura-cinta.webp) center/cover">
   <div class="wrap">
@@ -302,7 +340,7 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
     <div class="steps" id="steps">
       <div class="line"><i></i></div>
       <div class="step"><div class="n" style="background:#00E5FF">1</div><h3>Nos cuentas tu idea</h3><p>Por WhatsApp o en persona: qué vendes, a quién y qué quieres lograr.</p></div>
-      <div class="step"><div class="n" style="background:#2F6BFF;color:#fff">2</div><h3>Propuesta y cotización</h3><p>Te presentamos la idea, un boceto de muestra y el precio exacto, sin compromiso.</p></div>
+      <div class="step"><div class="n" style="background:#2F6BFF;color:#fff">2</div><h3>Propuesta y cotización</h3><p>Te proponemos la idea y el precio exacto, sin compromiso.</p></div>
       <div class="step"><div class="n" style="background:#FF1FD1;color:#fff">3</div><h3>Producimos</h3><p>Con 50% de anticipo creamos todo. Incluye dos rondas de cambios.</p></div>
       <div class="step"><div class="n" style="background:#FF7A18">4</div><h3>Entregamos</h3><p>Archivos listos para redes, imprenta o tu web, y te explicamos cómo usarlos.</p></div>
     </div>
@@ -345,6 +383,12 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
 .work .acts a{color:var(--cyan)}.work .acts a:hover{background:rgba(0,229,255,.14)}
 @media(max-width:600px){.work{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:10px 4px}.work .th{width:76px;border-radius:14px}.work .th .tag{font-size:9.5px;padding:1px 6px;right:5px;bottom:5px}.work h3{font-size:17px}.work .acts{margin-top:10px;gap:6px}.work p{font-size:13px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.work .acts span.xs{display:none}.work .acts span,.work .acts a{height:30px;padding:0 11px;font-size:11.5px}}
 .prods{display:grid;gap:26px}
+.store{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,3.6vw,44px) clamp(24px,4vw,52px);border-radius:32px;border:1px solid var(--line);background:radial-gradient(70% 90% at 100% 0%,rgba(255,122,24,.2),transparent 60%),radial-gradient(60% 80% at 0% 100%,rgba(0,229,255,.12),transparent 60%),var(--card);overflow:hidden}
+.store h2{margin-top:14px}.store .lead{margin-top:12px}
+.st-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.st-chips span{padding:7px 14px;border-radius:999px;background:rgba(1,6,42,.5);border:1px solid var(--line);font:600 14px Inter,sans-serif;color:#DCE2FA}
+.st-vis{display:grid;justify-items:center;gap:10px}.st-vis small{color:var(--mute);font-size:12px}
+.store .mock{width:min(250px,100%);aspect-ratio:auto;padding:14px 12px;border-radius:32px}
+@media(max-width:860px){.store{grid-template-columns:minmax(0,1fr)}.st-vis{display:none}}
 
 </style>
 <section class="band" id="proyectos">
@@ -366,37 +410,36 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
 
 <section class="band qz" id="productos">
   <div class="wrap">
-    <h2 class="rv">Nuestro producto: <span class="g">AI Store</span></h2>
-    <p class="lead rv">Además de crear para ti, desarrollamos herramientas propias para negocios hondureños.</p>
-    <div class="prods">
-    <article class="prod rv">
-      <div>
+    <article class="store rv">
+      <div class="st-tx">
         <span class="badge">Producto propio · Próximamente</span>
-        <h3>Tu tienda en línea, lista en un día</h3>
-        <ul><li>Catálogo con fotos de producto mejoradas con IA.</li><li>Pedidos directo a tu WhatsApp: tus clientes no pagan en línea ni dejan datos de tarjeta.</li><li>Cobras como ya lo haces: transferencia, depósito o contra entrega.</li><li>Una cuota mensual en lempiras, sin saber de programación.</li></ul>
-        <div class="cta" style="margin-top:26px"><a class="btn main" id="waList" href="#contacto">Unirme a la lista de espera</a></div>
+        <h2>Nuestro producto: <span class="g">AI Store</span></h2>
+        <p class="lead">Tu tienda en línea, lista en un día. Tus clientes piden directo a tu WhatsApp y tú cobras como ya lo haces.</p>
+        <div class="st-chips"><span>Fotos mejoradas con IA</span><span>Pedidos a tu WhatsApp</span><span>Sin comisión por venta</span><span>Cuota mensual en lempiras</span></div>
+        <div class="cta" style="margin-top:24px"><a class="btn main" id="waList" href="#contacto">Unirme a la lista de espera</a></div>
       </div>
-      <div class="mock" aria-hidden="true"><div class="bar"></div><div class="gridp">
-        <div class="it"><img src="img/tienda-bolso.webp" alt=""><div>Bolso artesanal<span>L 650</span></div></div>
-        <div class="it"><img src="img/tienda-vasija.webp" alt=""><div>Vasija de barro<span>L 480</span></div></div>
-        <div class="it"><img src="img/tienda-camisa.webp" alt=""><div>Camisa casual<span>L 550</span></div></div>
-        <div class="it"><img src="img/tienda-salsa.webp" alt=""><div>Salsa picante<span>L 120</span></div></div>
-      </div><div class="buy">Pedir por WhatsApp</div></div>
+      <div class="st-vis" aria-hidden="true">
+        <div class="mock"><div class="bar"></div><div class="gridp">
+          <div class="it"><img src="img/tienda-bolso.webp" alt="" loading="lazy"><div>Bolso artesanal<span>L 650</span></div></div>
+          <div class="it"><img src="img/tienda-vasija.webp" alt="" loading="lazy"><div>Vasija de barro<span>L 480</span></div></div>
+          <div class="it"><img src="img/tienda-camisa.webp" alt="" loading="lazy"><div>Camisa casual<span>L 550</span></div></div>
+          <div class="it"><img src="img/tienda-salsa.webp" alt="" loading="lazy"><div>Salsa picante<span>L 120</span></div></div>
+        </div><div class="buy">Pedir por WhatsApp</div></div>
+        <small>Vista de ejemplo con precios ilustrativos.</small>
+      </div>
     </article>
-    </div>
-    <p class="note" style="margin-top:12px">Vista de ejemplo con productos y precios ilustrativos.</p>
   </div>
 </section>
 
 <style>
 .team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:44px}
 .person{display:flex;gap:24px;align-items:center;padding:28px;border-radius:26px;background:var(--card);border:1px solid var(--line)}
-.ring{width:132px;height:132px;flex:none;border-radius:50%;padding:4px;background:var(--grad);animation:spin 10s linear infinite}
+.ring{width:112px;height:112px;flex:none;border-radius:50%;padding:4px;background:var(--grad);animation:spin 10s linear infinite}
 .ring>*{width:100%;height:100%;border-radius:50%;background:#0B1447;display:grid;place-items:center;font:900 40px Montserrat,sans-serif;object-fit:cover;animation:spin 10s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
 .person h3{font-size:23px;font-weight:800}.role{color:var(--cyan);font-weight:600;font-size:14.5px;margin-top:2px}.person p{color:var(--mute);font-size:15px;margin-top:8px}
 @media(max-width:820px){.team{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:470px){.person{flex-direction:column;align-items:flex-start}}
+@media(max-width:600px){.team{gap:12px;margin-top:30px}.person{padding:18px;gap:16px;align-items:flex-start;border-radius:22px}.ring{width:72px;height:72px;padding:3px}.ring>*{font-size:26px}.person h3{font-size:19px}.role{font-size:13px}.person p{font-size:14px;line-height:1.5}}
 </style>
 <section class="band" id="equipo">
   <div class="wrap">
@@ -410,7 +453,9 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
 </section>
 
 <style>
-.faq{margin-top:40px;display:grid;gap:12px;max-width:900px}
+.faqw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}.faqh{position:sticky;top:110px}
+.faq{display:grid;gap:12px}
+@media(max-width:900px){.faqw{grid-template-columns:minmax(0,1fr)}.faqh{position:static}}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 24px;transition:border-color .2s}.faq details[open]{border-color:rgba(0,229,255,.45)}
 .faq summary{cursor:pointer;list-style:none;padding:22px 34px 22px 0;font:700 17.5px Montserrat,sans-serif;position:relative}
 .faq summary::-webkit-details-marker{display:none}
@@ -419,7 +464,8 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
 </style>
 <section class="band qz" id="preguntas">
   <div class="wrap">
-    <h2 class="rv">Preguntas frecuentes</h2>
+    <div class="faqw">
+    <div class="faqh"><h2 class="rv">Preguntas <span class="g">frecuentes</span></h2><p class="lead rv">Lo que más nos preguntan antes de empezar. ¿Tienes otra duda? Escríbenos y te respondemos.</p><div class="cta rv" style="margin-top:22px"><a class="btn ghost" href="#contacto" data-wa>Preguntar por WhatsApp</a></div></div>
     <div class="faq">
       <details><summary>¿Los videos con avatar se ven reales?</summary><p>Se ven muy naturales, con gestos y voz en español. Aun así revisamos cada video antes de entregarlo, y si algo no queda bien lo corregimos.</p></details>
       <details><summary>¿Usan la cara o la voz de otras personas?</summary><p>Nunca sin permiso. Para crear el avatar de una persona pedimos su consentimiento por escrito, y no imitamos a famosos, políticos ni a nadie que no lo haya autorizado.</p></details>
@@ -428,18 +474,23 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
       <details><summary>¿Cuánto tardan?</summary><p>Una canción o un video, de 2 a 4 días. Un logo, de 3 a 5 días. Una página web, de 1 a 3 semanas según su tamaño.</p></details>
       <details><summary>¿Cómo se paga?</summary><p>50% de anticipo para empezar y 50% al entregar, por transferencia bancaria o depósito.</p></details>
     </div>
+    </div>
   </div>
 </section>
 
 <style>
-.final{position:relative;overflow:hidden;text-align:center;padding-block:clamp(90px,12vw,170px)}
+.final{position:relative;overflow:hidden;text-align:center;padding-block:clamp(72px,9vw,130px)}
 .final .bg{position:absolute;inset:0;background:url(img/estudio-2.webp) center/cover;opacity:.35}
 .final::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 50%,rgba(1,6,42,.55),#01062A 85%)}
 .final .wrap{position:relative;z-index:1}
 .final h2{font-size:clamp(34px,5.4vw,68px);max-width:900px;margin:0 auto}.final .lead{margin:18px auto 0}.final .cta{justify-content:center}
 .contact{margin-top:22px;color:var(--mute);font-size:15px}
 footer{padding:30px max(5vw,18px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-footer .in{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center;max-width:1220px;margin:0 auto}
+footer .in{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,.6fr));gap:32px;max-width:1220px;margin:0 auto;padding:22px 0 10px}
+.fbrand p{margin-top:14px;max-width:38ch;font-size:14.5px}.fbrand .brand img{width:52px;height:52px}
+.fcol{display:grid;gap:8px;align-content:start}.fcol b{color:var(--ink);font:800 14px Montserrat,sans-serif;margin-bottom:4px}.fcol a{text-decoration:none;font-size:14.5px;transition:color .2s}.fcol a:hover{color:var(--cyan)}
+.fbot{max-width:1220px;margin:18px auto 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:700px){footer .in{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.fbrand{grid-column:1/-1}footer{padding-bottom:96px}}
 .wa{position:fixed;right:20px;bottom:20px;z-index:40;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.7);transition:transform .2s}.wa:hover{transform:scale(1.08)}
 @media(hover:hover) and (pointer:fine){html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2300E5FF%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238A2BFF%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M3%202.5%20L3%2022%20L8.2%2017.2%20L11.6%2025%20L15.4%2023.3%20L12%2015.6%20L19%2015.6%20Z%22%20fill%3D%22url%28%23a%29%22%20stroke%3D%22%2301062A%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 3 2,auto}a,button,label,summary,.tile,.pic,.opt,.more,.btn,.sound{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FF1FD1%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FF7A18%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M3%202.5%20L3%2022%20L8.2%2017.2%20L11.6%2025%20L15.4%2023.3%20L12%2015.6%20L19%2015.6%20Z%22%20fill%3D%22url%28%23b%29%22%20stroke%3D%22%2301062A%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 3 2,pointer!important}.revealed .pic{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2300E5FF%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238A2BFF%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M3%202.5%20L3%2022%20L8.2%2017.2%20L11.6%2025%20L15.4%2023.3%20L12%2015.6%20L19%2015.6%20Z%22%20fill%3D%22url%28%23a%29%22%20stroke%3D%22%2301062A%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 3 2,auto!important}}
 </style>
@@ -454,10 +505,10 @@ footer .in{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;al
   </div>
 </section>
 <footer><div class="in">
-  <a class="brand" href="#inicio"><img src="img/logo-ai.png" alt=""><span><b>AI</b> CREADORES</span></a>
-  <span>Pensamos con Inteligencia. · Creatividad · Tecnología · Innovación</span>
-  <span>© 2026 AI Creadores · Honduras</span>
-</div></footer>
+  <div class="fbrand"><a class="brand" href="#inicio"><img src="img/logo-ai.png" alt=""><span><b>AI</b> CREADORES</span></a><p>Laboratorio de inteligencia artificial en Honduras. <span class="g">Pensamos con Inteligencia.</span></p></div>
+  <nav class="fcol" aria-label="Pie de página"><b>Explora</b><a href="#servicios">Servicios</a><a href="#cotizador">Cotizador</a><a href="#proyectos">Proyectos</a><a href="#productos">AI Store</a><a href="#preguntas">Preguntas</a></nav>
+  <div class="fcol"><b>Contacto</b><a href="formulario.html">Hacer mi pedido</a><a href="mailto:hola@aicreadores.com">hola@aicreadores.com</a><a href="#contacto" data-wa>WhatsApp</a></div>
+</div><div class="fbot">© 2026 AI Creadores · Honduras · Hecho con inteligencia artificial y revisión humana.</div></footer>
 <a class="wa" id="waFloat" href="#contacto" aria-label="Escribir por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2 4.7 4.7 0 0 0 1 2.5 10.8 10.8 0 0 0 4.1 3.6c1.5.7 2.1.7 2.9.6a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.5-.3z"/></svg></a>
 <style>
 dialog.sv{width:min(940px,100%);max-height:min(92vh,100%);margin:auto;padding:0;border:1px solid var(--line);border-radius:28px;background:var(--bg2);color:var(--ink);overflow:hidden}
@@ -510,7 +561,7 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
 {
   /* ===== CONFIGURACIÓN: tu número de WhatsApp con código de país, sin + ni espacios (ej. 50499998888) ===== */
   let WHATSAPP = '';
-  const RATE = 26;
+  const RATE = 26.8;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -522,8 +573,17 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
   song.addEventListener('play', syncSound); song.addEventListener('pause', syncSound); song.addEventListener('ended', syncSound);
   document.addEventListener('click', e => { if (!e.target.closest('.sound')) return; if (song.paused) song.play().catch(() => {}); else song.pause(); });
   const nav = $('#nav');
-  const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+  const prog = $('#prog');
+  const onScroll = () => { nav.classList.toggle('solid', scrollY > 40); const h = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`; };
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Menú en celular
+  const burger = $('#burger'), menu = $('#menu');
+  const setMenu = open => { menu.hidden = !open; burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); document.body.classList.toggle('lock', open); nav.classList.toggle('solid', open || scrollY > 40); };
+  burger.addEventListener('click', () => setMenu(menu.hidden));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); burger.focus(); } });
+  matchMedia('(min-width:1081px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
   requestAnimationFrame(() => $('.hero').classList.add('go'));
 
   const words = ['videos', 'canciones', 'jingles', 'logos', 'fotos de producto', 'páginas web', 'apps', 'avatares'];
@@ -534,7 +594,7 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
   $('#mq').innerHTML = [...mq, ...mq].map(t => `<span>${esc(t)}</span><span>✦</span>`).join('');
 
   const svc = [
-    {id:'video', hum:["Escribimos un guion que atrapa en los primeros 3 segundos, no un texto genérico", "Usamos una voz natural y la revisamos para que no suene robótica", "Revisamos que la boca vaya sincronizada con la voz y corregimos cada detalle", "Editamos con cortes, tomas de apoyo y subtítulos revisados palabra por palabra"], q:'video', c:'s1', img:'servicio-video', h:'Videos con presentador virtual', p:'Reels y TikToks con una persona virtual que habla por tu marca, con voz natural en español.', f:'Desde L 1,200', t:'2 a 4 días',
+    {id:'video', hum:["Escribimos un guion que atrapa en los primeros 3 segundos, no un texto genérico", "Usamos una voz natural y la revisamos para que no suene robótica", "Revisamos que la boca vaya sincronizada con la voz y corregimos cada detalle", "Editamos con cortes, tomas de apoyo y subtítulos revisados palabra por palabra"], q:'video', c:'s1', img:'servicio-video', h:'Videos con presentador virtual', p:'Reels y TikToks con una persona virtual que habla por tu marca, con voz natural en español.', f:'L 1,200 a L 1,800', t:'2 a 4 días',
      intro:'Un presentador virtual explica tus productos, promociones o servicios como si fuera parte de tu equipo. No tienes que grabar nada ni salir a cámara.',
      ideal:['Restaurantes y cafeterías','Clínicas y consultorios','Tiendas y emprendimientos','Profesionales que quieren publicar seguido'],
      inc:['Guion escrito por nosotros, listo para aprobar','Presentador de catálogo o Roxana, nuestra vocera','Voz natural en español','Subtítulos, música y tu logo','Formato vertical para Reels y TikTok','Dos rondas de cambios'],
@@ -548,39 +608,39 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
      pasos:['Respondes unas preguntas sobre la persona y su historia','Te enviamos la letra para que la apruebes','Recibes tu canción lista para regalar'],
      tags:['Balada','Bachata','Cumbia','Punta','Pop','Ranchera','Romántica'],
      top:'cancion-regalo', gal:[['cancion-regalo','Un regalo que emociona'],['real-pastel','Ideal para cumpleaños'],['servicio-musica','Música original creada para ti']]},
-    {id:'jingle', hum:["Creamos la frase pegajosa y hacemos que el nombre de tu negocio suene en los primeros segundos", "Probamos estilos hasta dar con el que va con tu marca", "Evitamos precios y datos que cambian, para que tu jingle te dure años", "Mejoramos el sonido para que se oiga bien en bocina, radio y celular"], q:'jingle', audio:true, c:'s3', img:'servicio-jingle', h:'Jingles para negocios', p:'Una melodía que la gente recuerde y asocie con tu marca.', f:'Desde L 2,500', t:'3 a 5 días',
+    {id:'jingle', hum:["Creamos la frase pegajosa y hacemos que el nombre de tu negocio suene en los primeros segundos", "Probamos estilos hasta dar con el que va con tu marca", "Evitamos precios y datos que cambian, para que tu jingle te dure años", "Mejoramos el sonido para que se oiga bien en bocina, radio y celular"], q:'jingle', audio:true, c:'s3', img:'servicio-jingle', h:'Jingles para negocios', p:'Una melodía que la gente recuerde y asocie con tu marca.', f:'L 2,500 a L 4,000', t:'3 a 5 días',
      intro:'Un jingle hace que tu negocio se quede en la cabeza de la gente. Lo usas en redes, en tu local, en perifoneo o en radio.',
      ideal:['Negocios que quieren ser recordados','Lanzamientos y promociones','Perifoneo y radio','Eventos y temporadas'],
      inc:['Letra con el nombre y el eslogan de tu negocio','Versión de 30 y de 60 segundos','Versión instrumental para fondo','Derechos para uso comercial'],
      pasos:['Nos cuentas qué vendes y qué quieres transmitir','Aprobamos juntos la letra y el estilo musical','Recibes tu jingle en todas sus versiones'],
      tags:['Alegre','Tropical','Urbano','Corporativo','Navideño'],
      top:'jingle-negocio', gal:[['jingle-negocio','Un jingle para tu negocio (ejemplo)'],['servicio-jingle','Producción con calidad de estudio']]},
-    {id:'logo', hum:["Estudiamos tu negocio y a tus clientes antes de diseñar", "Revisamos letras y proporciones, y que se lea bien hasta en tamaño pequeño", "Lo pasamos a vector real: una imagen hecha con IA es solo un boceto", "Te entregamos todo ordenado y te explicamos cómo usar cada archivo"], q:'logo', c:'s4', img:'servicio-logos', h:'Logos y diseño', p:'Identidad visual en vector, lista para imprimir y para redes.', f:'Desde L 1,200', t:'3 a 5 días', extra:['Logo + manual de marca','Con aplicaciones en papelería y redes: L 3,500 – 5,000.'],
+    {id:'logo', hum:["Estudiamos tu negocio y a tus clientes antes de diseñar", "Revisamos letras y proporciones, y que se lea bien hasta en tamaño pequeño", "Lo pasamos a vector real: una imagen hecha con IA es solo un boceto", "Te entregamos todo ordenado y te explicamos cómo usar cada archivo"], q:'logo', c:'s4', img:'servicio-logos', h:'Logos y diseño', p:'Identidad visual en vector, lista para imprimir y para redes.', f:'L 1,200 a L 2,500', t:'3 a 5 días', extra:['Logo + manual de marca','Con aplicaciones en papelería y redes: L 3,500 – 5,000.'],
      intro:'Un logo profesional, en vector, que se ve nítido en una tarjeta, en una manta o en la foto de perfil de WhatsApp.',
      ideal:['Negocios nuevos','Marcas que quieren renovarse','Emprendedores que venden en redes'],
      inc:['3 propuestas iniciales','Dos rondas de cambios','Archivos en SVG, PNG y PDF','Versiones horizontal, vertical, ícono y a un color','Paleta de colores y tipografías','Foto de perfil lista para redes'],
      pasos:['Nos cuentas de tu negocio y los estilos que te gustan','Te presentamos 3 propuestas','Afinamos la elegida y te entregamos todos los archivos'],
      top:'logo-mockups', gal:[['logo-mockups','Identidad completa de una marca de ejemplo'],['servicio-logos','Diseño de identidad'],['og-image','Nuestra propia marca: la cinta de AI Creadores']]},
-    {id:'web', hum:["Escribimos los textos pensando en que la gente te escriba", "Probamos cada botón en celular y computadora antes de publicar", "Configuramos tu dominio, la vista previa al compartir y Google Maps", "Preparamos tu página para que te encuentren Google y los asistentes de IA"], q:'landing', c:'s5', img:'servicio-web', h:'Páginas web', p:'Sitios rápidos, con WhatsApp, mapa y catálogo.', f:'Desde L 3,000', t:'1 a 3 semanas',
+    {id:'web', hum:["Escribimos los textos pensando en que la gente te escriba", "Probamos cada botón en celular y computadora antes de publicar", "Configuramos tu dominio, la vista previa al compartir y Google Maps", "Preparamos tu página para que te encuentren Google y los asistentes de IA"], q:'landing', c:'s5', img:'servicio-web', h:'Páginas web', p:'Sitios rápidos, con WhatsApp, mapa y catálogo.', f:'L 3,000 a L 18,000', t:'1 a 3 semanas',
      intro:'Una página que trabaja por ti las 24 horas: la gente te encuentra, ve lo que ofreces y te escribe directo a WhatsApp. Esta misma página la hicimos nosotros.',
      ideal:['Negocios que quieren aparecer en Google','Profesionales independientes','Tiendas que venden por WhatsApp'],
      inc:['Diseño a la medida de tu marca','Se ve perfecta en celular','Botón de WhatsApp y mapa','Catálogo o lista de servicios','Configuración del dominio y la publicación','Capacitación para que tú la actualices'],
      pasos:['Reunión para definir secciones y contenido','Te mostramos el diseño para aprobar','Publicamos tu página en tu dominio'],
      extra:['Más opciones','Web de varias páginas: L 6,000 – 10,000. Con tienda o panel: desde L 12,000. Hosting y mantenimiento: L 400 – 800 al mes.'],
      top:'web-ejemplo', gal:[['web-ejemplo','Web de un restaurante (ejemplo)'],['servicio-web','Diseño adaptable a celular'],['hero-bg','Esta página: diseñada y programada por AI Creadores']]},
-    {id:'twin', hum:["Te guiamos en la grabación: luz, ropa y postura", "Revisamos que tu cara y tu voz se vean y suenen naturales", "Cuidamos tu imagen: solo se usa con tu permiso firmado", "Escribimos los guiones para que suenen como tú hablas"], q:null, c:'s6', img:'servicio-avatares', h:'Gemelos digitales', p:'Tu propio avatar, creado con tu permiso, para hablar por ti en cientos de videos.', f:'Desde L 4,000', t:'1 a 2 semanas',
+    {id:'twin', hum:["Te guiamos en la grabación: luz, ropa y postura", "Revisamos que tu cara y tu voz se vean y suenen naturales", "Cuidamos tu imagen: solo se usa con tu permiso firmado", "Escribimos los guiones para que suenen como tú hablas"], q:null, c:'s6', img:'servicio-avatares', h:'Gemelos digitales', p:'Tu propio avatar, creado con tu permiso, para hablar por ti en cientos de videos.', f:'Se cotiza', t:'1 a 2 semanas',
      intro:'Te grabamos unos minutos y creamos tu avatar: un gemelo digital que puede decir cualquier mensaje con tu cara y tu voz, sin volver a grabar.',
      ideal:['Médicos, abogados y asesores','Dueños que son la cara de su negocio','Cursos y capacitaciones','Mensajes en otros idiomas'],
      inc:['Sesión de grabación guiada de 2 a 3 minutos','Clonación de voz, si tú la autorizas','Configuración del avatar en la plataforma','Primer video de prueba','Consentimiento por escrito y explicación de cómo borrarlo'],
      pasos:['Firmamos el consentimiento de imagen y voz','Grabamos tu video de referencia','Recibes tu primer video y apruebas el resultado'],
      top:'gemelo-proceso', gal:[['gemelo-proceso','La grabación y su gemelo digital'],['servicio-avatares','De persona real a gemelo digital'],['roxana-cara','Roxana, nuestra vocera virtual']]},
-    {id:'foto', hum:["Cuidamos que tu producto se vea exactamente como es: etiqueta, color y forma", "Comparamos cada foto con el original y corregimos lo que la IA cambia", "Elegimos la luz y la escena según lo que vendes y dónde lo vas a publicar", "Te enseñamos a tomar las fotos con tu celular para lograr el mejor resultado"], q:'foto', c:'s7', img:'real-perfume', h:'Fotografía de producto con IA', p:'Fotos de catálogo y publicidad de nivel profesional, sin estudio ni fotógrafo.', f:'Desde L 1,000', t:'2 a 4 días',
+    {id:'foto', hum:["Cuidamos que tu producto se vea exactamente como es: etiqueta, color y forma", "Comparamos cada foto con el original y corregimos lo que la IA cambia", "Elegimos la luz y la escena según lo que vendes y dónde lo vas a publicar", "Te enseñamos a tomar las fotos con tu celular para lograr el mejor resultado"], q:'foto', c:'s7', img:'real-perfume', h:'Fotografía de producto con IA', p:'Fotos de catálogo y publicidad de nivel profesional, sin estudio ni fotógrafo.', f:'L 1,000 a L 1,600', t:'2 a 4 días',
      intro:'Partimos de fotos de tu producto real y creamos escenas profesionales a su alrededor. Tu producto se ve como es, pero en una foto de revista.',
      ideal:['Tiendas en línea y catálogos','Restaurantes y reposterías','Cosméticos, joyería y perfumes','Ferreterías y comercios'],
      inc:['5 fotos profesionales por paquete','Fondos y escenas a tu gusto','Formatos para redes, catálogo y web','Dos rondas de cambios'],
      pasos:['Nos envías fotos de tu producto tomadas con celular','Elegimos juntos el estilo de las escenas','Recibes tus fotos listas para vender'],
      gal:[['real-perfume','Perfume'],['real-cafe','Café'],['real-joyeria','Joyería'],['real-baleada','Comida típica'],['real-cosmetico','Cosmética'],['real-tenis','Calzado'],['real-pastel','Repostería'],['real-herramientas','Ferretería']], note:'Todas estas fotos fueron creadas con IA.'},
-    {id:'apps', hum:["Entendemos tu problema antes de proponer tecnología", "Diseñamos las pantallas contigo antes de programar", "Probamos en teléfonos reales y corregimos antes de publicar", "Te acompañamos después de entregar, con soporte y mejoras"], q:null, c:'s8', img:'app-ejemplo', h:'Apps y proyectos a la medida', p:'Aplicaciones móviles, sistemas, plataformas y automatizaciones para empresas e instituciones.', f:'Precio según proyecto', t:'Según el proyecto',
+    {id:'apps', hum:["Entendemos tu problema antes de proponer tecnología", "Diseñamos las pantallas contigo antes de programar", "Probamos en teléfonos reales y corregimos antes de publicar", "Te acompañamos después de entregar, con soporte y mejoras"], q:null, c:'s8', img:'app-ejemplo', h:'Apps y proyectos a la medida', p:'Aplicaciones móviles, sistemas, plataformas y automatizaciones para empresas e instituciones.', f:'Se cotiza', t:'Según el proyecto',
      intro:'Además del contenido creativo, desarrollamos tecnología: apps para Android y iPhone, sistemas web con panel de administración, plataformas y asistentes con IA. Trabajamos con Flutter y Firebase, y desarrollamos Alerta Barrio, la app de alertas vecinales ya disponible para Android.',
      ideal:['Empresas que quieren su propia app','Instituciones y proyectos comunitarios','Sistemas de reservas, pedidos o inventario','Chatbots y automatizaciones con IA'],
      inc:['Análisis del proyecto y propuesta técnica','Diseño de pantallas para aprobar antes de programar','Desarrollo para Android, iPhone y web','Base de datos y panel de administración','Publicación en tiendas de aplicaciones','Soporte y mejoras por plan mensual'],
@@ -683,6 +743,7 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
   const setWA = () => {
     $('#waMain').href = wa('Hola AI Creadores, quiero cotizar un proyecto.');
     $('#waFloat').href = wa('Hola AI Creadores, quiero información.');
+    document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa('Hola AI Creadores, quiero información.'); if (WHATSAPP) { a.target = '_blank'; a.rel = 'noopener'; } });
     $('#waList').href = wa('Hola AI Creadores, quiero estar en la lista de espera de AI Store.');
     $('#waFoto').href = wa('Hola AI Creadores, quiero fotos de producto con IA para mi negocio.');
     if (WHATSAPP) $('#waText').textContent = 'WhatsApp: +' + WHATSAPP;
@@ -701,6 +762,18 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
     });
     upd();
   }).catch(() => {});
+
+  // Puntos del carrusel de servicios (celular)
+  const bento = $('#bento'), dots = $('#dots');
+  const drawDots = () => { const n = bento.children.length; if (dots.children.length !== n) dots.innerHTML = '<i></i>'.repeat(n); const f = bento.firstElementChild, w = f ? f.offsetWidth + 12 : 1, k = Math.round(bento.scrollLeft / w); [...dots.children].forEach((d, i) => d.classList.toggle('on', i === k)); };
+  bento.addEventListener('scroll', drawDots, {passive:true}); new MutationObserver(drawDots).observe(bento, {childList:true}); drawDots();
+
+  // Barra con el total del cotizador mientras eliges (celular)
+  const qbar = $('#qbar'), qbarT = $('#qbarT'), totalEl = $('#total'); let optsIn = false, sumIn = false;
+  const syncQ = () => { qbarT.textContent = totalEl.textContent === 'L 0' ? 'Marca tus servicios' : totalEl.textContent; qbar.classList.toggle('on', optsIn && !sumIn); };
+  new IntersectionObserver(es => { es.forEach(e => { if (e.target.id === 'opts') optsIn = e.isIntersecting; else sumIn = e.isIntersecting; }); syncQ(); }, {threshold:.05}).observe($('#opts'));
+  new IntersectionObserver(es => { es.forEach(e => { sumIn = e.isIntersecting; }); syncQ(); }, {threshold:.25}).observe($('.sum'));
+  new MutationObserver(syncQ).observe(totalEl, {childList:true, characterData:true, subtree:true}); syncQ();
 
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15, rootMargin:'0px 0px -40px'});
   document.querySelectorAll('.rv,#steps').forEach(el => io.observe(el));
