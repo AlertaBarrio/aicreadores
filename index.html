@@ -485,7 +485,7 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
 <script>
 {
   /* ===== CONFIGURACIÓN: tu número de WhatsApp con código de país, sin + ni espacios (ej. 50499998888) ===== */
-  const WHATSAPP = '';
+  let WHATSAPP = '';
   const RATE = 26;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = s => document.querySelector(s);
@@ -650,11 +650,27 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
   try { for (const id of JSON.parse(localStorage.getItem('aic-q') || '[]')) { const i = document.querySelector(`#opts input[value="${id}"]`); if (i) i.checked = true; } } catch (e) {}
   $('#opts').addEventListener('change', upd); upd();
 
-  $('#waMain').href = wa('Hola AI Creadores, quiero cotizar un proyecto.');
-  $('#waFloat').href = wa('Hola AI Creadores, quiero información.');
-  $('#waList').href = wa('Hola AI Creadores, quiero estar en la lista de espera de AI Store.');
-  $('#waFoto').href = wa('Hola AI Creadores, quiero fotos de producto con IA para mi negocio.');
-  if (WHATSAPP) $('#waText').textContent = 'WhatsApp: +' + WHATSAPP;
+  const setWA = () => {
+    $('#waMain').href = wa('Hola AI Creadores, quiero cotizar un proyecto.');
+    $('#waFloat').href = wa('Hola AI Creadores, quiero información.');
+    $('#waList').href = wa('Hola AI Creadores, quiero estar en la lista de espera de AI Store.');
+    $('#waFoto').href = wa('Hola AI Creadores, quiero fotos de producto con IA para mi negocio.');
+    if (WHATSAPP) $('#waText').textContent = 'WhatsApp: +' + WHATSAPP;
+  };
+  setWA();
+  // Número de WhatsApp y servicios activos, controlados desde el panel de administración
+  fetch('https://firestore.googleapis.com/v1/projects/aicreadores-hn/databases/(default)/documents/publico/config?key=AIzaSyCBmaAtw_W2vCWOKQp3-Gz4fBhnxdzO4Fk').then(r => r.ok ? r.json() : null).then(j => {
+    const f = j && j.fields; if (!f) return;
+    const w = f.whatsapp && f.whatsapp.stringValue;
+    if (w) { WHATSAPP = w.length === 8 ? '504' + w : w; setWA(); upd(); }
+    const sv = (f.servicios && f.servicios.mapValue.fields) || {};
+    const map = {song:['song'], jingle:['jingle'], video:['video','pack4','pack'], foto:['foto'], logo:['logo'], web:['landing','web','tienda'], twin:['twin'], apps:['apps']};
+    Object.entries(sv).forEach(([k, v]) => { if (v.booleanValue !== false) return;
+      document.querySelectorAll(`#bento .tile[data-id="${k}"]`).forEach(t => t.remove());
+      (map[k] || [k]).forEach(id => { const i = document.querySelector(`#opts input[value="${id}"]`); if (i) { i.checked = false; i.closest('label').remove(); } });
+    });
+    upd();
+  }).catch(() => {});
 
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15, rootMargin:'0px 0px -40px'});
   document.querySelectorAll('.rv,#steps').forEach(el => io.observe(el));

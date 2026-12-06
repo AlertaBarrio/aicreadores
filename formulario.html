@@ -103,9 +103,9 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 <main id="app"></main>
 <footer>Tú traes la idea, <b>nosotros la inteligencia</b>.</footer>
 <script>
-(() => {
+(async () => {
   // Configuración: número de WhatsApp (solo dígitos, con 504) y Firebase cuando exista el proyecto.
-  const WHATSAPP = '';
+  let WHATSAPP = '';
   const FIREBASE = {
     apiKey: 'AIzaSyCBmaAtw_W2vCWOKQp3-Gz4fBhnxdzO4Fk',
     authDomain: 'aicreadores-hn.firebaseapp.com',
@@ -175,7 +175,7 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
     ]},
     logo:{ic:'✏️', n:'Logo', d:'La identidad de tu marca.', steps:[
       {t:'Tu marca', s:'Lo esencial para diseñar.', f:[
-        {k:'nombre', l:'Nombre exacto del negocio', type:'text', req:true, hint:'Con mayúsculas y tildes como deben verse.'},
+        {k:'negocio', l:'Nombre exacto del negocio', type:'text', req:true, hint:'Con mayúsculas y tildes como deben verse.'},
         {k:'giro', l:'¿A qué se dedica?', type:'area', req:true},
         {k:'valores', l:'¿Qué debe transmitir?', type:'many', req:true, o:['Confianza','Tradición','Modernidad','Elegancia','Alegría','Fuerza','Naturaleza','Tecnología']}]},
       {t:'Gustos y usos', s:'Para que te encante desde la primera propuesta.', f:[
@@ -214,7 +214,7 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
     ]},
     twin:{ic:'🧬', n:'Gemelo digital', d:'Tu avatar que habla por ti.', steps:[
       {t:'Tu avatar', s:'Para qué lo vas a usar.', f:[
-        {k:'nombre', l:'¿De quién será el gemelo?', type:'text', req:true},
+        {k:'gemelo', l:'¿De quién será el gemelo?', type:'text', req:true},
         {k:'uso', l:'¿Para qué lo vas a usar?', type:'area', req:true, hint:'Ej. Videos de promociones cada semana, mensajes para clientes, capacitaciones.'},
         {k:'idiomas', l:'Idiomas', type:'many', o:['Español','Inglés']},
         {k:'voz', l:'Voz', type:'one', o:['Clonar mi voz','Usar otra voz','Recomiéndenme']}]},
@@ -244,8 +244,24 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
   const svcId = new URLSearchParams(location.search).get('s');
   const svc = S[svcId];
 
+  // Lo que se controla desde el panel: formularios abiertos, servicios activos y número de WhatsApp.
+  const cfg = await (async () => {
+    try {
+      const ctl = new AbortController(); setTimeout(() => ctl.abort(), 3500);
+      const r = await fetch(`https://firestore.googleapis.com/v1/projects/${FIREBASE.projectId}/databases/(default)/documents/publico/config?key=${FIREBASE.apiKey}`, {signal:ctl.signal});
+      if (!r.ok) return {};
+      const f = (await r.json()).fields || {}, sv = (f.servicios && f.servicios.mapValue.fields) || {};
+      return {formularios:f.formularios ? f.formularios.booleanValue : true, whatsapp:f.whatsapp ? f.whatsapp.stringValue : '', servicios:Object.fromEntries(Object.entries(sv).map(([k, v]) => [k, v.booleanValue]))};
+    } catch (e) { return {}; }
+  })();
+  if (cfg.whatsapp) WHATSAPP = cfg.whatsapp.length === 8 ? '504' + cfg.whatsapp : cfg.whatsapp;
+  const off = k => cfg.servicios && cfg.servicios[k] === false;
+  const waLink = WHATSAPP ? `<a class="btn" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>` : '';
+  if (cfg.formularios === false) { app.innerHTML = `<h1>Por ahora no estamos recibiendo <span class="g">formularios</span></h1><p class="lead">Escríbenos y te atendemos directamente.</p><div class="nav">${waLink}<a class="btn ghost" href="./">Volver a AI Creadores</a></div>`; return; }
+  if (svc && off(svcId)) { app.innerHTML = `<h1>${esc(svc.n)} no está disponible por ahora</h1><p class="lead">Escríbenos y te contamos cuándo vuelve.</p><div class="nav">${waLink}<a class="btn ghost" href="formulario.html">Ver otros servicios</a></div>`; return; }
+
   if (!svc) {
-    app.innerHTML = `<h1>Cuéntanos tu <span class="g">proyecto</span></h1><p class="lead">Elige el servicio que contrataste. Te tomará unos minutos y con eso empezamos a trabajar.</p><div class="hub">${Object.entries(S).map(([k, v]) => `<a href="?s=${k}"><div class="ic">${v.ic}</div><b>${esc(v.n)}</b><span>${esc(v.d)}</span></a>`).join('')}</div>`;
+    app.innerHTML = `<h1>Cuéntanos tu <span class="g">proyecto</span></h1><p class="lead">Elige el servicio que contrataste. Te tomará unos minutos y con eso empezamos a trabajar.</p><div class="hub">${Object.entries(S).filter(([k]) => !off(k)).map(([k, v]) => `<a href="?s=${k}"><div class="ic">${v.ic}</div><b>${esc(v.n)}</b><span>${esc(v.d)}</span></a>`).join('')}</div>`;
     return;
   }
 
@@ -394,7 +410,7 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
         archivos[k].push(r.fullPath);
       }
     }
-    await setDoc(doc(db, 'solicitudes', code), {folio: code, servicio: svcId, servicioNombre: svc.n, respuestas: data, archivos, estado: 'nuevo', creado: serverTimestamp()});
+    await setDoc(doc(db, 'solicitudes', code), {folio: code, servicio: svcId, servicioNombre: svc.n, respuestas: data, resumen: texto(code), archivos, estado: 'nuevo', creado: serverTimestamp()});
   }
 
   async function send() {
