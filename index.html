@@ -189,8 +189,27 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
     <h2 class="rv">Todo lo que tu marca necesita,<br><span class="g">en un solo laboratorio</span></h2>
     <p class="lead rv">Presentadores virtuales, canciones originales, fotografía de producto, logos, páginas web y aplicaciones a la medida. Tu negocio con imagen de gran empresa, a un precio accesible.</p>
     <div class="bento" id="bento"></div>
+    <div class="whyus rv">
+      <div class="wl"><h3>Cualquiera tiene una app.<br><span class="g">No cualquiera sabe qué pedirle.</span></h3><p>Las herramientas de IA están al alcance de todos; el resultado profesional, no. Detrás de cada trabajo hay criterio, revisión y oficio humano.</p></div>
+      <div class="wg">
+        <div><b>Dirección creativa</b><span>Analizamos tu idea y te sugerimos lo que más va a impactar a tu público.</span></div>
+        <div><b>Los comandos correctos</b><span>Trabajamos con un manual propio de instrucciones probadas, para no adivinar ni gastar días en pruebas.</span></div>
+        <div><b>Revisión humana</b><span>Corregimos lo que la IA hace mal: manos, letras, pronunciación, ritmo y sincronía, antes de que tú lo veas.</span></div>
+        <div><b>Acabado profesional</b><span>Sonido mejorado, imágenes naturales y archivos listos para usar, con herramientas en plan profesional y licencia comercial.</span></div>
+      </div>
+    </div>
   </div>
 </section>
+<style>
+.whyus{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(40px,6vw,72px);padding:clamp(24px,4vw,44px);border-radius:28px;background:var(--card);border:1px solid var(--line)}
+.whyus h3{font:900 clamp(24px,3.2vw,36px)/1.12 Montserrat,sans-serif;margin:0 0 14px;letter-spacing:-.3px}
+.whyus .wl p{color:var(--mute);font-size:16.5px;margin:0}
+.whyus .wg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 28px}
+.whyus .wg div{padding-top:14px;background:var(--grad) top left/100% 2px no-repeat}
+.whyus .wg b{display:block;font-size:16.5px;margin-bottom:4px}
+.whyus .wg span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.whyus{grid-template-columns:minmax(0,1fr)}.whyus .wg{grid-template-columns:minmax(0,1fr)}}
+</style>
 
 <style>
 .av{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center}
@@ -457,6 +476,11 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
 .sv .x{position:absolute;top:14px;right:14px;z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:rgba(1,6,42,.75);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 .sv .in{padding:8px 28px 30px;display:grid;gap:26px}
 .sv .intro{color:#C9D1F0;font-size:17px}
+.sv .hum{margin-top:18px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,rgba(0,229,255,.08),rgba(255,31,209,.06));border:1px solid rgba(0,229,255,.25)}
+.sv .hum h4{margin:0 0 10px;font:800 15.5px Montserrat,sans-serif;color:var(--ink)}
+.sv .hum ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sv .hum li{position:relative;padding-left:24px;color:#DCE2FA;font-size:15px}
+.sv .hum li::before{content:"";position:absolute;left:4px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--grad)}
 .sv .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
 .sv h4{font:800 17px Montserrat,sans-serif;margin:0 0 10px}
 .sv ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:#C9D1F0;font-size:15.5px}
@@ -511,53 +535,53 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
   $('#mq').innerHTML = [...mq, ...mq].map(t => `<span>${esc(t)}</span><span>✦</span>`).join('');
 
   const svc = [
-    {id:'video', q:'video', c:'s1', img:'servicio-video', h:'Videos con presentador virtual', p:'Reels y TikToks con una persona virtual que habla por tu marca, con voz natural en español.', f:'Desde L 1,200', t:'2 a 4 días',
+    {id:'video', hum:["Escribimos un guion que atrapa en los primeros 3 segundos, no un texto genérico", "Usamos una voz natural y la revisamos para que no suene robótica", "Revisamos que la boca vaya sincronizada con la voz y corregimos cada detalle", "Editamos con cortes, tomas de apoyo y subtítulos revisados palabra por palabra"], q:'video', c:'s1', img:'servicio-video', h:'Videos con presentador virtual', p:'Reels y TikToks con una persona virtual que habla por tu marca, con voz natural en español.', f:'Desde L 1,200', t:'2 a 4 días',
      intro:'Un presentador virtual explica tus productos, promociones o servicios como si fuera parte de tu equipo. No tienes que grabar nada ni salir a cámara.',
      ideal:['Restaurantes y cafeterías','Clínicas y consultorios','Tiendas y emprendimientos','Profesionales que quieren publicar seguido'],
      inc:['Guion escrito por nosotros, listo para aprobar','Presentador de catálogo o Roxana, nuestra vocera','Voz natural en español','Subtítulos, música y tu logo','Formato vertical para Reels y TikTok','Dos rondas de cambios'],
      pasos:['Nos envías qué quieres promocionar y unas fotos','Te mandamos el guion para que lo apruebes','Recibes el video listo para publicar'],
      extra:['Paquetes mensuales','4 videos al mes por L 3,800 – 4,800, u 8 videos por L 6,500 – 8,000, con calendario de publicaciones.'],
      top:'video-negocio', gal:[['video-negocio','Video para una panadería (ejemplo)'],['servicio-video','Roxana, presentadora virtual'],['servicio-avatares','Avatares que hablan por tu marca']]},
-    {id:'song', q:'song', audio:true, c:'s2', img:'servicio-musica', h:'Canciones personalizadas', p:'Para cumpleaños, bodas y aniversarios, con tu historia y los nombres de quienes amas.', f:'L 900 a L 1,800', t:'2 a 3 días',
+    {id:'song', hum:["Analizamos tu historia y te sugerimos las frases que más van a emocionar", "Ajustamos la letra a una métrica precisa para que la canción no pierda el ritmo", "Elegimos el ritmo y la velocidad ideales para la ocasión y para quien la recibe", "Corregimos la pronunciación de los nombres y mejoramos la calidad del sonido para que suene como de estudio"], q:'song', audio:true, c:'s2', img:'servicio-musica', h:'Canciones personalizadas', p:'Para cumpleaños, bodas y aniversarios, con tu historia y los nombres de quienes amas.', f:'L 900 a L 1,800', t:'2 a 3 días',
      intro:'Nos cuentas la historia y creamos una canción original que nadie más tiene, con nombres, fechas y recuerdos reales.',
      ideal:['Cumpleaños y quinceañeras','Bodas y aniversarios','Día de la Madre y del Padre','Sorpresas y declaraciones'],
-     inc:['Letra original con tu historia y los nombres','Dos versiones para que elijas la que más te guste','Archivo MP3 de alta calidad','Opcional: video con la letra y tus fotos (+ L 500)'],
+     inc:['Letra original con tu historia y los nombres','Dos versiones para que elijas la que más te guste','Archivo MP3 de alta calidad','Extras opcionales: portada diseñada, video con la letra y tus fotos, o el video de su historia'],
      pasos:['Respondes unas preguntas sobre la persona y su historia','Te enviamos la letra para que la apruebes','Recibes tu canción lista para regalar'],
      tags:['Balada','Bachata','Cumbia','Punta','Pop','Ranchera','Romántica'],
      top:'cancion-regalo', gal:[['cancion-regalo','Un regalo que emociona'],['real-pastel','Ideal para cumpleaños'],['servicio-musica','Música original creada para ti']]},
-    {id:'jingle', q:'jingle', audio:true, c:'s3', img:'servicio-jingle', h:'Jingles para negocios', p:'Una melodía que la gente recuerde y asocie con tu marca.', f:'Desde L 2,500', t:'3 a 5 días',
+    {id:'jingle', hum:["Creamos la frase pegajosa y hacemos que el nombre de tu negocio suene en los primeros segundos", "Probamos estilos hasta dar con el que va con tu marca", "Evitamos precios y datos que cambian, para que tu jingle te dure años", "Mejoramos el sonido para que se oiga bien en bocina, radio y celular"], q:'jingle', audio:true, c:'s3', img:'servicio-jingle', h:'Jingles para negocios', p:'Una melodía que la gente recuerde y asocie con tu marca.', f:'Desde L 2,500', t:'3 a 5 días',
      intro:'Un jingle hace que tu negocio se quede en la cabeza de la gente. Lo usas en redes, en tu local, en perifoneo o en radio.',
      ideal:['Negocios que quieren ser recordados','Lanzamientos y promociones','Perifoneo y radio','Eventos y temporadas'],
      inc:['Letra con el nombre y el eslogan de tu negocio','Versión de 30 y de 60 segundos','Versión instrumental para fondo','Derechos para uso comercial'],
      pasos:['Nos cuentas qué vendes y qué quieres transmitir','Aprobamos juntos la letra y el estilo musical','Recibes tu jingle en todas sus versiones'],
      tags:['Alegre','Tropical','Urbano','Corporativo','Navideño'],
      top:'jingle-negocio', gal:[['jingle-negocio','Un jingle para tu negocio (ejemplo)'],['servicio-jingle','Producción con calidad de estudio']]},
-    {id:'logo', q:'logo', c:'s4', img:'servicio-logos', h:'Logos y diseño', p:'Identidad visual en vector, lista para imprimir y para redes.', f:'Desde L 1,200', t:'3 a 5 días', extra:['Logo + manual de marca','Con aplicaciones en papelería y redes: L 3,500 – 5,000.'],
+    {id:'logo', hum:["Estudiamos tu negocio y a tus clientes antes de diseñar", "Revisamos letras y proporciones, y que se lea bien hasta en tamaño pequeño", "Lo pasamos a vector real: una imagen hecha con IA es solo un boceto", "Te entregamos todo ordenado y te explicamos cómo usar cada archivo"], q:'logo', c:'s4', img:'servicio-logos', h:'Logos y diseño', p:'Identidad visual en vector, lista para imprimir y para redes.', f:'Desde L 1,200', t:'3 a 5 días', extra:['Logo + manual de marca','Con aplicaciones en papelería y redes: L 3,500 – 5,000.'],
      intro:'Un logo profesional, en vector, que se ve nítido en una tarjeta, en una manta o en la foto de perfil de WhatsApp.',
      ideal:['Negocios nuevos','Marcas que quieren renovarse','Emprendedores que venden en redes'],
      inc:['3 propuestas iniciales','Dos rondas de cambios','Archivos en SVG, PNG y PDF','Versiones horizontal, vertical, ícono y a un color','Paleta de colores y tipografías','Foto de perfil lista para redes'],
      pasos:['Nos cuentas de tu negocio y los estilos que te gustan','Te presentamos 3 propuestas','Afinamos la elegida y te entregamos todos los archivos'],
      top:'logo-mockups', gal:[['logo-mockups','Identidad completa de una marca de ejemplo'],['servicio-logos','Diseño de identidad'],['og-image','Nuestra propia marca: la cinta de AI Creadores']]},
-    {id:'web', q:'landing', c:'s5', img:'servicio-web', h:'Páginas web', p:'Sitios rápidos, con WhatsApp, mapa y catálogo.', f:'Desde L 3,000', t:'1 a 3 semanas',
+    {id:'web', hum:["Escribimos los textos pensando en que la gente te escriba", "Probamos cada botón en celular y computadora antes de publicar", "Configuramos tu dominio, la vista previa al compartir y Google Maps", "Preparamos tu página para que te encuentren Google y los asistentes de IA"], q:'landing', c:'s5', img:'servicio-web', h:'Páginas web', p:'Sitios rápidos, con WhatsApp, mapa y catálogo.', f:'Desde L 3,000', t:'1 a 3 semanas',
      intro:'Una página que trabaja por ti las 24 horas: la gente te encuentra, ve lo que ofreces y te escribe directo a WhatsApp. Esta misma página la hicimos nosotros.',
      ideal:['Negocios que quieren aparecer en Google','Profesionales independientes','Tiendas que venden por WhatsApp'],
      inc:['Diseño a la medida de tu marca','Se ve perfecta en celular','Botón de WhatsApp y mapa','Catálogo o lista de servicios','Configuración del dominio y la publicación','Capacitación para que tú la actualices'],
      pasos:['Reunión para definir secciones y contenido','Te mostramos el diseño para aprobar','Publicamos tu página en tu dominio'],
      extra:['Más opciones','Web de varias páginas: L 6,000 – 10,000. Con tienda o panel: desde L 12,000. Hosting y mantenimiento: L 400 – 800 al mes.'],
      top:'web-ejemplo', gal:[['web-ejemplo','Web de un restaurante (ejemplo)'],['servicio-web','Diseño adaptable a celular'],['hero-bg','Esta página: diseñada y programada por AI Creadores']]},
-    {id:'twin', q:null, c:'s6', img:'servicio-avatares', h:'Gemelos digitales', p:'Tu propio avatar, creado con tu permiso, para hablar por ti en cientos de videos.', f:'Desde L 4,000', t:'1 a 2 semanas',
+    {id:'twin', hum:["Te guiamos en la grabación: luz, ropa y postura", "Revisamos que tu cara y tu voz se vean y suenen naturales", "Cuidamos tu imagen: solo se usa con tu permiso firmado", "Escribimos los guiones para que suenen como tú hablas"], q:null, c:'s6', img:'servicio-avatares', h:'Gemelos digitales', p:'Tu propio avatar, creado con tu permiso, para hablar por ti en cientos de videos.', f:'Desde L 4,000', t:'1 a 2 semanas',
      intro:'Te grabamos unos minutos y creamos tu avatar: un gemelo digital que puede decir cualquier mensaje con tu cara y tu voz, sin volver a grabar.',
      ideal:['Médicos, abogados y asesores','Dueños que son la cara de su negocio','Cursos y capacitaciones','Mensajes en otros idiomas'],
      inc:['Sesión de grabación guiada de 2 a 3 minutos','Clonación de voz, si tú la autorizas','Configuración del avatar en la plataforma','Primer video de prueba','Consentimiento por escrito y explicación de cómo borrarlo'],
      pasos:['Firmamos el consentimiento de imagen y voz','Grabamos tu video de referencia','Recibes tu primer video y apruebas el resultado'],
      top:'gemelo-proceso', gal:[['gemelo-proceso','La grabación y su gemelo digital'],['servicio-avatares','De persona real a gemelo digital'],['roxana-cara','Roxana, nuestra vocera virtual']]},
-    {id:'foto', q:'foto', c:'s7', img:'real-perfume', h:'Fotografía de producto con IA', p:'Fotos de catálogo y publicidad de nivel profesional, sin estudio ni fotógrafo.', f:'Desde L 1,000', t:'2 a 4 días',
+    {id:'foto', hum:["Cuidamos que tu producto se vea exactamente como es: etiqueta, color y forma", "Comparamos cada foto con el original y corregimos lo que la IA cambia", "Elegimos la luz y la escena según lo que vendes y dónde lo vas a publicar", "Te enseñamos a tomar las fotos con tu celular para lograr el mejor resultado"], q:'foto', c:'s7', img:'real-perfume', h:'Fotografía de producto con IA', p:'Fotos de catálogo y publicidad de nivel profesional, sin estudio ni fotógrafo.', f:'Desde L 1,000', t:'2 a 4 días',
      intro:'Partimos de fotos de tu producto real y creamos escenas profesionales a su alrededor. Tu producto se ve como es, pero en una foto de revista.',
      ideal:['Tiendas en línea y catálogos','Restaurantes y reposterías','Cosméticos, joyería y perfumes','Ferreterías y comercios'],
      inc:['5 fotos profesionales por paquete','Fondos y escenas a tu gusto','Formatos para redes, catálogo y web','Dos rondas de cambios'],
      pasos:['Nos envías fotos de tu producto tomadas con celular','Elegimos juntos el estilo de las escenas','Recibes tus fotos listas para vender'],
      gal:[['real-perfume','Perfume'],['real-cafe','Café'],['real-joyeria','Joyería'],['real-baleada','Comida típica'],['real-cosmetico','Cosmética'],['real-tenis','Calzado'],['real-pastel','Repostería'],['real-herramientas','Ferretería']], note:'Todas estas fotos fueron creadas con IA.'},
-    {id:'apps', q:null, c:'s8', img:'app-ejemplo', h:'Apps y proyectos a la medida', p:'Aplicaciones móviles, sistemas, plataformas y automatizaciones para empresas e instituciones.', f:'Precio según proyecto', t:'Según el proyecto',
+    {id:'apps', hum:["Entendemos tu problema antes de proponer tecnología", "Diseñamos las pantallas contigo antes de programar", "Probamos en teléfonos reales y corregimos antes de publicar", "Te acompañamos después de entregar, con soporte y mejoras"], q:null, c:'s8', img:'app-ejemplo', h:'Apps y proyectos a la medida', p:'Aplicaciones móviles, sistemas, plataformas y automatizaciones para empresas e instituciones.', f:'Precio según proyecto', t:'Según el proyecto',
      intro:'Además del contenido creativo, desarrollamos tecnología: apps para Android y iPhone, sistemas web con panel de administración, plataformas y asistentes con IA. Trabajamos con Flutter y Firebase, y desarrollamos Alerta Barrio, la app de alertas vecinales ya disponible para Android.',
      ideal:['Empresas que quieren su propia app','Instituciones y proyectos comunitarios','Sistemas de reservas, pedidos o inventario','Chatbots y automatizaciones con IA'],
      inc:['Análisis del proyecto y propuesta técnica','Diseño de pantallas para aprobar antes de programar','Desarrollo para Android, iPhone y web','Base de datos y panel de administración','Publicación en tiendas de aplicaciones','Soporte y mejoras por plan mensual'],
@@ -573,6 +597,7 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
     const gimg = g => g[0] === 'og-image' ? 'img/og-image.jpg' : `img/${g[0]}.webp`;
     svBody.innerHTML = `<div class="top"><img src="img/${s.top || s.img}.webp" alt=""><div><h3 id="svTitle">${esc(s.h)}</h3><div class="chips"><span class="chip">${esc(s.f)}</span><span class="chip t">Entrega: ${esc(s.t)}</span></div></div></div>
       <div class="in"><p class="intro">${esc(s.intro)}</p>
+      ${s.hum ? `<div class="hum"><h4>Lo que pone nuestro equipo y una app sola no hace</h4><ul>${s.hum.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       <div class="cols"><div><h4>Qué incluye</h4><ul>${li(s.inc)}</ul></div><div><h4>Ideal para</h4><ul>${li(s.ideal)}</ul>${s.tags ? `<h4 style="margin-top:18px">Estilos</h4><div class="tags">${s.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</div></div>
       <div><h4>Cómo funciona</h4><ol>${li(s.pasos)}</ol></div>
       ${s.extra ? `<div class="feat"><div><b>${esc(s.extra[0])}</b><span>${esc(s.extra[1])}</span></div></div>` : ''}
