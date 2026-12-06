@@ -99,6 +99,7 @@ input::placeholder,textarea::placeholder{color:#6B77A8}
 .done h2{font:900 28px Montserrat,sans-serif;margin-bottom:8px}
 .folio{display:inline-block;margin:14px 0 20px;padding:10px 18px;border-radius:12px;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.4);font:800 18px Montserrat,sans-serif;letter-spacing:1px}
 .done p{color:var(--mute);max-width:520px;margin:0 auto 12px}
+.done .small{color:var(--mute);font-size:13.5px;margin-top:14px}
 .done .nav{max-width:460px;margin:22px auto 0;flex-direction:column}
 .sending{display:flex;align-items:center;gap:12px;color:var(--mute);margin-top:14px}
 .spin{width:20px;height:20px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--cyan);animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
@@ -340,6 +341,7 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
   const vf = st => (st.f || []).filter(f => on(f.when));
   let steps = [];
   const KEY = 'aic-form-' + svcId;
+  const T0 = Date.now();
   let data = {};
   try { data = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
   const files = {};
@@ -443,7 +445,7 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
     const st = steps[step];
     const pct = Math.round((step + 1) / steps.length * 100);
     const tips = st.tips ? `<div class="tips"><b>Consejos</b><ul>${st.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : '';
-    const body = st.review ? `<dl class="sum">${summary()}</dl><div class="f" data-k="_ok"><label class="check"><input type="checkbox" id="okChk"><span>Confirmo que la información es correcta.</span></label><p class="msg">Confirma para enviar.</p></div>` : tips + vf(st).map(field).join('');
+    const body = st.review ? `<dl class="sum">${summary()}</dl><input type="text" name="sitio_web" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><div class="f" data-k="_ok"><label class="check"><input type="checkbox" id="okChk"><span>Confirmo que la información es correcta.</span></label><p class="msg">Confirma para enviar.</p></div>` : tips + vf(st).map(field).join('');
     app.innerHTML = `<h1>${svc.ic} <span class="g">${esc(svc.n)}</span></h1><div class="prog"><div class="row"><b>${esc(st.t)}</b><span>Paso ${step + 1} de ${steps.length}</span></div><div class="bar"><i></i></div></div><form class="card" novalidate><p class="sub">${esc(st.s)}</p>${body}<div class="nav">${step ? '<button type="button" class="btn ghost" id="back">Atrás</button>' : ''}<button type="submit" class="btn main">${st.review ? 'Enviar' : 'Continuar'}</button></div></form>`;
     requestAnimationFrame(() => { const b = app.querySelector('.bar i'); if (b) b.style.width = pct + '%'; });
     bind(st);
@@ -458,10 +460,10 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 
   const folio = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return 'AIC-' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(); };
 
-  function texto(code) {
-    const lines = ['Hola AI Creadores, envío mi formulario.', 'Servicio: ' + svc.n, 'Folio: ' + code, ''];
+  function texto(code, subidos) {
+    const lines = [subidos ? 'Hola AI Creadores, acabo de llenar el formulario y quiero confirmar mi pedido.' : 'Hola AI Creadores, envío mi formulario.', 'Servicio: ' + svc.n, 'Folio: ' + code, ''];
     steps.filter(s => s.f).forEach(s => vf(s).forEach(f => {
-      if (f.type === 'file') { const n = (files[f.k] || []).length; if (n) lines.push(`${f.l}: ${n} archivo(s), los adjunto en este chat`); return; }
+      if (f.type === 'file') { const n = (files[f.k] || []).length; if (n) lines.push(`${f.l}: ${n} archivo(s), ${subidos ? 'ya los subí en el formulario' : 'los adjunto en este chat'}`); return; }
       const v = show(data[f.k]); if (v) lines.push(`${f.l}: ${v}`);
     }));
     return lines.join('\n');
@@ -507,16 +509,23 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
     const code = folio();
     const btn = app.querySelector('button[type=submit]');
     let online = false;
-    if (FIREBASE) {
+    const bot = ($('#hp') && $('#hp').value) || Date.now() - T0 < 20000;
+    if (FIREBASE && !bot) {
       btn.disabled = true;
       btn.insertAdjacentHTML('afterend', '<div class="sending"><div class="spin"></div>Enviando tus archivos…</div>');
       try { await sendFirebase(code); online = true; } catch (e) { console.error(e); }
     }
     try { localStorage.removeItem(KEY); } catch (e) {}
-    const msg = texto(code);
+    const msg = texto(code, online);
     const n = Object.values(files).reduce((a, l) => a + l.length, 0);
-    const waBtn = WHATSAPP ? `<a class="btn wa" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${online ? 'Avisar por WhatsApp' : 'Enviar por WhatsApp'}</a>` : '';
-    app.innerHTML = `<div class="card done"><div class="ok">✓</div><h2>${online ? '¡Recibido!' : '¡Casi listo!'}</h2><div class="folio">${code}</div>${online ? '<p>Ya tenemos tu información y tus archivos. Te escribimos por WhatsApp para confirmar y empezar.</p>' : `<p>Toca el botón para enviarnos tu formulario por WhatsApp.${n ? (n > 1 ? ' Después adjunta en ese mismo chat tus ' + n + ' archivos.' : ' Después adjunta tu archivo en ese mismo chat.') : ''}</p>`}<div class="nav">${waBtn}<button type="button" class="btn ghost" id="copy">Copiar resumen</button><a class="btn ghost" href="./">Volver a AI Creadores</a></div></div>`;
+    const waHref = WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}` : '';
+    const nota = n > 1 ? ' Después adjunta en ese mismo chat tus ' + n + ' archivos.' : n ? ' Después adjunta tu archivo en ese mismo chat.' : '';
+    const body = online && waHref
+      ? `<h2>Último paso: confírmalo por WhatsApp</h2><div class="folio">${code}</div><p>Tu información y tus archivos ya están guardados. Toca el botón para enviarnos el resumen: así sabemos que eres tú y empezamos con tu cotización.</p><div class="nav"><a class="btn wa" href="${waHref}" target="_blank" rel="noopener">Confirmar por WhatsApp</a><button type="button" class="btn ghost" id="copy">Copiar resumen</button></div><p class="small">Tu pedido se atiende cuando recibimos tu mensaje.</p>`
+      : online
+      ? `<h2>¡Recibido!</h2><div class="folio">${code}</div><p>Ya tenemos tu información y tus archivos. Te escribimos por WhatsApp para confirmar y empezar.</p><div class="nav"><button type="button" class="btn ghost" id="copy">Copiar resumen</button><a class="btn ghost" href="./">Volver a AI Creadores</a></div>`
+      : `<h2>¡Casi listo!</h2><div class="folio">${code}</div><p>Toca el botón para enviarnos tu formulario por WhatsApp.${nota}</p><div class="nav">${waHref ? `<a class="btn wa" href="${waHref}" target="_blank" rel="noopener">Enviar por WhatsApp</a>` : ''}<button type="button" class="btn ghost" id="copy">Copiar resumen</button><a class="btn ghost" href="./">Volver a AI Creadores</a></div>`;
+    app.innerHTML = `<div class="card done"><div class="ok">✓</div>${body}</div>`;
     $('#copy').onclick = async () => { try { await navigator.clipboard.writeText(msg); $('#copy').textContent = 'Resumen copiado'; } catch (e) { $('#copy').textContent = 'No se pudo copiar'; } };
     scrollTo({top:0, behavior:'smooth'});
   }
