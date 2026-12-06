@@ -226,7 +226,7 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
 </style>
 <section class="band" id="avatares">
   <div class="wrap av">
-    <div class="phone rv"><img src="img/roxana-presentadora.webp" alt="Roxana, presentadora virtual creada con IA" loading="lazy"><div class="live"><i></i>Presentadora creada con IA</div></div>
+    <div class="phone rv"><img src="img/roxana-presentadora.webp?v=2" alt="Roxana, presentadora virtual creada con IA" loading="lazy"><div class="live"><i></i>Presentadora creada con IA</div></div>
     <div>
       <h2 class="rv">Tu propio presentador, <span class="g">sin cámaras ni estudio</span></h2>
       <p class="lead rv">Escribe el mensaje y un presentador virtual lo dice con voz natural en español, en un video listo para Reels y TikTok. También podemos crear tu gemelo digital o el de tu vocero, siempre con autorización por escrito.</p>
@@ -404,7 +404,7 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
     <p class="lead rv">Detrás de cada proyecto hay una persona que lo dirige y lo revisa. Y cuando usamos un presentador virtual, lo decimos.</p>
     <div class="team">
       <div class="person rv"><div class="ring"><div>E</div><!-- Cambiar por: <img src="img/edgar.webp" alt="Edgar"> --></div><div><h3>Edgar</h3><div class="role">Fundador y director creativo</div><p>Desarrollador de aplicaciones y páginas web. Dirige cada proyecto y combina las herramientas de IA para que el resultado se vea profesional.</p></div></div>
-      <div class="person rv"><div class="ring"><img src="img/roxana-cara.webp" alt="Roxana, vocera virtual creada con IA"></div><div><h3>Roxana</h3><div class="role">Vocera virtual · creada con IA</div><p>Nuestra presentadora digital. Aparece en videos y mensajes de AI Creadores, y muestra lo que un avatar puede hacer por tu marca.</p></div></div>
+      <div class="person rv"><div class="ring"><img src="img/roxana-cara.webp?v=2" alt="Roxana, vocera virtual creada con IA"></div><div><h3>Roxana</h3><div class="role">Vocera virtual · creada con IA</div><p>Nuestra presentadora digital. Aparece en videos y mensajes de AI Creadores, y muestra lo que un avatar puede hacer por tu marca.</p></div></div>
     </div>
   </div>
 </section>
@@ -588,13 +588,16 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
      extra:['Pagos por etapas','Los proyectos grandes se dividen en fases, y se paga cada una al aprobarla.'],
      gal:[['app-ejemplo','App de pedidos para un restaurante (ejemplo)'],['web-ejemplo','Web y móvil conectadas'],['estudio-1','Desarrollo con IA']]}
   ];
-  $('#bento').innerHTML = svc.map(s => `<article class="tile rv ${s.c}" data-id="${s.id}"><img src="img/${s.img}.webp" alt="" loading="lazy"><div class="tx"><h3>${esc(s.h)}</h3><p>${esc(s.p)}</p><span class="from">${esc(s.f)}</span><button class="more" type="button" data-id="${s.id}">Ver detalles →</button></div></article>`).join('');
+  // Versión de imágenes: sube el número cuando reemplaces una foto con el mismo nombre.
+  const IMGV = {'servicio-video':2, 'roxana-presentadora':2, 'roxana-cara':2};
+  const im = n => `img/${n}.webp` + (IMGV[n] ? `?v=${IMGV[n]}` : '');
+  $('#bento').innerHTML = svc.map(s => `<article class="tile rv ${s.c}" data-id="${s.id}"><img src="${im(s.img)}" alt="" loading="lazy"><div class="tx"><h3>${esc(s.h)}</h3><p>${esc(s.p)}</p><span class="from">${esc(s.f)}</span><button class="more" type="button" data-id="${s.id}">Ver detalles →</button></div></article>`).join('');
   const dlg = $('#sv'), svBody = $('#svBody');
   const li = a => a.map(x => `<li>${esc(x)}</li>`).join('');
   const openSvc = id => {
     const s = svc.find(x => x.id === id); if (!s) return;
-    const gimg = g => g[0] === 'og-image' ? 'img/og-image.jpg' : `img/${g[0]}.webp`;
-    svBody.innerHTML = `<div class="top"><img src="img/${s.top || s.img}.webp" alt=""><div><h3 id="svTitle">${esc(s.h)}</h3><div class="chips"><span class="chip">${esc(s.f)}</span><span class="chip t">Entrega: ${esc(s.t)}</span></div></div></div>
+    const gimg = g => g[0] === 'og-image' ? 'img/og-image.jpg' : im(g[0]);
+    svBody.innerHTML = `<div class="top"><img src="${im(s.top || s.img)}" alt=""><div><h3 id="svTitle">${esc(s.h)}</h3><div class="chips"><span class="chip">${esc(s.f)}</span><span class="chip t">Entrega: ${esc(s.t)}</span></div></div></div>
       <div class="in"><p class="intro">${esc(s.intro)}</p>
       ${s.hum ? `<div class="hum"><h4>Lo que pone nuestro equipo y una app sola no hace</h4><ul>${s.hum.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       <div class="cols"><div><h4>Qué incluye</h4><ul>${li(s.inc)}</ul></div><div><h4>Ideal para</h4><ul>${li(s.ideal)}</ul>${s.tags ? `<h4 style="margin-top:18px">Estilos</h4><div class="tags">${s.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</div></div>
@@ -617,7 +620,7 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
 
   const real = [['real-perfume','Perfume'],['real-cafe-casa','Café'],['real-joyeria','Joyería'],['real-baleada','Baleada'],['real-tenis','Calzado'],['real-pastel','Repostería'],['real-herramientas','Ferretería'],['real-cosmetico','Cosmética']];
   const pics = $('#pics'), score = $('#score b');
-  pics.innerHTML = real.map(([f, n]) => `<div class="pw"><button class="zoom" type="button" aria-label="Ver foto de ${esc(n)} más grande" data-src="img/${f}.webp" data-cap="${esc(n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button><button class="pic" type="button" aria-pressed="false" aria-label="Foto de ${esc(n)}"><img src="img/${f}.webp" alt="Fotografía de ${esc(n)}" loading="lazy"><span class="mk"></span><span class="lab"><span>Creada con IA</span><br>${esc(n)}</span></button></div>`).join('');
+  pics.innerHTML = real.map(([f, n]) => `<div class="pw"><button class="zoom" type="button" aria-label="Ver foto de ${esc(n)} más grande" data-src="${im(f)}" data-cap="${esc(n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button><button class="pic" type="button" aria-pressed="false" aria-label="Foto de ${esc(n)}"><img src="img/${f}.webp" alt="Fotografía de ${esc(n)}" loading="lazy"><span class="mk"></span><span class="lab"><span>Creada con IA</span><br>${esc(n)}</span></button></div>`).join('');
   let done = false;
   const lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap');
   const openLb = (src, cap) => { lbImg.src = src; lbImg.alt = cap; lbCap.textContent = cap; lb.showModal(); };
