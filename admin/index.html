@@ -506,7 +506,7 @@ dialog.wide{width:min(620px,94vw)}
       A.onAuthStateChanged(auth, async user => {
         if (!user) { FB = null; gate(`<p>Entra con tu cuenta de Google para ver tus solicitudes, tiendas y cobros.</p><button class="btn main" id="glogin">${I('check')}Entrar con Google</button><p class="err" id="gerr"></p>`); $('#glogin').onclick = login; return; }
         if (!user.emailVerified || !ADMINS.includes(user.email)) { gate(`<p>La cuenta ${esc(user.email)} no tiene acceso a este panel.</p><button class="btn" id="gout">Usar otra cuenta</button>`); $('#gout').onclick = () => A.signOut(auth); return; }
-        FB = {db:F.getFirestore(app), st:S.getStorage(app), doc:F.doc, setDoc:F.setDoc, serverTimestamp:F.serverTimestamp, ref:S.ref, url:S.getDownloadURL, user, out:() => A.signOut(auth)};
+        FB = {db:F.getFirestore(app), st:S.getStorage(app), doc:F.doc, setDoc:F.setDoc, serverTimestamp:F.serverTimestamp, ref:S.ref, url:S.getDownloadURL, user, out:() => A.signOut(auth).then(() => location.replace('/'))};
         gate('<p>Cargando tus datos…</p><div class="spin"></div>');
         try {
           const snap = await F.getDoc(F.doc(FB.db, 'admin', 'estado'));

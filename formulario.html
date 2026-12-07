@@ -339,7 +339,7 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
   const off = k => cfg.servicios && cfg.servicios[k] === false;
   const waLink = WHATSAPP ? `<a class="btn" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>` : '';
   if (cfg.formularios === false) { app.innerHTML = `<h1>Por ahora no estamos recibiendo <span class="g">formularios</span></h1><p class="lead">Escríbenos y te atendemos directamente.</p><div class="nav">${waLink}<a class="btn ghost" href="./">Volver a AI Creadores</a></div>`; return; }
-  if (svc && off(svcId)) { app.innerHTML = `<h1>${esc(svc.n)} no está disponible por ahora</h1><p class="lead">Escríbenos y te contamos cuándo vuelve.</p><div class="nav">${waLink}<a class="btn ghost" href="formulario.html">Ver otros servicios</a></div>`; return; }
+  if (svc && off(svcId)) { app.innerHTML = `<h1>${esc(svc.n)} no está disponible por ahora</h1><p class="lead">Escríbenos y te contamos cuándo vuelve.</p><div class="nav">${waLink}<a class="btn ghost" href="/formulario">Ver otros servicios</a></div>`; return; }
 
   if (!svc) {
     app.innerHTML = `<h1>Cuéntanos tu <span class="g">proyecto</span></h1><p class="lead">Elige el servicio que contrataste. Te tomará unos minutos y con eso empezamos a trabajar.</p><div class="hub">${Object.entries(S).filter(([k]) => !off(k)).map(([k, v]) => `<a href="?s=${k}"><div class="ic">${v.ic}</div><b>${esc(v.n)}</b><span>${esc(v.d)}</span></a>`).join('')}</div>`;
