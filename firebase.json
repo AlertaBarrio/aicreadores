@@ -76,12 +76,12 @@
     "redirects": [
       {
         "source": "/mitienda",
-        "destination": "https://aistore-hn-pruebas-panel.web.app/",
+        "destination": "https://panel.aicreadores.com/",
         "type": 302
       },
       {
         "source": "/mitienda/**",
-        "destination": "https://aistore-hn-pruebas-panel.web.app/",
+        "destination": "https://panel.aicreadores.com/",
         "type": 302
       }
     ]
