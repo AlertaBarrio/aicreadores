@@ -2,6 +2,17 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<style id="ldcss">html{background:#01062A}
+#ld{position:fixed;inset:0;z-index:2147483000;display:grid;place-content:center;justify-items:center;gap:22px;background:#01062A;transition:opacity .4s ease,visibility .4s;animation:ldo .4s 6s forwards}
+#ld img{width:72px;height:72px;animation:ldb 1.6s cubic-bezier(.2,.7,.2,1) infinite}
+#ld i{display:block;width:140px;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;position:relative}
+#ld i::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(100deg,#00C2FF,#2F6BFF 30%,#8A2BFF 62%,#FF1FD1);animation:lds 1.1s cubic-bezier(.2,.7,.2,1) infinite}
+#ld.out{opacity:0;visibility:hidden}
+@keyframes lds{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+@keyframes ldb{50%{transform:scale(1.06);filter:drop-shadow(0 0 18px rgba(138,43,255,.6))}}
+@keyframes ldo{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#ld img,#ld i::after{animation:none}}
+</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Panel · AI Creadores</title>
 <link rel="icon" href="img/favicon.png">
@@ -316,6 +327,8 @@ dialog.wide{width:min(620px,94vw)}
 </style>
 </head>
 <body>
+<div id="ld" role="status" aria-label="Cargando"><img src="img/logo-ai.png" alt="" width="72" height="72"><i></i></div>
+<script>(function(){var d=document.getElementById('ld'),done=0;function hide(){if(done||!d)return;done=1;var w=Math.max(0,800-(window.performance?performance.now():800));setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove()},450)},w)}if(document.readyState==='complete')hide();else{addEventListener('load',hide);document.addEventListener('DOMContentLoaded',function(){setTimeout(hide,2500)})}addEventListener('pageshow',function(e){if(e.persisted)hide()})})();</script>
 <div class="app">
   <aside class="rail">
     <div class="brand"><img src="img/logo-ai.png" alt=""><div><b>AI Creadores</b><small>Panel general</small></div></div>

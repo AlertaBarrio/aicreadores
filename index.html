@@ -2,6 +2,17 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<style id="ldcss">html{background:#01062A}
+#ld{position:fixed;inset:0;z-index:2147483000;display:grid;place-content:center;justify-items:center;gap:22px;background:#01062A;transition:opacity .4s ease,visibility .4s;animation:ldo .4s 6s forwards}
+#ld img{width:72px;height:72px;animation:ldb 1.6s cubic-bezier(.2,.7,.2,1) infinite}
+#ld i{display:block;width:140px;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;position:relative}
+#ld i::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(100deg,#00C2FF,#2F6BFF 30%,#8A2BFF 62%,#FF1FD1);animation:lds 1.1s cubic-bezier(.2,.7,.2,1) infinite}
+#ld.out{opacity:0;visibility:hidden}
+@keyframes lds{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+@keyframes ldb{50%{transform:scale(1.06);filter:drop-shadow(0 0 18px rgba(138,43,255,.6))}}
+@keyframes ldo{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#ld img,#ld i::after{animation:none}}
+</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Creadores · Laboratorio de Inteligencia Artificial</title>
 <meta name="description" content="Tú traes la idea, nosotros la inteligencia. Videos con avatares, jingles, logos, fotos de producto, páginas web y apps con inteligencia artificial y dirección creativa humana, en Honduras.">
@@ -56,6 +67,8 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
 </style>
 </head>
 <body>
+<div id="ld" role="status" aria-label="Cargando"><img src="img/logo-ai.png" alt="" width="72" height="72"><i></i></div>
+<script>(function(){var d=document.getElementById('ld'),done=0;function hide(){if(done||!d)return;done=1;var w=Math.max(0,800-(window.performance?performance.now():800));setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove()},450)},w)}if(document.readyState==='complete')hide();else{addEventListener('load',hide);document.addEventListener('DOMContentLoaded',function(){setTimeout(hide,2500)})}addEventListener('pageshow',function(e){if(e.persisted)hide()})})();</script>
 
 <style>
 .nav{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
@@ -541,7 +554,35 @@ footer .in{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,
   <div class="fbrand"><a class="brand" href="#inicio"><img src="img/logo-ai.png" alt=""><span><b>AI</b> CREADORES</span></a><p>Laboratorio de inteligencia artificial en Honduras. <span class="g">Pensamos con Inteligencia.</span></p></div>
   <nav class="fcol" aria-label="Pie de página"><b>Explora</b><a href="#servicios">Servicios</a><a href="politica.html">Marketing político</a><a href="#cotizador">Cotizador</a><a href="#proyectos">Proyectos</a><a href="#productos">AI Store</a><a href="#preguntas">Preguntas</a></nav>
   <div class="fcol"><b>Contacto</b><a href="formulario.html">Hacer mi pedido</a><a href="mailto:hola@aicreadores.com">hola@aicreadores.com</a><a href="#contacto" data-wa>WhatsApp</a></div>
-</div><div class="fbot">© 2026 AI Creadores · Honduras · Hecho con inteligencia artificial y revisión humana.</div></footer>
+</div><div class="fbot"><span>© 2026 AI Creadores · Honduras · Hecho con inteligencia artificial y revisión humana.</span><button type="button" class="lock" id="lockBtn" aria-label="Acceso para tiendas y equipo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><span>Acceso</span></button></div></footer>
+<style>
+.fbot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lock{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 13px Inter,sans-serif;cursor:pointer;transition:color .2s,border-color .2s}
+.lock:hover,.lock:focus-visible{color:#fff;border-color:rgba(0,229,255,.55)}
+dialog.acc{width:min(420px,calc(100% - 28px));margin:auto;padding:0;border:1px solid var(--line);border-radius:26px;background:var(--bg2);color:var(--ink)}
+dialog.acc::backdrop{background:rgba(1,4,24,.78);backdrop-filter:blur(6px)}
+dialog.acc[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
+.acc-in{position:relative;padding:30px 24px 24px;display:grid;gap:14px;text-align:center}
+.acc-in::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:26px 26px 0 0;background:var(--grad)}
+.acc-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.06);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.acc-ic{justify-self:center;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,rgba(0,229,255,.18),rgba(138,43,255,.22));border:1px solid rgba(0,229,255,.3)}
+.acc h2{margin:0;font:900 24px Montserrat,sans-serif}
+.acc-sub{margin:-6px 0 4px;color:var(--mute);font-size:14.5px}
+.acc-main{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;text-align:left;text-decoration:none;color:#fff;background:linear-gradient(135deg,rgba(0,229,255,.1),rgba(255,31,209,.08));border:1px solid rgba(0,229,255,.35);transition:transform .2s,border-color .2s}
+.acc-main:hover{transform:translateY(-1px);border-color:rgba(0,229,255,.7)}
+.acc-main img{width:44px;height:44px;flex:none}
+.acc-main span{flex:1;min-width:0}.acc-main b{display:block;font:800 16px Montserrat,sans-serif}.acc-main small{color:#C9D1F0;font-size:13.5px}
+.acc-main em{font-style:normal;font-size:28px;color:var(--cyan)}
+.acc-team{border-top:1px solid var(--line);padding-top:12px;text-align:left}
+.acc-team summary{cursor:pointer;color:var(--mute);font-size:13.5px;font-weight:600;list-style:none;text-align:center}
+.acc-team summary::-webkit-details-marker{display:none}
+.acc-team[open] summary{margin-bottom:10px}
+.acc-team a{display:block;padding:12px 14px;margin-top:8px;border-radius:14px;border:1px solid var(--line);color:#fff;text-decoration:none;font-weight:600;font-size:14.5px}
+.acc-team a:hover{border-color:rgba(0,229,255,.55)}
+</style>
+<dialog class="acc" id="acceso" aria-labelledby="accT"><div class="acc-in"><button type="button" class="acc-x" data-close aria-label="Cerrar">×</button><span class="acc-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></span><h2 id="accT">Acceso</h2><p class="acc-sub">Entra con tu cuenta de Google. No te pedimos contraseña.</p><a class="acc-main" id="accStore" href="#"><img src="img/logo-ai.png" alt=""><span><b>Mi tienda AI Store</b><small>Sube productos, mira tus pedidos y tus ventas.</small></span><em aria-hidden="true">›</em></a><details class="acc-team"><summary>Equipo AI Creadores</summary><a href="admin/">Administración de la web</a><a id="accStoreAdmin" href="#">Administración de AI Store</a></details></div></dialog>
+<script>(function(){var PANEL='https://aistore-hn-pruebas-panel.web.app/';var dlg=document.getElementById('acceso');document.getElementById('accStore').href=PANEL;document.getElementById('accStoreAdmin').href=PANEL+'admin';function open(){if(!dlg.open)dlg.showModal()}document.getElementById('lockBtn').addEventListener('click',open);dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});dlg.addEventListener('close',function(){if(location.hash==='#acceso')history.replaceState(null,'',location.pathname+location.search)});function chk(){if(location.hash==='#acceso')open()}addEventListener('hashchange',chk);chk();})();</script>
+
 <a class="wa" id="waFloat" href="#contacto" aria-label="Escribir por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2 4.7 4.7 0 0 0 1 2.5 10.8 10.8 0 0 0 4.1 3.6c1.5.7 2.1.7 2.9.6a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.5-.3z"/></svg></a>
 <style>
 dialog.sv{width:min(940px,100%);max-height:min(92vh,100%);margin:auto;padding:0;border:1px solid var(--line);border-radius:28px;background:var(--bg2);color:var(--ink);overflow:hidden}
