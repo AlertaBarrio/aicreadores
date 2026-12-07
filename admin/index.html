@@ -481,11 +481,16 @@ dialog.wide{width:min(620px,94vw)}
   };
   const paintSync = () => { const el = document.getElementById('sync'); if (el) { el.className = 'sync ' + syncState; el.lastChild.textContent = {ok:'Guardado en la nube', wait:'Guardando…', err:'No se pudo guardar, revisa tu internet'}[syncState]; } };
   const publicCfg = () => ({formularios:!!db.settings.formularios, registroTiendas:!!db.settings.registroTiendas, servicios:db.settings.servicios, whatsapp:String(db.settings.whatsapp || '').replace(/\D/g, '')});
+  let lastPagos = null;
   async function push() {
     try {
       await FB.setDoc(FB.doc(FB.db, 'admin', 'estado'), {json:JSON.stringify(db), actualizado:FB.serverTimestamp(), por:FB.user.email});
       const pc = JSON.stringify(publicCfg());
       if (pc !== lastPublic) { await FB.setDoc(FB.doc(FB.db, 'publico', 'config'), publicCfg()); lastPublic = pc; }
+      // Cuentas para que las tiendas de AI Store paguen su plan: documento aparte
+      // para no tocar la configuración pública si algo falla.
+      const cu = String(db.settings.cuentas || '').slice(0, 1500);
+      if (cu !== lastPagos) { try { await FB.setDoc(FB.doc(FB.db, 'publico', 'pagos'), {cuentas:cu}); lastPagos = cu; } catch (e) { console.warn('pagos', e); } }
       syncState = 'ok';
     } catch (e) { console.error(e); syncState = 'err'; }
     paintSync();
