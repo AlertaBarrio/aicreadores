@@ -80,7 +80,7 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
 @keyframes menuin{from{opacity:0;transform:translateY(-12px)}}
 .menu nav{display:grid;gap:4px}
 .menu nav a{font:800 clamp(26px,7vw,40px)/1.25 Montserrat,sans-serif;text-decoration:none;color:var(--ink);opacity:0;transform:translateY(10px);animation:menuit .45s cubic-bezier(.2,.7,.2,1) forwards}
-.menu nav a:nth-child(2){animation-delay:.03s}.menu nav a:nth-child(3){animation-delay:.06s}.menu nav a:nth-child(4){animation-delay:.09s}.menu nav a:nth-child(5){animation-delay:.12s}.menu nav a:nth-child(6){animation-delay:.15s}.menu nav a:nth-child(7){animation-delay:.18s}
+.menu nav a:nth-child(2){animation-delay:.03s}.menu nav a:nth-child(3){animation-delay:.06s}.menu nav a:nth-child(4){animation-delay:.09s}.menu nav a:nth-child(5){animation-delay:.12s}.menu nav a:nth-child(6){animation-delay:.15s}.menu nav a:nth-child(7){animation-delay:.18s}.menu nav a:nth-child(8){animation-delay:.21s}
 @keyframes menuit{to{opacity:1;transform:none}}
 .menu nav a:hover{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .mcta{display:grid;gap:10px;max-width:420px}.mfoot{font:800 18px Montserrat,sans-serif}
@@ -88,13 +88,13 @@ body.lock{overflow:hidden}body.lock .wa,body.lock .qbar{display:none}
 </style>
 <header class="nav" id="nav"><div class="in">
   <a class="brand" href="#inicio"><img src="img/logo-ai.png" alt="Logo de AI Creadores"><span><b>AI</b> CREADORES</span></a>
-  <nav class="links" aria-label="Secciones"><a href="#real">¿Real o IA?</a><a href="#servicios">Servicios</a><a href="#avatares">Avatares</a><a href="#cotizador">Cotizador</a><a href="#proyectos">Proyectos</a><a href="#productos">AI Store</a><a href="#preguntas">Preguntas</a></nav>
+  <nav class="links" aria-label="Secciones"><a href="#real">¿Real o IA?</a><a href="#servicios">Servicios</a><a href="#politica">Política</a><a href="#avatares">Avatares</a><a href="#cotizador">Cotizador</a><a href="#proyectos">Proyectos</a><a href="#productos">AI Store</a><a href="#preguntas">Preguntas</a></nav>
   <a class="btn ghost" href="#contacto">Contáctanos</a>
   <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </div><div class="prog" id="prog" aria-hidden="true"></div></header>
 <div class="menu" id="menu" hidden>
   <nav aria-label="Menú">
-    <a href="#real">¿Real o IA?</a><a href="#servicios">Servicios</a><a href="#avatares">Avatares</a><a href="#cotizador">Cotizador</a><a href="#proyectos">Proyectos</a><a href="#productos">AI Store</a><a href="#preguntas">Preguntas</a>
+    <a href="#real">¿Real o IA?</a><a href="#servicios">Servicios</a><a href="politica.html">Marketing político</a><a href="#avatares">Avatares</a><a href="#cotizador">Cotizador</a><a href="#proyectos">Proyectos</a><a href="#productos">AI Store</a><a href="#preguntas">Preguntas</a>
   </nav>
   <div class="mcta"><a class="btn main" href="formulario.html">Hacer mi pedido</a><a class="btn ghost" href="#contacto" data-wa>Escribir por WhatsApp</a></div>
   <p class="mfoot"><span class="g">Pensamos con Inteligencia.</span></p>
@@ -242,6 +242,39 @@ body.lock{overflow:hidden}body.lock .wa,body.lock .qbar{display:none}
 @media(max-width:860px){.whyus{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.whyus{padding:22px;gap:20px}.whyus .wg{gap:16px 14px}.whyus .wg b{font-size:14.5px}.whyus .wg span{font-size:13.5px;line-height:1.45;display:block}.whyus .wl p{font-size:15px}}
 </style>
+
+<style>
+.pol{position:relative;overflow:hidden;background:radial-gradient(60% 80% at 100% 0%,rgba(255,31,209,.22),transparent 60%),radial-gradient(60% 80% at 0% 100%,rgba(255,122,24,.16),transparent 60%),var(--bg2)}
+.pol .ph{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,60px);align-items:end}
+.pol .kick{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border:1px solid rgba(255,31,209,.45);border-radius:999px;color:#FFC2F2;font-size:14px;font-weight:600;background:rgba(255,31,209,.08)}
+.pol .kick i{width:8px;height:8px;border-radius:50%;background:#FF1FD1;box-shadow:0 0 14px #FF1FD1;animation:pulse 2s infinite}
+.pol h2{margin-top:18px}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.pc{position:relative;padding:22px;border-radius:22px;background:rgba(10,19,69,.72);border:1px solid var(--line);transition:border-color .3s,transform .3s}
+.pc:hover{border-color:rgba(255,31,209,.55);transform:translateY(-4px)}
+.pc .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,31,209,.14);margin-bottom:14px}
+.pc .ic svg{width:24px;height:24px;fill:none;stroke:#FF6FE0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pc b{display:block;font:800 17px/1.2 Montserrat,sans-serif}.pc span{display:block;color:var(--mute);font-size:14.5px;margin-top:6px}
+.pol .pcta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.pol .from{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(0,229,255,.14);color:var(--cyan);font:700 14px Inter,sans-serif}
+@media(max-width:980px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pol .ph{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.pgrid{gap:10px}.pc{padding:16px}.pc .ic{width:40px;height:40px;margin-bottom:10px}.pc b{font-size:15px}.pc span{font-size:13px;line-height:1.45}}
+</style>
+<section class="band pol" id="politica">
+  <div class="wrap">
+    <div class="ph">
+      <div><span class="kick rv"><i></i>Nuevo · División política</span><h2 class="rv">Marketing político <span class="g">con inteligencia</span></h2></div>
+      <p class="lead rv" style="margin:0">Te componemos tu canción de campaña y armamos toda tu estrategia, de principio a fin. Creatividad con IA, dirección humana profesional y reglas claras: sin noticias falsas ni deepfakes.</p>
+    </div>
+    <div class="pgrid">
+      <div class="pc rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><b>Canción y jingle de campaña</b><span>La canción que tu gente canta, para radio, perifoneo y redes.</span></div>
+      <div class="pc rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><b>Estrategia completa</b><span>Diagnóstico, mensaje, plan de contenidos y calendario.</span></div>
+      <div class="pc rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div><b>Videos con IA</b><span>Tu gemelo digital, solo con tu permiso firmado.</span></div>
+      <div class="pc rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4M7 8h6M7 12h10"/></svg></div><b>Imagen y web</b><span>Logo de campaña, afiches, vallas, redes y tu página.</span></div>
+    </div>
+    <div class="pcta rv"><a class="btn main" href="politica.html">Ver marketing político</a><a class="btn ghost" id="waPolHome" href="#contacto">Cotizar por WhatsApp</a><span class="from">Cotizar</span></div>
+  </div>
+</section>
 
 <style>
 .av{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center}
@@ -506,7 +539,7 @@ footer .in{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,
 </section>
 <footer><div class="in">
   <div class="fbrand"><a class="brand" href="#inicio"><img src="img/logo-ai.png" alt=""><span><b>AI</b> CREADORES</span></a><p>Laboratorio de inteligencia artificial en Honduras. <span class="g">Pensamos con Inteligencia.</span></p></div>
-  <nav class="fcol" aria-label="Pie de página"><b>Explora</b><a href="#servicios">Servicios</a><a href="#cotizador">Cotizador</a><a href="#proyectos">Proyectos</a><a href="#productos">AI Store</a><a href="#preguntas">Preguntas</a></nav>
+  <nav class="fcol" aria-label="Pie de página"><b>Explora</b><a href="#servicios">Servicios</a><a href="politica.html">Marketing político</a><a href="#cotizador">Cotizador</a><a href="#proyectos">Proyectos</a><a href="#productos">AI Store</a><a href="#preguntas">Preguntas</a></nav>
   <div class="fcol"><b>Contacto</b><a href="formulario.html">Hacer mi pedido</a><a href="mailto:hola@aicreadores.com">hola@aicreadores.com</a><a href="#contacto" data-wa>WhatsApp</a></div>
 </div><div class="fbot">© 2026 AI Creadores · Honduras · Hecho con inteligencia artificial y revisión humana.</div></footer>
 <a class="wa" id="waFloat" href="#contacto" aria-label="Escribir por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2 4.7 4.7 0 0 0 1 2.5 10.8 10.8 0 0 0 4.1 3.6c1.5.7 2.1.7 2.9.6a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.5-.3z"/></svg></a>
@@ -590,7 +623,7 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
   const word = $('#word'); let wi = 0;
   if (!reduce) setInterval(() => { word.classList.add('out'); setTimeout(() => { wi = (wi + 1) % words.length; word.textContent = words[wi]; word.classList.remove('out'); }, 400); }, 2600);
 
-  const mq = ['Videos con avatar', 'Canciones', 'Jingles', 'Logos', 'Fotografía con IA', 'Páginas web', 'Apps móviles', 'Sistemas a la medida', 'Gemelos digitales', 'Tiendas en línea'];
+  const mq = ['Videos con avatar', 'Canciones', 'Jingles', 'Logos', 'Fotografía con IA', 'Páginas web', 'Apps móviles', 'Sistemas a la medida', 'Gemelos digitales', 'Marketing político', 'Tiendas en línea'];
   $('#mq').innerHTML = [...mq, ...mq].map(t => `<span>${esc(t)}</span><span>✦</span>`).join('');
 
   const svc = [
@@ -743,6 +776,7 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
   const setWA = () => {
     $('#waMain').href = wa('Hola AI Creadores, quiero cotizar un proyecto.');
     $('#waFloat').href = wa('Hola AI Creadores, quiero información.');
+    $('#waPolHome').href = wa('Hola AI Creadores, quiero cotizar marketing político para mi campaña.');
     document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa('Hola AI Creadores, quiero información.'); if (WHATSAPP) { a.target = '_blank'; a.rel = 'noopener'; } });
     $('#waList').href = wa('Hola AI Creadores, quiero estar en la lista de espera de AI Store.');
     $('#waFoto').href = wa('Hola AI Creadores, quiero fotos de producto con IA para mi negocio.');
