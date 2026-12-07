@@ -560,6 +560,7 @@ footer .in{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,
 .lock{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 13px Inter,sans-serif;cursor:pointer;transition:color .2s,border-color .2s}
 .lock:hover,.lock:focus-visible{color:#fff;border-color:rgba(0,229,255,.55)}
 dialog.acc{width:min(420px,calc(100% - 28px));margin:auto;padding:0;border:1px solid var(--line);border-radius:26px;background:var(--bg2);color:var(--ink)}
+dialog.acc:focus,dialog.acc:focus-visible{outline:none}
 dialog.acc::backdrop{background:rgba(1,4,24,.78);backdrop-filter:blur(6px)}
 dialog.acc[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
 .acc-in{position:relative;padding:30px 24px 24px;display:grid;gap:14px;text-align:center}
