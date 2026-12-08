@@ -111,7 +111,7 @@ Podemos cambiar los precios de los planes. Te avisaremos con **al menos 30 días
 - Hacer **mantenimiento**, procurando que sea en horarios de poco uso.
 - **Revisar** tiendas, productos y anuncios para cuidar la seguridad y estas reglas. No revisamos todo de antemano y no somos responsables de tu contenido.
 - **Quitar contenido o pausar** una tienda que incumpla estos términos o la Política de uso aceptable, según la sección 9.
-- Mostrar en tu tienda un pie discreto con «Hecho con AI Store».
+- Mostrar en tu tienda el logo de AI Creadores, discreto, al pie de la página. En los planes Vitrina Pro y Vitrina Pro con dominio tu tienda no lleva ningún logo nuestro.
 
 ## 9. Cancelación, pausa y cierre
 
