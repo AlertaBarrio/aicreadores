@@ -431,6 +431,15 @@ body.lock{overflow:hidden}body.lock .wa,body.lock .qbar{display:none}
 .prods{display:grid;gap:26px}
 .store{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,3.6vw,44px) clamp(24px,4vw,52px);border-radius:32px;border:1px solid var(--line);background:radial-gradient(70% 90% at 100% 0%,rgba(255,122,24,.2),transparent 60%),radial-gradient(60% 80% at 0% 100%,rgba(0,229,255,.12),transparent 60%),var(--card);overflow:hidden}
 .store h2{margin-top:14px}.store .lead{margin-top:12px}
+.st-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;max-width:480px}
+.st-plans .pl{padding:16px;border-radius:18px;background:rgba(1,6,42,.55);border:1px solid var(--line);display:grid;gap:2px}
+.st-plans .pl.pro{border-color:transparent;background:linear-gradient(rgba(5,12,54,.92),rgba(5,12,54,.92)) padding-box,var(--grad) border-box}
+.st-plans b{font:800 16px Montserrat,sans-serif}
+.st-plans .pr{font:900 24px Montserrat,sans-serif;letter-spacing:-.5px}.st-plans .pr small{font:600 13px Inter,sans-serif;color:var(--mute);letter-spacing:0}
+.st-plans .pl>small{color:var(--mute);font-size:13px;line-height:1.35}
+.st-plans .pr{white-space:nowrap}
+@media (max-width:520px){.st-plans .pr{font-size:20px}.st-plans .pr small{font-size:12px}.st-plans .pl{padding:14px 12px}}
+.st-note{color:var(--mute);font-size:14px;margin:12px 0 0;max-width:52ch}
 .st-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.st-chips span{padding:7px 14px;border-radius:999px;background:rgba(1,6,42,.5);border:1px solid var(--line);font:600 14px Inter,sans-serif;color:#DCE2FA}
 .st-vis{display:grid;justify-items:center;gap:10px}.st-vis small{color:var(--mute);font-size:12px}
 .store .mock{width:min(250px,100%);aspect-ratio:auto;padding:14px 12px;border-radius:32px}
@@ -458,11 +467,16 @@ body.lock{overflow:hidden}body.lock .wa,body.lock .qbar{display:none}
   <div class="wrap">
     <article class="store rv">
       <div class="st-tx">
-        <span class="badge">Producto propio · Próximamente</span>
+        <span class="badge">Producto propio · Ya disponible</span>
         <h2>Nuestro producto: <span class="g">AI Store</span></h2>
-        <p class="lead">Tu tienda en línea, lista en un día. Tus clientes piden directo a tu WhatsApp y tú cobras como ya lo haces.</p>
-        <div class="st-chips"><span>Fotos mejoradas con IA</span><span>Pedidos a tu WhatsApp</span><span>Sin comisión por venta</span><span>Cuota mensual en lempiras</span></div>
-        <div class="cta" style="margin-top:24px"><a class="btn main" id="waList" href="#contacto">Unirme a la lista de espera</a></div>
+        <p class="lead">Tu tienda en línea, lista para vender desde tu celular. Tus clientes piden directo a tu WhatsApp y tú cobras como ya lo haces.</p>
+        <div class="st-chips"><span>Pedidos a tu WhatsApp</span><span>Sin comisión por venta</span><span>Reels y portadas de tus productos</span><span>Anunciantes: tu tienda se paga sola</span></div>
+        <div class="st-plans">
+          <div class="pl"><b>Vitrina</b><span class="pr">L 720 <small>al mes</small></span><small>Todo para vender desde hoy</small></div>
+          <div class="pl pro"><b>Pro</b><span class="pr">L 1,199 <small>al mes</small></span><small>Acabado de lujo y más fotos y reels</small></div>
+        </div>
+        <p class="st-note">Pago anual: pagas 10 meses y recibes 12. Prepárala gratis; tus clientes la ven cuando la activamos.</p>
+        <div class="cta" style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn main" href="/mitienda">Abrir mi tienda</a><a class="btn ghost" id="waList" href="#contacto">Preguntar por WhatsApp</a></div>
       </div>
       <div class="st-vis" aria-hidden="true">
         <div class="mock"><div class="bar"></div><div class="gridp">
@@ -821,7 +835,7 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
     $('#waFloat').href = wa('Hola AI Creadores, quiero información.');
     $('#waPolHome').href = wa('Hola AI Creadores, quiero cotizar marketing político para mi campaña.');
     document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa('Hola AI Creadores, quiero información.'); if (WHATSAPP) { a.target = '_blank'; a.rel = 'noopener'; } });
-    $('#waList').href = wa('Hola AI Creadores, quiero estar en la lista de espera de AI Store.');
+    $('#waList').href = wa('Hola AI Creadores, quiero saber más de AI Store para mi negocio.');
     $('#waFoto').href = wa('Hola AI Creadores, quiero fotos de producto con IA para mi negocio.');
     if (WHATSAPP) $('#waText').textContent = 'WhatsApp: +' + WHATSAPP;
   };
