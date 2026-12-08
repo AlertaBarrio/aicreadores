@@ -12,6 +12,8 @@
 @keyframes ldb{50%{transform:scale(1.06);filter:drop-shadow(0 0 18px rgba(138,43,255,.6))}}
 @keyframes ldo{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){#ld img,#ld i::after{animation:none}}
+.legal{font-size:13.5px;color:#A9B4DD;margin:14px 0 0}.legal a{color:#00E5FF}
+footer a{color:inherit}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Formulario · AI Creadores</title>
@@ -125,7 +127,7 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 <div class="topline"></div>
 <header><a href="./"><img src="img/logo-ai.png" alt=""><div><b><span>AI</span> CREADORES</b><small>Pensamos con inteligencia</small></div></a></header>
 <main id="app"></main>
-<footer>Tú traes la idea, <b>nosotros la inteligencia</b>.</footer>
+<footer>Tú traes la idea, <b>nosotros la inteligencia</b>.<br><a href="/legal/privacidad">Privacidad</a> · <a href="/legal">Legal</a></footer>
 <script>
 (async () => {
   // Configuración: número de WhatsApp (solo dígitos, con 504) y Firebase cuando exista el proyecto.
@@ -459,7 +461,7 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
     const pct = Math.round((step + 1) / steps.length * 100);
     const tips = st.tips ? `<div class="tips"><b>Consejos</b><ul>${st.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : '';
     const body = st.review ? `<dl class="sum">${summary()}</dl><input type="text" name="sitio_web" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><div class="f" data-k="_ok"><label class="check"><input type="checkbox" id="okChk"><span>Confirmo que la información es correcta.</span></label><p class="msg">Confirma para enviar.</p></div>` : tips + vf(st).map(field).join('');
-    app.innerHTML = `<h1>${svc.ic} <span class="g">${esc(svc.n)}</span></h1><div class="prog"><div class="row"><b>${esc(st.t)}</b><span>Paso ${step + 1} de ${steps.length}</span></div><div class="bar"><i></i></div></div><form class="card" novalidate><p class="sub">${esc(st.s)}</p>${body}<div class="nav">${step ? '<button type="button" class="btn ghost" id="back">Atrás</button>' : ''}<button type="submit" class="btn main">${st.review ? 'Enviar' : 'Continuar'}</button></div></form>`;
+    app.innerHTML = `<h1>${svc.ic} <span class="g">${esc(svc.n)}</span></h1><div class="prog"><div class="row"><b>${esc(st.t)}</b><span>Paso ${step + 1} de ${steps.length}</span></div><div class="bar"><i></i></div></div><form class="card" novalidate><p class="sub">${esc(st.s)}</p>${body}${st.review ? '<p class="legal">Al enviar, aceptas que usemos tus datos y archivos para cotizar y hacer tu pedido, según nuestra <a href="/legal/privacidad" target="_blank" rel="noopener">Política de privacidad</a>.</p>' : ''}<div class="nav">${step ? '<button type="button" class="btn ghost" id="back">Atrás</button>' : ''}<button type="submit" class="btn main">${st.review ? 'Enviar' : 'Continuar'}</button></div></form>`;
     requestAnimationFrame(() => { const b = app.querySelector('.bar i'); if (b) b.style.width = pct + '%'; });
     bind(st);
     const back = $('#back'); if (back) back.onclick = () => { step--; render(); scrollTo({top:0, behavior:'smooth'}); };
