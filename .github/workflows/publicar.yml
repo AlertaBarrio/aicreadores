@@ -29,4 +29,5 @@ jobs:
         with:
           node-version: 22
       - name: Publicar en Firebase Hosting
-        run: npx -y firebase-tools@latest deploy --only hosting --project aicreadores-hn --non-interactive
+        # Si la versión más nueva de la herramienta falla al instalarse, usa una estable.
+        run: npx -y firebase-tools@latest deploy --only hosting --project aicreadores-hn --non-interactive || npx -y firebase-tools@14 deploy --only hosting --project aicreadores-hn --non-interactive
