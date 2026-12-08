@@ -97,7 +97,11 @@ p{margin:0}a{color:inherit}[hidden]{display:none!important}img{display:block;max
 @keyframes menuit{to{opacity:1;transform:none}}
 .menu nav a:hover{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .mcta{display:grid;gap:10px;max-width:420px}.mfoot{font:800 18px Montserrat,sans-serif}
-body.lock{overflow:hidden}body.lock .wa,body.lock .qbar{display:none}
+body.menu-open{overflow:hidden}body.menu-open .wa,body.menu-open .qbar{display:none}
+/* En pantallas bajas el menú se desliza por dentro y nunca se corta arriba ni abajo */
+.menu{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;justify-content:flex-start}
+.menu>:first-child{margin-top:auto}.menu>:last-child{margin-bottom:auto}
+@media (max-height:700px){.menu{gap:20px;padding-top:104px}.menu nav a{font-size:clamp(24px,6.4vw,34px)}}
 </style>
 <header class="nav" id="nav"><div class="in">
   <a class="brand" href="#inicio"><img src="img/logo-ai.png" alt="Logo de AI Creadores"><span><b>AI</b> CREADORES</span></a>
@@ -674,7 +678,7 @@ dialog.sv[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
 
   // Menú en celular
   const burger = $('#burger'), menu = $('#menu');
-  const setMenu = open => { menu.hidden = !open; burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); document.body.classList.toggle('lock', open); nav.classList.toggle('solid', open || scrollY > 40); };
+  const setMenu = open => { menu.hidden = !open; burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); document.body.classList.toggle('menu-open', open); nav.classList.toggle('solid', open || scrollY > 40); };
   burger.addEventListener('click', () => setMenu(menu.hidden));
   menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); burger.focus(); } });
