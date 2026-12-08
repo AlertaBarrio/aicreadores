@@ -43,6 +43,8 @@ Esta política aplica a:
 
 En nombre de la tienda guardamos lo que escribes al hacer tu pedido: **tu nombre**, la **referencia o dirección de entrega**, la **hora preferida**, tu **nota** y los **productos** que pediste. **No guardamos tu número de teléfono:** el pedido se lo envías tú a la tienda por WhatsApp desde tu propio teléfono.
 
+No verificamos esos datos: guardamos lo que escribes. Lo que hables con la tienda después por WhatsApp, o los datos que le des para tu factura o tu pago, los maneja **la tienda directamente**, fuera de AI Store.
+
 ### 2.4 Datos técnicos
 
 - Para evitar pedidos falsos, el servidor guarda un **código cifrado** que se calcula con la dirección de red y el tipo de navegador. Con ese código no se puede saber quién eres ni volver a obtener tu dirección.

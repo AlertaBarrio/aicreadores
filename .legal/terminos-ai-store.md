@@ -51,13 +51,14 @@ Si abres la tienda en nombre de una empresa, declaras que tienes facultad para o
 
 AI Creadores **no es parte** de las ventas que haces. **Tú eres el vendedor** frente a tus compradores. Por eso eres responsable de:
 
-1. **Tus productos y servicios:** que sean lícitos, seguros y como los describes, con fotos y precios reales.
-2. **Tus precios, ofertas y existencias.** Una oferta debe calcularse sobre el precio que el producto tenía de verdad; no se permite urgencia falsa ni contadores engañosos.
-3. **Atender tus pedidos:** confirmar, cobrar, entregar, dar garantías, cambios y devoluciones según la ley de protección al consumidor que aplique. En Honduras, la Ley de Protección al Consumidor; si vendes a otros países, también la de esos países.
-4. **Tus impuestos y permisos:** facturar y declarar ante el SAR (o la autoridad de tu país), y tener los permisos o registros que tu actividad exija.
-5. **Tu información de contacto y tus políticas:** horario, zonas y costos de envío, formas de pago, y cómo manejas cambios y devoluciones.
-6. **Los datos de tus compradores:** usarlos solo para atender sus pedidos y lo que ellos acepten (sección 12).
-7. **Tus anunciantes:** lo que acuerdes y cobres con ellos (sección 11).
+1. **Saber con quién tratas:** verificar al comprador cuando lo consideres necesario, antes de entregar, enviar o dar crédito.
+2. **Tus productos y servicios:** que sean lícitos, seguros y como los describes, con fotos y precios reales.
+3. **Tus precios, ofertas y existencias.** Una oferta debe calcularse sobre el precio que el producto tenía de verdad; no se permite urgencia falsa ni contadores engañosos.
+4. **Atender tus pedidos:** confirmar, cobrar, entregar, dar garantías, cambios y devoluciones según la ley de protección al consumidor que aplique. En Honduras, la Ley de Protección al Consumidor; si vendes a otros países, también la de esos países.
+5. **Tus impuestos y permisos:** facturar y declarar ante el SAR (o la autoridad de tu país), y tener los permisos o registros que tu actividad exija.
+6. **Tu información de contacto y tus políticas:** horario, zonas y costos de envío, formas de pago, y cómo manejas cambios y devoluciones.
+7. **Los datos de tus compradores:** usarlos solo para atender sus pedidos y lo que ellos acepten (sección 12).
+8. **Tus anunciantes:** lo que acuerdes y cobres con ellos (sección 11).
 
 Los reclamos de los compradores sobre productos, entregas o pagos se dirigen a ti. Si recibimos uno, te lo pasaremos.
 
@@ -166,6 +167,8 @@ Frente a los datos de tus compradores, **tú eres el responsable** y **AI Creado
 5. **Avisarte sin demora indebida** (y en lo posible dentro de 72 horas) si ocurre un incidente de seguridad que afecte esos datos, con la información que tengamos.
 6. **Ayudarte a responder** cuando un comprador pida ver, corregir o borrar sus datos.
 7. **Borrarlos o devolvértelos** al terminar el Servicio, según la sección 9.3.
+
+**Hasta dónde llega nuestro papel:** solo guardamos lo que el comprador **escribe en el pedido** dentro de AI Store. **No verificamos su identidad** ni que sus datos sean ciertos, y no respondemos si da un nombre falso o usa el número de otra persona. Todo lo que trates con él **fuera de AI Store**, como la conversación por WhatsApp, su factura, su RTN, su dirección exacta o el pago, lo manejas tú directamente y es solo tu responsabilidad.
 
 Por tu parte, te comprometes a usar los datos de tus compradores solo para atender sus pedidos y lo que ellos acepten, a no enviarles publicidad sin su permiso y a cumplir las leyes de datos personales que te apliquen. Tu tienda muestra a los compradores un [aviso de privacidad](/legal/compradores) que explica esto.
 

@@ -25,6 +25,8 @@ Cada tienda de AI Store es de un **negocio independiente**. **La tienda es quien
 - **No guardamos tu número de teléfono:** el pedido se lo envías tú a la tienda por tu propio WhatsApp.
 - Para evitar pedidos falsos, el servidor guarda un **código cifrado** del dispositivo con el que no se puede saber quién eres.
 - Tu carrito y tus favoritos se guardan **solo en tu teléfono o computadora**.
+- **Escribe datos verdaderos:** la tienda los usa para entregarte y puede pedirte confirmarlos por WhatsApp.
+- Lo que hables con la tienda por WhatsApp y los datos que le des para tu factura o tu pago **no pasan por AI Store**: los maneja la tienda directamente.
 
 Para ver, corregir o borrar tus datos, **escríbele a la tienda**. Si no te responde, escríbenos a **hola@aicreadores.com** y le ayudaremos a atenderte. Más detalles en nuestra [Política de privacidad](/legal/privacidad).
 
