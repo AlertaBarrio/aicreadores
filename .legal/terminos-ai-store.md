@@ -75,10 +75,13 @@ Los reclamos de los compradores sobre productos, entregas o pagos se dirigen a t
 
 | Plan | Mensual | Anual (pagas 10 meses, recibes 12) |
 | --- | --- | --- |
-| Vitrina | L 720 | L 7,200 |
-| Pro | L 1,199 | L 11,990 |
+| Vitrina | L 725 | L 7,250 |
+| Vitrina Pro | L 1,047 | L 10,470 |
+| Vitrina Pro con dominio | Pago inicial de L 1,500 (primer mes y dominio); después L 1,345 | No aplica: solo mensual |
 
-Lo que incluye cada plan se muestra en el panel antes de pagar. **No cobramos comisión por venta.**
+Precios vigentes desde el 8 de diciembre de 2026. Lo que incluye cada plan se muestra en el panel antes de pagar. **No cobramos comisión por venta.**
+
+**Dominio propio (plan Vitrina Pro con dominio):** registramos el dominio **a tu nombre** y es tuyo. Mientras tu plan esté pagado, nosotros lo administramos, lo renovamos y lo mantenemos conectado a tu tienda. Si dejas el servicio, te entregamos el dominio con su código de traslado para que lo lleves a donde quieras.
 
 ### 7.2 Cómo pagas
 
