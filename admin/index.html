@@ -362,6 +362,7 @@ dialog.wide{width:min(620px,94vw)}
     chart:'<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>',
     inbox:'<path d="M3 13l2.6-7.2A1.5 1.5 0 017 5h10a1.5 1.5 0 011.4.8L21 13v5a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/>',
     layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    car:'<path d="M5 16l1.4-4.6A2 2 0 018.3 10h7.4a2 2 0 011.9 1.4L19 16"/><path d="M4 16h16v3H4z"/><circle cx="7.5" cy="19.5" r="1.5"/><circle cx="16.5" cy="19.5" r="1.5"/>',
     store:'<path d="M4 9l1.6-4.4A1 1 0 016.5 4h11a1 1 0 01.9.6L20 9"/><path d="M4 9h16v1.5a2.7 2.7 0 01-5.3 0 2.7 2.7 0 01-5.4 0A2.7 2.7 0 014 10.5z"/><path d="M5 13v7h14v-7M10 20v-4h4v4"/>',
     wallet:'<path d="M4 7.5A2.5 2.5 0 016.5 5H18v3"/><path d="M4 7.5V17a2 2 0 002 2h13a1 1 0 001-1v-9a1 1 0 00-1-1H6.5A2.5 2.5 0 014 7.5z"/><path d="M16 13.5h1.5"/>',
     receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
@@ -462,7 +463,7 @@ dialog.wide{width:min(620px,94vw)}
   var db;
   const prep = () => {
   if (LIVE) { db.importados = db.importados || []; db.archivo = db.archivo || {}; const y = +TODAY.slice(0, 4); if (db.year && db.year !== y) { db.archivo[db.year] = db.monthly; db.monthly = Array.from({length:12}, () => [0, 0]); } db.year = y; }
-  db.settings = Object.assign({firma:'Edgar, de AI Creadores', anticipo:50, meta:25000, whatsapp:'', formularios:true, registroTiendas:true, servicios:Object.fromEntries(Object.keys(SERVICES).map(k => [k, true]))}, db.settings || {});
+  db.settings = Object.assign({firma:'Edgar, de AI Creadores', anticipo:50, meta:25000, whatsapp:'', formularios:true, registroTiendas:true, registroAutos:true, servicios:Object.fromEntries(Object.keys(SERVICES).map(k => [k, true]))}, db.settings || {});
   db.settings.precios = Object.assign(JSON.parse(JSON.stringify(PRECIOS)), db.settings.precios || {});
   db.clientOff = db.clientOff || {};
   db.log = db.log || (LIVE ? [] : [{t:'2026-12-05 16:20', m:'Pago de El Fogón de Tencha: L 799'}, {t:'2026-12-05 10:05', m:'Carlos Mejía: de En revisión a Entregado'}, {t:'2026-12-04 18:40', m:'Café Tres Neblinas: de Ganado a En producción'}]);
@@ -480,7 +481,7 @@ dialog.wide{width:min(620px,94vw)}
     syncState = 'wait'; paintSync(); clearTimeout(save.t); save.t = setTimeout(push, 700);
   };
   const paintSync = () => { const el = document.getElementById('sync'); if (el) { el.className = 'sync ' + syncState; el.lastChild.textContent = {ok:'Guardado en la nube', wait:'Guardando…', err:'No se pudo guardar, revisa tu internet'}[syncState]; } };
-  const publicCfg = () => ({formularios:!!db.settings.formularios, registroTiendas:!!db.settings.registroTiendas, servicios:db.settings.servicios, whatsapp:String(db.settings.whatsapp || '').replace(/\D/g, '')});
+  const publicCfg = () => ({formularios:!!db.settings.formularios, registroTiendas:!!db.settings.registroTiendas, registroAutos:db.settings.registroAutos !== false, servicios:db.settings.servicios, whatsapp:String(db.settings.whatsapp || '').replace(/\D/g, '')});
   let lastPagos = null;
   async function push() {
     try {
@@ -908,6 +909,7 @@ dialog.wide{width:min(620px,94vw)}
         <section class="panel"><header><div><h2>Recepción</h2><p class="sub">Lo que entra al negocio</p></div></header>
           <div class="setrow"><div class="av ic">${I('inbox')}</div><div><b>Formularios abiertos</b><span class="d">Los clientes pueden enviar solicitudes</span></div>${sw(st.formularios, 'data-set="formularios"', '')}</div>
           <div class="setrow"><div class="av ic">${I('store')}</div><div><b>Registro de tiendas</b><span class="d">Nuevos negocios pueden pedir su tienda</span></div>${sw(st.registroTiendas, 'data-set="registroTiendas"', '')}</div>
+          <div class="setrow"><div class="av ic">${I('car')}</div><div><b>Registro de autolotes</b><span class="d">Nuevos negocios pueden pedir su autolote</span></div>${sw(st.registroAutos !== false, 'data-set="registroAutos"', '')}</div>
         </section>
         <section class="panel"><header><div><h2>Precios para cotizar</h2><p class="sub">Solo los ves tú. Arman la cotización sugerida de cada solicitud.</p></div></header>${Object.entries(SERVICES).map(([k, n]) => { const pr = st.precios[k]; return `<div class="setrow">${svcAv(k)}<div><b>${n}</b><span class="d">${L(pr.base[0])} a ${L(pr.base[1])} · ${Object.keys(pr.extras).length} extras</span></div><button type="button" class="btn sm" data-price="${k}">Editar</button></div>`; }).join('')}</section>
         <section class="panel"><header><div><h2>Mensajes a clientes</h2><p class="sub">Cómo firmas y cuánto pides de anticipo</p></div></header>
@@ -983,7 +985,7 @@ dialog.wide{width:min(620px,94vw)}
     m.querySelectorAll('[data-add]').forEach(b => b.onclick = () => form('Agregar existencias', [{k:'n', l:'Cantidad', t:'number', v:1}], v => { db.inventory[+b.dataset.add].stock += v.n; }, 'Existencias agregadas'));
     m.querySelectorAll('[data-client]').forEach(b => b.onclick = () => { const n = b.dataset.client; db.clientOff[n] = !db.clientOff[n]; log(`${db.clientOff[n] ? 'Suspendiste' : 'Reactivaste'} a ${n}`); save(); render(); toast(db.clientOff[n] ? 'Cliente suspendido' : 'Cliente activo'); });
     m.querySelectorAll('[data-svc]').forEach(b => b.onclick = () => { const k = b.dataset.svc; db.settings.servicios[k] = !db.settings.servicios[k]; log(`${db.settings.servicios[k] ? 'Encendiste' : 'Apagaste'} el servicio ${SERVICES[k]}`); save(); render(); toast(db.settings.servicios[k] ? 'Servicio encendido' : 'Servicio apagado'); });
-    m.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { const k = b.dataset.set; db.settings[k] = !db.settings[k]; log(`${db.settings[k] ? 'Abriste' : 'Cerraste'}: ${k === 'formularios' ? 'formularios' : 'registro de tiendas'}`); save(); render(); toast(db.settings[k] ? 'Encendido' : 'Apagado'); });
+    m.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { const k = b.dataset.set; db.settings[k] = !db.settings[k]; log(`${db.settings[k] ? 'Abriste' : 'Cerraste'}: ${k === 'formularios' ? 'formularios' : k === 'registroAutos' ? 'registro de autolotes' : 'registro de tiendas'}`); save(); render(); toast(db.settings[k] ? 'Encendido' : 'Apagado'); });
     m.querySelectorAll('[data-num]').forEach(i => i.onchange = () => { db.settings[i.dataset.num] = +i.value || 0; log(i.dataset.num === 'meta' ? `Meta mensual: ${L(+i.value || 0)}` : `Anticipo: ${+i.value || 0} %`); save(); toast('Guardado'); });
     m.querySelectorAll('[data-text]').forEach(i => i.onchange = () => { db.settings[i.dataset.text] = i.dataset.text === 'cuentas' ? i.value.trim() : i.value.trim(); log({firma:'Cambiaste la firma de los mensajes', cuentas:'Cambiaste las formas de pago'}[i.dataset.text] || 'Cambiaste el WhatsApp del negocio'); save(); toast('Guardado'); });
     m.querySelectorAll('[data-rate]').forEach(i => i.onchange = () => { db.rate = +i.value || RATE; log(`Tipo de cambio: L ${db.rate}`); save(); toast('Guardado'); });
