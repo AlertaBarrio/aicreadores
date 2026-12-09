@@ -83,6 +83,16 @@
         "source": "/mitienda/**",
         "destination": "https://panel.aicreadores.com/",
         "type": 302
+      },
+      {
+        "source": "/miautolote",
+        "destination": "https://panelautos.aicreadores.com/",
+        "type": 302
+      },
+      {
+        "source": "/miautolote/**",
+        "destination": "https://panelautos.aicreadores.com/",
+        "type": 302
       }
     ]
   }
