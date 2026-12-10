@@ -93,6 +93,16 @@
         "source": "/miautolote/**",
         "destination": "https://panelautos.aicreadores.com/",
         "type": 302
+      },
+      {
+        "source": "/miinmobiliaria",
+        "destination": "https://panelrealestate.aicreadores.com/",
+        "type": 302
+      },
+      {
+        "source": "/miinmobiliaria/**",
+        "destination": "https://panelrealestate.aicreadores.com/",
+        "type": 302
       }
     ]
   }
