@@ -3,9 +3,9 @@ title: Política de uso aceptable
 lead: Lo que no se permite vender, publicar ni hacer en AI Store. Protege a los compradores, a las tiendas honestas y a todos.
 ---
 
-**Versión 1.0 · Vigente desde el 7 de diciembre de 2026**
+**Versión 1.1 · Vigente desde el 10 de diciembre de 2026** (agrega AI Store Real Estate)
 
-Esta política forma parte de los [Términos y condiciones de AI Store](/legal/terminos-ai-store). Aplica a las tiendas, sus productos, sus anuncios y al uso del panel. Si una tienda la incumple, podemos retirar el contenido, pausarla o cerrarla según la sección 9 de los términos.
+Esta política forma parte de los [Términos y condiciones de AI Store](/legal/terminos-ai-store) y de los [Términos y condiciones de AI Store Real Estate](/legal/terminos-realestate). Aplica a las tiendas y a los sitios inmobiliarios, a lo que publican, a sus anuncios y al uso de los paneles. Si una tienda o una inmobiliaria la incumple, podemos retirar el contenido, pausarla o cerrarla según sus términos.
 
 ## 1. Productos y servicios prohibidos
 
@@ -56,6 +56,19 @@ No se permite:
 - **revender** AI Store o dar acceso a tu panel a cambio de dinero sin un acuerdo con nosotros;
 - usar el Servicio para enviar **mensajes no deseados (spam)**.
 
-## 5. Cómo reportar
+## 5. Reglas para inmobiliarias (AI Store Real Estate)
+
+Además de lo anterior, en los sitios inmobiliarios no se permite:
+
+- **Publicar propiedades sin permiso** de su dueño o de quien pueda ofrecerlas.
+- **Anuncios falsos o «gancho»:** propiedades que no existen, que ya se vendieron o alquilaron, o con un precio que no es el real, para atraer clientes hacia otra cosa.
+- **Fotos o videos que no sean de la propiedad**, que la muestren distinta de como es, o copiados de otras inmobiliarias o portales.
+- **Marcar documentos como revisados** sin haberlos visto.
+- **Pedir depósitos, primas o pagos** a personas que no han visto la propiedad ni pudieron revisar sus documentos, o pedirlos a nombre de otra persona.
+- **Ofrecer propiedades de origen ilícito**, en litigio sin decirlo, o usar el sitio para **lavar dinero** o evadir las obligaciones de prevención que exige la ley.
+- **Discriminar** a clientes por su origen, color de piel, religión, sexo, orientación, discapacidad u otra condición.
+- **Ofrecer servicios para los que se necesita un título o una autorización** (por ejemplo, avalúos oficiales o servicios notariales) sin tenerlos.
+
+## 6. Cómo reportar
 
 Si ves una tienda, un producto o un anuncio que incumple estas reglas, o algo que usa tu marca o tus fotos sin permiso, escríbenos a **hola@aicreadores.com** con el enlace y una explicación. Revisaremos cada reporte y, si corresponde, actuaremos y avisaremos al dueño de la tienda.

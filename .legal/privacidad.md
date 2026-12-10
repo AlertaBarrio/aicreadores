@@ -3,7 +3,7 @@ title: Política de privacidad
 lead: Qué datos guardamos, para qué, con quién los compartimos y cómo puedes ver, corregir o borrar los tuyos.
 ---
 
-**Versión 1.0 · Vigente desde el 7 de diciembre de 2026**
+**Versión 1.1 · Vigente desde el 10 de diciembre de 2026** (agrega AI Store Real Estate)
 
 ## En pocas palabras
 
@@ -12,6 +12,7 @@ lead: Qué datos guardamos, para qué, con quién los compartimos y cómo puedes
 - Los guardamos en **servidores de Google (Firebase) en Estados Unidos**, con conexión cifrada y acceso restringido.
 - Puedes **ver, corregir, llevarte o borrar** tus datos escribiendo a **hola@aicreadores.com**.
 - Si compras en una tienda AI Store, **la tienda es la responsable** de tus datos; lee el [aviso para compradores](/legal/compradores).
+- Si ves propiedades en un sitio de AI Store Real Estate, **no te pedimos datos personales**; lee el [aviso para visitantes](/legal/visitantes-realestate).
 
 ## 1. Quién es el responsable
 
@@ -21,7 +22,8 @@ Correo para temas de privacidad: **hola@aicreadores.com**
 Esta política aplica a:
 
 - la web **aicreadores.com** y sus formularios de pedido;
-- **AI Store**: el panel de dueños (panel.aicreadores.com) y las tiendas (store.aicreadores.com y dominios conectados).
+- **AI Store**: el panel de dueños (panel.aicreadores.com) y las tiendas (store.aicreadores.com y dominios conectados);
+- **AI Store Real Estate**: el panel de las inmobiliarias (panelrealestate.aicreadores.com) y sus sitios (realestate.aicreadores.com y dominios conectados).
 
 ## 2. Qué datos guardamos
 
@@ -45,12 +47,24 @@ En nombre de la tienda guardamos lo que escribes al hacer tu pedido: **tu nombre
 
 No verificamos esos datos: guardamos lo que escribes. Lo que hables con la tienda después por WhatsApp, o los datos que le des para tu factura o tu pago, los maneja **la tienda directamente**, fuera de AI Store.
 
-### 2.4 Datos técnicos
+### 2.4 Si tienes una inmobiliaria en AI Store Real Estate
+
+- **Tu cuenta y la de tu equipo:** nombre, correo y rol de cada persona, y el nombre, la zona, la foto y el WhatsApp de los agentes que muestras en tu sitio.
+- **Tu negocio:** nombre, enlace, WhatsApp, logo, colores, frase, «Quiénes somos», oficina, visitas, horario, ciudades y redes sociales.
+- **Tus propiedades:** fotos, videos, precios, ubicación, medidas, lo que tiene, los documentos que marcas como revisados y los requisitos que pides.
+- **Tu plan y tus pagos:** plan elegido, fechas de pago y de vencimiento. **No guardamos datos de tarjetas ni de cuentas bancarias tuyas.**
+- La **fecha y la versión** de los términos que aceptaste.
+
+### 2.5 Si ves propiedades en un sitio de AI Store Real Estate
+
+**No te pedimos nombre, teléfono ni correo.** En nombre de la inmobiliaria solo anotamos **qué botón de contacto tocaste** (WhatsApp, visita, videollamada, familia o «Avísame»), **de qué propiedad, a qué agente y a qué hora**, y en «Avísame» lo que escogiste buscar. Lo que hables con la inmobiliaria por WhatsApp lo maneja **ella directamente**, fuera de AI Store.
+
+### 2.6 Datos técnicos
 
 - Para evitar pedidos falsos, el servidor guarda un **código cifrado** que se calcula con la dirección de red y el tipo de navegador. Con ese código no se puede saber quién eres ni volver a obtener tu dirección.
-- Contamos **visitas por día** de cada tienda, sin datos personales.
+- Contamos **visitas por día** de cada tienda y de cada sitio inmobiliario, sin datos personales.
 - Tu navegador guarda en tu propio teléfono o computadora el **carrito, tus favoritos y lo último que viste**, para que no se pierdan. Esos datos no se envían a nadie.
-- Las páginas cargan las letras (tipografías) desde Google Fonts, por lo que Google recibe tu dirección de red al mostrarlas.
+- Las páginas de aicreadores.com y de las tiendas cargan las letras (tipografías) desde Google Fonts, por lo que Google recibe tu dirección de red al mostrarlas. Los sitios inmobiliarios usan letras propias y no hacen esa consulta.
 
 ## 3. Para qué los usamos y con qué base
 
@@ -74,6 +88,7 @@ No tomamos decisiones automáticas que te afecten de forma importante sin interv
 - **Cloudflare:** maneja nuestro dominio y reenvía los correos a hola@aicreadores.com.
 - **WhatsApp (Meta):** solo cuando **tú** decides escribirnos o enviar un pedido por WhatsApp. Lo que pasa en WhatsApp se rige por su propia política.
 - **La tienda donde compras**, si eres comprador: ve tu pedido completo en su panel.
+- **La inmobiliaria cuyo sitio visitas**: ve en su panel el registro de toques a sus botones de contacto, sin tus datos personales.
 - **Bancos**, cuando haces una transferencia para pagarnos.
 - **Autoridades**, solo si una ley o una orden judicial nos obliga.
 
@@ -88,6 +103,7 @@ Nuestros servidores están en **Estados Unidos** (Google Cloud, región de Carol
 - **Solicitudes de servicios:** hasta 2 años después de nuestro último contacto, para atender garantías y cambios, salvo que pidas borrarlos antes. Los registros de pagos se guardan el tiempo que exija la ley fiscal.
 - **Cuentas y tiendas de AI Store:** mientras la cuenta esté activa y hasta 90 días después del cierre (sección 9.3 de los términos). Después se borran.
 - **Pedidos de compradores:** mientras la tienda esté activa; la tienda decide cuánto conservarlos. Se borran al cerrar la tienda.
+- **Inmobiliarias de AI Store Real Estate:** mientras la cuenta esté activa y hasta 90 días después del cierre (sección 10.3 de sus términos). El registro de contactos se borra con ellas.
 - **Copias de seguridad:** se borran solas a los 14 días.
 
 ## 7. Cómo los protegemos
@@ -127,6 +143,7 @@ Nuestros servicios son para **personas mayores de 18 años**. No recogemos a sab
 
 - mantener tu **sesión** en el panel;
 - guardar tu **carrito, favoritos y productos vistos** en tu propio navegador;
+- en los sitios inmobiliarios, guardar tus **propiedades guardadas, tus comparaciones, la ciudad, el idioma y la moneda que elegiste**, y lo que viste la última vez para avisarte qué es nuevo;
 - recordar si ya contamos tu **visita del día** (sin datos personales).
 
 Puedes borrar estos datos desde la configuración de tu navegador; si lo haces, se vaciará tu carrito y tendrás que volver a entrar al panel.

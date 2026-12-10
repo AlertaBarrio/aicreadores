@@ -2,7 +2,7 @@
 # Uso: python3 .legal/build.py  (vuelve a generar /legal a partir de los .md de esta carpeta)
 import re, sys, html, pathlib, markdown
 ROOT = pathlib.Path(__file__).resolve().parent.parent; SRC = ROOT / '.legal'; OUT = ROOT
-DOCS = [('terminos-ai-store', 'Para dueños de tienda'), ('privacidad', 'Para todos'), ('uso-aceptable', 'Para dueños de tienda'), ('compradores', 'Para compradores')]
+DOCS = [('terminos-ai-store', 'Para dueños de tienda'), ('terminos-realestate', 'Para inmobiliarias'), ('privacidad', 'Para todos'), ('uso-aceptable', 'Para tiendas e inmobiliarias'), ('compradores', 'Para compradores'), ('visitantes-realestate', 'Para visitantes de inmobiliarias')]
 splash_css = open(ROOT / 'index.html').read()
 css = splash_css[splash_css.index('<style id="ldcss">'):splash_css.index('</style>', splash_css.index('<style id="ldcss">')) + 8].replace('img/logo-ai.png', '/img/logo-ai.png')
 ld = splash_css[splash_css.index('<div id="ld"'):splash_css.index('</script>', splash_css.index('<div id="ld"')) + 9].replace('src="img/logo-ai.png"', 'src="/img/logo-ai.png"')
@@ -108,8 +108,8 @@ for name, (aud, meta, body) in built.items():
     (OUT / 'legal' / f'{name}.html').write_text(page(name, aud, meta, body, docs))
 # Página índice
 cards = ''.join(f'<a class="card" href="/legal/{n}"><b>{html.escape(t)}</b><small>{html.escape(a)}</small></a>' for n, t, a in docs)
-idx_body = f'<p>Versión 1.0 · 7 de diciembre de 2026</p><h2 id="documentos">Documentos</h2><div class="cards">{cards}</div><h2 id="contacto">¿Dudas?</h2><p>Escríbenos a <a href="mailto:hola@aicreadores.com">hola@aicreadores.com</a>. Respondemos en horario hábil de Honduras.</p>'
-idx = page('index', 'Legal', {'title': 'Documentos legales', 'lead': 'Las reglas claras de AI Creadores y AI Store: términos, privacidad, uso aceptable y aviso para compradores.'}, idx_body, [])
+idx_body = f'<p>Actualizado el 10 de diciembre de 2026</p><h2 id="documentos">Documentos</h2><div class="cards">{cards}</div><h2 id="contacto">¿Dudas?</h2><p>Escríbenos a <a href="mailto:hola@aicreadores.com">hola@aicreadores.com</a>. Respondemos en horario hábil de Honduras.</p>'
+idx = page('index', 'Legal', {'title': 'Documentos legales', 'lead': 'Las reglas claras de AI Creadores, AI Store y AI Store Real Estate: términos, privacidad, uso aceptable y avisos para compradores y visitantes.'}, idx_body, [])
 idx = idx.replace('<section class="others"><h2>Otros documentos</h2><div class="cards"></div></section>', '').replace('https://aicreadores.com/legal/index', 'https://aicreadores.com/legal')
 (OUT / 'legal' / 'index.html').write_text(idx)
 print('ok', [d[0] for d in docs])
