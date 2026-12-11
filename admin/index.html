@@ -899,7 +899,7 @@ dialog.wide{width:min(620px,94vw)}
   async function aisLoad(quiet) {
     if (AIS.st === 'loading') return;
     AIS.st = 'loading'; if (!quiet && view === 'aistore') render();
-    try { AIS.data = await aisCall('resumen'); AIS.st = 'ok'; AIS.at = Date.now(); AIS.err = ''; }
+    try { AIS.data = await aisCall('resumen'); AIS.st = 'ok'; AIS.at = Date.now(); AIS.err = ''; setTimeout(aisHeal, 0); }
     catch (e) { AIS.st = 'err'; AIS.err = e.message === 'permiso' ? 'Tu cuenta de Control no está anotada como administradora de AI Store. Entra una vez a la administración de tiendas con la misma cuenta de Google.' : 'No se pudo conectar con AI Store. Revisa tu internet y toca Actualizar.'; }
     if (view === 'aistore' || !quiet) render(); else drawNav();
     // Le pide a la función que revise si hay algo que avisar (no manda datos).
@@ -910,6 +910,24 @@ dialog.wide{width:min(620px,94vw)}
   const aisWa = n => `https://wa.me/${String(n || '').replace(/\D/g, '')}`;
   const aisDevice = () => { const u = navigator.userAgent; return /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Mac/.test(u) ? 'Mac' : /Windows/.test(u) ? 'Windows' : 'Navegador'; };
   const aisToken = () => { try { return localStorage.getItem('ais:tok:' + AIS_SYS) || ''; } catch (e) { return ''; } };
+  // Si el teléfono cambió su llave de avisos (por ejemplo, al reinstalar), se vuelve a anotar sola.
+  let aisHealed = false;
+  async function aisHeal() {
+    if (aisHealed || !('Notification' in window) || Notification.permission !== 'granted' || !('serviceWorker' in navigator)) return;
+    aisHealed = true;
+    try {
+      const reg = await navigator.serviceWorker.register('/admin/avisos-sw.js', {scope:'/admin/'});
+      const {web} = await aisCall('config'); if (!web.appId) web.appId = AIS_APPID[AIS_SYS];
+      const b = 'https://www.gstatic.com/firebasejs/10.12.2/';
+      const [{initializeApp, getApps}, M] = await Promise.all([import(b + 'firebase-app.js'), import(b + 'firebase-messaging.js')]);
+      const name = 'ais-' + AIS_SYS, app2 = getApps().find(a => a.name === name) || initializeApp(web, name);
+      const token = await M.getToken(M.getMessaging(app2), {...(AIS_VAPID[AIS_SYS] ? {vapidKey:AIS_VAPID[AIS_SYS]} : {}), serviceWorkerRegistration:reg});
+      if (!token) return;
+      await aisCall('registrar', {token, ua:aisDevice()});
+      if (token !== aisToken()) { try { localStorage.setItem('ais:tok:' + AIS_SYS, token); } catch (e) {} }
+      aisLoad(true);
+    } catch (e) { console.error(e); }
+  }
   async function aisAvisos() {
     const ios = /iPhone|iPad/.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
     if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) { toast('Este navegador no puede recibir avisos. Usa Chrome en Android o Control instalado en iPhone.'); return; }
