@@ -14,9 +14,7 @@
 @media (prefers-reduced-motion:reduce){#ld img,#ld i::after{animation:none}}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="/admin/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Control">
 <title>Panel · AI Creadores</title>
 <link rel="icon" href="img/favicon.png">
@@ -909,12 +907,8 @@ dialog.wide{width:min(620px,94vw)}
   const aisWa = n => `https://wa.me/${String(n || '').replace(/\D/g, '')}`;
   const aisDevice = () => { const u = navigator.userAgent; return /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Mac/.test(u) ? 'Mac' : /Windows/.test(u) ? 'Windows' : 'Navegador'; };
   const aisToken = () => { try { return localStorage.getItem('ais:tok:' + AIS_SYS) || ''; } catch (e) { return ''; } };
-  // Instalar Control como app (Android y computadora): Chrome avisa cuando se puede.
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); AIS.install = e; if (view === 'aistore') render(); });
-  addEventListener('appinstalled', () => { AIS.install = null; toast('Control quedó instalado. Ábrelo desde su ícono.'); if (view === 'aistore') render(); });
   async function aisAvisos() {
     const ios = /iPhone|iPad/.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-    if (ios && !standalone) { toast('En iPhone: toca Compartir y «Agregar a pantalla de inicio». Abre Control desde ese ícono y vuelve a tocar Activar avisos.'); return; }
     if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) { toast('Este navegador no puede recibir avisos. Usa Chrome en Android o Control instalado en iPhone.'); return; }
     const perm = await Notification.requestPermission();
     if (perm !== 'granted') { toast('Sin permiso no te pueden llegar avisos. Actívalo en los ajustes del navegador para aicreadores.com.'); return; }
@@ -947,8 +941,8 @@ dialog.wide{width:min(620px,94vw)}
     const mine = aisToken(), tels = d.telefonos || [];
     const avisos = `<section class="panel"><header><div><h2>Avisos al teléfono</h2><p class="sub">${tels.length ? `Llegan a ${tels.length} ${tels.length === 1 ? 'dispositivo' : 'dispositivos'}: ${esc(tels.map(t => t.ua).join(', '))}` : 'Todavía no llegan a ningún dispositivo'}</p></div></header>
       <p class="sub" style="margin:0 0 12px">Te avisa cuando se registra un negocio, cuando alguien marca «Ya pagué», cuando un plan está por vencer o venció, y cuando entra una solicitud por el formulario.</p>
-      <div class="acts-top" style="justify-content:flex-start;flex-wrap:wrap">${AIS.install ? `<button class="btn main" id="aisInst">${I('down')}Instalar Control como app</button>` : ''}${mine ? `<button class="btn" id="aisTest">${I('check')}Mandar un aviso de prueba</button><button class="btn" id="aisOff">${I('x')}Apagar en este dispositivo</button>` : `<button class="btn main" id="aisOn">${I('alert')}Activar avisos en este dispositivo</button>`}</div>
-      ${/iPhone|iPad/.test(navigator.userAgent) ? '<p class="sub" style="margin:12px 0 0">En iPhone primero agrega Control a la pantalla de inicio (Compartir, «Agregar a pantalla de inicio») y actívalos desde ese ícono.</p>' : ''}</section>`;
+      <div class="acts-top" style="justify-content:flex-start;flex-wrap:wrap">${mine ? `<button class="btn" id="aisTest">${I('check')}Mandar un aviso de prueba</button><button class="btn" id="aisOff">${I('x')}Apagar en este dispositivo</button>` : `<button class="btn main" id="aisOn">${I('alert')}Activar avisos en este dispositivo</button>`}</div>
+</section>`;
     const prodCards = d.productos.map(p => `<div class="stat"><span class="lbl">${I(p.k === 'autos' ? 'car' : p.k === 're' ? 'layers' : 'store')}${esc(p.n)}</span><b class="num">${cnt(p.k, 'activa')}</b><small>activos · ${cnt(p.k, 'prueba')} en prueba · ${cnt(p.k, 'revision')} en revisión${cnt(p.k, 'pausada') ? ` · ${cnt(p.k, 'pausada')} pausados` : ''}</small></div>`).join('');
     const pendHtml = pend.map(e => { const [c, ic] = AIS_TIPO[e.tipo]; return `<a class="alert row click" href="${esc(adminOf(e.p))}" target="_blank" rel="noopener" style="grid-template-columns:36px minmax(0,1fr);text-decoration:none;color:inherit"><div class="ic st ${c}" style="padding:0;justify-content:center;border-radius:10px">${I(ic)}</div><div><b>${esc(e.title)}</b><span>${esc(e.body)}</span></div></a>`; }).join('') || empty('Todo en orden', 'No hay pagos por confirmar, negocios por revisar ni planes vencidos.');
     const F = AIS.f, q = QS.aistore || '';
@@ -966,7 +960,6 @@ dialog.wide{width:min(620px,94vw)}
   function bindAis(m) {
     const r = m.querySelector('#aisRef'); if (r) r.onclick = () => aisLoad();
     m.querySelectorAll('[data-aisf]').forEach(b => b.onclick = () => { AIS.f = b.dataset.aisf; render(); });
-    const ins = m.querySelector('#aisInst'); if (ins) ins.onclick = async () => { const p = AIS.install; if (!p) return; p.prompt(); const r = await p.userChoice.catch(() => null); AIS.install = null; render(); };
     const on = m.querySelector('#aisOn'); if (on) on.onclick = () => aisAvisos();
     const t = m.querySelector('#aisTest'); if (t) t.onclick = async () => { t.disabled = true; try { const j = await aisCall('probar'); toast(j.sent ? 'Aviso enviado. Debe llegarte en unos segundos.' : 'No se envió: ningún dispositivo activo.'); } catch (e) { toast('No se pudo enviar la prueba.'); } t.disabled = false; };
     const off = m.querySelector('#aisOff'); if (off) off.onclick = async () => { try { await aisCall('quitar', {token:aisToken()}); localStorage.removeItem('ais:tok:' + AIS_SYS); toast('Avisos apagados en este dispositivo.'); aisLoad(true); } catch (e) { toast('No se pudo apagar. Inténtalo otra vez.'); } };
