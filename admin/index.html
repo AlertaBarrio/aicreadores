@@ -881,7 +881,7 @@ dialog.wide{width:min(620px,94vw)}
   // Cada producto se maneja en su propia administración; aquí se ve todo junto y se activan los avisos al teléfono.
   const AIS_SYS = new URLSearchParams(location.search).get('sis') === 'pruebas' ? 'pruebas' : 'produccion';
   const AIS_FN = AIS_SYS === 'pruebas' ? 'https://us-east1-aistore-hn-pruebas.cloudfunctions.net/control' : 'https://us-east1-aistore-hn.cloudfunctions.net/control';
-  // Claves públicas de avisos web (Firebase Cloud Messaging) de cada proyecto.
+  // Clave pública propia de avisos web, si se configura; vacía usa la de Firebase.
   const AIS_VAPID = {produccion:'', pruebas:''};
   const AIS = {st:'idle', data:null, err:'', at:0, f:'todo'};
   const AIS_PLAN = {vitrina:'Vitrina', pro:'Pro', pro_dominio:'Pro con dominio', agencia:'Agencia', agencia_pro:'Agencia Pro', realtor:'Realtor', realtor_pro:'Realtor Pro'};
@@ -912,7 +912,6 @@ dialog.wide{width:min(620px,94vw)}
     const ios = /iPhone|iPad/.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
     if (ios && !standalone) { toast('En iPhone: toca Compartir y «Agregar a pantalla de inicio». Abre Control desde ese ícono y vuelve a tocar Activar avisos.'); return; }
     if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) { toast('Este navegador no puede recibir avisos. Usa Chrome en Android o Control instalado en iPhone.'); return; }
-    if (!AIS_VAPID[AIS_SYS]) { toast('Los avisos todavía no están activados en este sistema.'); return; }
     const perm = await Notification.requestPermission();
     if (perm !== 'granted') { toast('Sin permiso no te pueden llegar avisos. Actívalo en los ajustes del navegador para aicreadores.com.'); return; }
     try {
@@ -922,7 +921,7 @@ dialog.wide{width:min(620px,94vw)}
       const b = 'https://www.gstatic.com/firebasejs/10.12.2/';
       const [{initializeApp, getApps}, M] = await Promise.all([import(b + 'firebase-app.js'), import(b + 'firebase-messaging.js')]);
       const name = 'ais-' + AIS_SYS, app2 = getApps().find(a => a.name === name) || initializeApp(web, name);
-      const token = await M.getToken(M.getMessaging(app2), {vapidKey:AIS_VAPID[AIS_SYS], serviceWorkerRegistration:reg});
+      const token = await M.getToken(M.getMessaging(app2), {...(AIS_VAPID[AIS_SYS] ? {vapidKey:AIS_VAPID[AIS_SYS]} : {}), serviceWorkerRegistration:reg});
       if (!token) throw new Error('token');
       await aisCall('registrar', {token, ua:aisDevice()});
       try { localStorage.setItem('ais:tok:' + AIS_SYS, token); } catch (e) {}
