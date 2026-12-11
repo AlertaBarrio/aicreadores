@@ -917,7 +917,8 @@ dialog.wide{width:min(620px,94vw)}
     if (perm !== 'granted') { toast('Sin permiso no te pueden llegar avisos. Actívalo en los ajustes del navegador para aicreadores.com.'); return; }
     try {
       const reg = await navigator.serviceWorker.register('/admin/avisos-sw.js', {scope:'/admin/'});
-      await navigator.serviceWorker.ready;
+      // Espera a que el trabajador de avisos quede activo (no controla esta página, así que no se usa «ready»).
+      await new Promise((ok, no) => { const w = reg.active ? null : (reg.installing || reg.waiting); if (!w) return ok(); const t = setTimeout(() => no(new Error('sw')), 15000); w.addEventListener('statechange', () => { if (w.state === 'activated') { clearTimeout(t); ok(); } else if (w.state === 'redundant') { clearTimeout(t); no(new Error('sw')); } }); });
       const {web} = await aisCall('config'); if (!web.appId) web.appId = AIS_APPID[AIS_SYS];
       const b = 'https://www.gstatic.com/firebasejs/10.12.2/';
       const [{initializeApp, getApps}, M] = await Promise.all([import(b + 'firebase-app.js'), import(b + 'firebase-messaging.js')]);
@@ -928,7 +929,7 @@ dialog.wide{width:min(620px,94vw)}
       try { localStorage.setItem('ais:tok:' + AIS_SYS, token); } catch (e) {}
       log('Avisos de AI Store activados en ' + aisDevice()); save();
       toast('Avisos activados en este dispositivo.'); aisLoad(true);
-    } catch (e) { console.error(e); toast('No se pudieron activar los avisos. Inténtalo otra vez.'); }
+    } catch (e) { console.error(e); toast('No se pudieron activar los avisos (' + String(e && (e.code || e.message) || 'error').slice(0, 80) + '). Inténtalo otra vez o mándame este mensaje.'); }
   }
   R.aistore = () => {
     if (AIS.st === 'idle') setTimeout(() => aisLoad(), 0);
