@@ -620,7 +620,7 @@ dialog.wide{width:min(620px,94vw)}
 
   // navegación
   // AI Store en vivo: se enciende en producción cuando su función está publicada; con ?sis=pruebas siempre.
-  const AIS_LIVE = false;
+  const AIS_LIVE = true;
   const AIS_ON = AIS_LIVE || new URLSearchParams(location.search).get('sis') === 'pruebas';
   const VIEWS = [
     {id:'resumen', ic:'chart', t:'Resumen'},
