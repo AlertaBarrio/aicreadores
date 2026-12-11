@@ -526,6 +526,8 @@ dialog.wide{width:min(620px,94vw)}
           if (!snap.exists() || JSON.stringify(publicCfg()) !== lastPublic) push();
         } catch (e) { console.error(e); gate(`<p>No se pudieron cargar los datos. Revisa tu internet y vuelve a intentar.</p><button class="btn main" onclick="location.reload()">Reintentar</button>`); return; }
         gate(''); $('#railNote').innerHTML = `<b>Conectado</b>${esc(user.email)}`; render();
+        // Mantiene al día el trabajador de avisos (no controla esta página, así que se le pide revisar).
+        if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistration('/admin/').then(r => r && r.update()).catch(() => {});
         if (AIS_ON) { aisLoad(true); setInterval(() => { if (document.visibilityState === 'visible') aisLoad(true); }, 120000); }
         F.onSnapshot(F.query(F.collection(FB.db, 'solicitudes'), F.orderBy('creado', 'desc'), F.limit(300)), qs => {
           const nuevas = [];
