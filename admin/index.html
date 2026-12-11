@@ -962,7 +962,7 @@ dialog.wide{width:min(620px,94vw)}
     const r = m.querySelector('#aisRef'); if (r) r.onclick = () => aisLoad();
     m.querySelectorAll('[data-aisf]').forEach(b => b.onclick = () => { AIS.f = b.dataset.aisf; render(); });
     const on = m.querySelector('#aisOn'); if (on) on.onclick = () => aisAvisos();
-    const t = m.querySelector('#aisTest'); if (t) t.onclick = async () => { t.disabled = true; try { const j = await aisCall('probar'); toast(j.sent ? 'Aviso enviado. Debe llegarte en unos segundos.' : 'No se envió: ningún dispositivo activo.'); } catch (e) { toast('No se pudo enviar la prueba.'); } t.disabled = false; };
+    const t = m.querySelector('#aisTest'); if (t) t.onclick = async () => { t.disabled = true; try { const j = await aisCall('probar'); toast(j.sent ? 'Aviso enviado. Debe llegarte en unos segundos.' : 'No se envió' + (j.errores && j.errores.length ? ' (' + j.errores.join(', ') + ')' : ': ningún dispositivo activo') + '. Mándame este mensaje.'); } catch (e) { toast('No se pudo enviar la prueba.'); } t.disabled = false; };
     const off = m.querySelector('#aisOff'); if (off) off.onclick = async () => { try { await aisCall('quitar', {token:aisToken()}); localStorage.removeItem('ais:tok:' + AIS_SYS); toast('Avisos apagados en este dispositivo.'); aisLoad(true); } catch (e) { toast('No se pudo apagar. Inténtalo otra vez.'); } };
   }
 
