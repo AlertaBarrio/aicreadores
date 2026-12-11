@@ -939,7 +939,7 @@ dialog.wide{width:min(620px,94vw)}
     const cnt = (k, s) => d.productos.find(p => p.k === k).items.filter(x => x.status === s).length;
     const pend = [...d.pendientes].sort((a, b) => AIS_TIPO[a.tipo][2] - AIS_TIPO[b.tipo][2]);
     const adminOf = k => d.productos.find(p => p.k === k).admin;
-    const mine = aisToken(), tels = d.telefonos || [];
+    const tels = d.telefonos || [], mine = tels.length ? aisToken() : '';
     const avisos = `<section class="panel"><header><div><h2>Avisos al teléfono</h2><p class="sub">${tels.length ? `Llegan a ${tels.length} ${tels.length === 1 ? 'dispositivo' : 'dispositivos'}: ${esc(tels.map(t => t.ua).join(', '))}` : 'Todavía no llegan a ningún dispositivo'}</p></div></header>
       <p class="sub" style="margin:0 0 12px">Te avisa cuando se registra un negocio, cuando alguien marca «Ya pagué», cuando un plan está por vencer o venció, y cuando entra una solicitud por el formulario.</p>
       <div class="acts-top" style="justify-content:flex-start;flex-wrap:wrap">${mine ? `<button class="btn" id="aisTest">${I('check')}Mandar un aviso de prueba</button><button class="btn" id="aisOff">${I('x')}Apagar en este dispositivo</button>` : `<button class="btn main" id="aisOn">${I('alert')}Activar avisos en este dispositivo</button>`}</div>
