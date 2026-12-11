@@ -883,6 +883,7 @@ dialog.wide{width:min(620px,94vw)}
   const AIS_FN = AIS_SYS === 'pruebas' ? 'https://us-east1-aistore-hn-pruebas.cloudfunctions.net/control' : 'https://us-east1-aistore-hn.cloudfunctions.net/control';
   // Clave pública propia de avisos web, si se configura; vacía usa la de Firebase.
   const AIS_VAPID = {produccion:'', pruebas:''};
+  const AIS_APPID = {pruebas:'1:374489108604:web:1cf5ca2c36d346028ab9f9', produccion:''};
   const AIS = {st:'idle', data:null, err:'', at:0, f:'todo'};
   const AIS_PLAN = {vitrina:'Vitrina', pro:'Pro', pro_dominio:'Pro con dominio', agencia:'Agencia', agencia_pro:'Agencia Pro', realtor:'Realtor', realtor_pro:'Realtor Pro'};
   const AIS_ST = {activa:'Activa', prueba:'En prueba', revision:'En revisión', pausada:'Pausada'};
@@ -917,7 +918,7 @@ dialog.wide{width:min(620px,94vw)}
     try {
       const reg = await navigator.serviceWorker.register('/admin/avisos-sw.js', {scope:'/admin/'});
       await navigator.serviceWorker.ready;
-      const {web} = await aisCall('config');
+      const {web} = await aisCall('config'); if (!web.appId) web.appId = AIS_APPID[AIS_SYS];
       const b = 'https://www.gstatic.com/firebasejs/10.12.2/';
       const [{initializeApp, getApps}, M] = await Promise.all([import(b + 'firebase-app.js'), import(b + 'firebase-messaging.js')]);
       const name = 'ais-' + AIS_SYS, app2 = getApps().find(a => a.name === name) || initializeApp(web, name);
