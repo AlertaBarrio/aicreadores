@@ -14,6 +14,10 @@
 @media (prefers-reduced-motion:reduce){#ld img,#ld i::after{animation:none}}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="/admin/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Control">
 <title>Panel · AI Creadores</title>
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
@@ -523,6 +527,7 @@ dialog.wide{width:min(620px,94vw)}
           if (!snap.exists() || JSON.stringify(publicCfg()) !== lastPublic) push();
         } catch (e) { console.error(e); gate(`<p>No se pudieron cargar los datos. Revisa tu internet y vuelve a intentar.</p><button class="btn main" onclick="location.reload()">Reintentar</button>`); return; }
         gate(''); $('#railNote').innerHTML = `<b>Conectado</b>${esc(user.email)}`; render();
+        if (AIS_ON) { aisLoad(true); setInterval(() => { if (document.visibilityState === 'visible') aisLoad(true); }, 120000); }
         F.onSnapshot(F.query(F.collection(FB.db, 'solicitudes'), F.orderBy('creado', 'desc'), F.limit(300)), qs => {
           const nuevas = [];
           qs.docs.forEach(d => { const x = d.data(); if (!x.folio || db.importados.includes(x.folio)) return; db.importados.push(x.folio); if (!db.requests.some(r => r.id === x.folio)) { const r = fromForm(x); db.requests.unshift(r); nuevas.push(r); } });
@@ -562,7 +567,7 @@ dialog.wide{width:min(620px,94vw)}
 
   const WON = ['Ganado','En producción','En revisión','Entregado'];
   const ST_REQ = ['Nuevo','Cotizado','Ganado','En producción','En revisión','Entregado','Perdido'];
-  const ST = {'Nuevo':['info','info'],'Cotizado':['warn','clock'],'Ganado':['good','check'],'En producción':['info','layers'],'En revisión':['warn','clock'],'Entregado':['good','check'],'Perdido':['','x'],'Al día':['good','check'],'Por vencer':['warn','clock'],'Vencida':['crit','alert'],'Pausada':['','pause']};
+  const ST = {'Nuevo':['info','info'],'Cotizado':['warn','clock'],'Ganado':['good','check'],'En producción':['info','layers'],'En revisión':['warn','clock'],'Entregado':['good','check'],'Perdido':['','x'],'Al día':['good','check'],'Por vencer':['warn','clock'],'Vencida':['crit','alert'],'Pausada':['','pause'],'Activa':['good','check'],'En prueba':['info','clock'],'Vencido':['crit','alert']};
   const chipR = r => r.estado === 'Nuevo' && r.confirmada === false ? `<span class="st warn">${I('chat')}Sin confirmar</span>` : chip(r.estado);
   const chip = s => { const [c, ic] = ST[s] || ['', 'info']; return `<span class="st ${c}">${I(ic)}${esc(s)}</span>`; };
 
@@ -614,11 +619,15 @@ dialog.wide{width:min(620px,94vw)}
   }
 
   // navegación
+  // AI Store en vivo: se enciende en producción cuando su función está publicada; con ?sis=pruebas siempre.
+  const AIS_LIVE = false;
+  const AIS_ON = AIS_LIVE || new URLSearchParams(location.search).get('sis') === 'pruebas';
   const VIEWS = [
     {id:'resumen', ic:'chart', t:'Resumen'},
     {id:'solicitudes', ic:'inbox', t:'Solicitudes', n:() => db.requests.filter(r => r.estado === 'Nuevo' && r.confirmada !== false).length},
     {id:'proyectos', ic:'layers', t:'Proyectos'},
-    {id:'tiendas', ic:'store', t:'Tiendas', n:() => overdue().length},
+    {id:'aistore', ic:'store', t:'AI Store', n:() => aisPend()},
+    {id:'tiendas', ic:'wallet', t:'Mensualidades', n:() => overdue().length},
     {id:'cobros', ic:'wallet', t:'Cobros'},
     {id:'gastos', ic:'receipt', t:'Gastos'},
     {id:'inventario', ic:'box', t:'Inventario', n:() => db.inventory.filter(p => p.stock <= p.minimo).length},
@@ -626,7 +635,8 @@ dialog.wide{width:min(620px,94vw)}
     {id:'control', ic:'sliders', t:'Control'},
     {id:'historial', ic:'history', t:'Historial'}
   ];
-  const TAB = ['resumen','solicitudes','tiendas','cobros'];
+  if (!AIS_ON) { VIEWS.splice(VIEWS.findIndex(v => v.id === 'aistore'), 1); VIEWS.find(v => v.id === 'tiendas').t = 'Tiendas'; }
+  const TAB = AIS_ON ? ['resumen','solicitudes','aistore','cobros'] : ['resumen','solicitudes','tiendas','cobros'];
   let view = (location.hash || '#resumen').slice(1); if (view === 'ficha') view = 'solicitudes';
   const go = v => { view = v; history.replaceState(null, '', '#' + v); $('#sheet').classList.remove('open'); render(); scrollTo(0, 0); };
   function drawNav() {
@@ -653,6 +663,7 @@ dialog.wide{width:min(620px,94vw)}
       ...overdue().map(s => ({tone:'crit', ic:'alert', b:`${s.tienda} no ha pagado`, s:`Mensualidad de ${L(s.cuota)}, venció el ${day(s.proximo)}`, v:'tiendas'})),
       ...db.stores.filter(s => s.estado === 'Por vencer').map(s => ({tone:'warn', ic:'clock', b:`${s.tienda} paga en ${daysTo(s.proximo)} días`, s:`${L(s.cuota)} el ${day(s.proximo)}`, v:'tiendas'})),
       ...db.requests.filter(r => r.entrega && r.estado !== 'Entregado' && WON.includes(r.estado) && daysTo(r.entrega) <= 2).map(r => ({tone:daysTo(r.entrega) < 0 ? 'crit' : 'warn', ic:'calendar', b:daysTo(r.entrega) < 0 ? `Entrega atrasada: ${r.cliente}` : `Entregar ${daysTo(r.entrega) === 0 ? 'hoy' : daysTo(r.entrega) === 1 ? 'mañana' : 'en ' + daysTo(r.entrega) + ' días'}: ${r.cliente}`, s:`${SERVICES[r.servicio]}, fecha ${day(r.entrega)}`, v:'proyectos'})),
+      ...(AIS.data ? [...AIS.data.pendientes].sort((a, b) => AIS_TIPO[a.tipo][2] - AIS_TIPO[b.tipo][2]).map(e => ({tone:e.tipo === 'vencio' ? 'crit' : e.tipo === 'vence' ? 'warn' : 'info', ic:AIS_TIPO[e.tipo][1], b:e.title, s:e.body, v:'aistore'})) : []),
       ...db.requests.filter(r => r.estado === 'Nuevo' && r.confirmada !== false).map(r => ({tone:'info', ic:'inbox', b:`Solicitud nueva de ${r.cliente}`, s:`${SERVICES[r.servicio]}, ${day(r.fecha)}`, v:'solicitudes'})),
       ...db.inventory.filter(p => p.stock <= p.minimo).map(p => ({tone:'warn', ic:'box', b:`Quedan ${p.stock}: ${p.producto}`, s:`Tu mínimo es ${p.minimo}`, v:'inventario'}))
     ];
@@ -861,10 +872,100 @@ dialog.wide{width:min(620px,94vw)}
     const FIL = {'Todas':null, 'Vencidas':['Vencida'], 'Por vencer':['Por vencer'], 'Al día':['Al día'], 'Apagadas':['Pausada']};
     const SORT = {'Vencimiento':(a, b) => order[a.estado] - order[b.estado] || (a.proximo || '9').localeCompare(b.proximo || '9'), 'Nombre':(a, b) => a.tienda.localeCompare(b.tienda), 'Mensualidad':(a, b) => b.cuota - a.cuota};
     const list = db.stores.filter(x => (!FIL[f] || FIL[f].includes(x.estado)) && match(x.tienda + ' ' + x.dueno + ' ' + x.plan + ' ' + x.whatsapp, q)).sort(q ? (a, b) => match(b.tienda + ' ' + b.dueno, q) - match(a.tienda + ' ' + a.dueno, q) : SORT[so]);
-    return head('Tiendas AI Store', 'Mensualidades y estado de cada tienda.', `<button class="btn" data-csv="stores">${I('down')}CSV</button><button class="btn main" id="newStore">${I('plus')}Nueva tienda</button>`) + `
+    return head(AIS_ON ? 'Mensualidades' : 'Tiendas AI Store', AIS_ON ? 'Cobros que anotas a mano. Lo de AI Store en vivo está en la sección AI Store.' : 'Mensualidades y estado de cada tienda.', `<button class="btn" data-csv="stores">${I('down')}CSV</button><button class="btn main" id="newStore">${I('plus')}Nueva tienda</button>`) + `
     <section class="strip"><div class="stat"><span class="lbl">${I('store')}Ingreso fijo mensual</span><b class="num">${L(mrr())}</b><small>Mensualidades activas</small></div><div class="stat"><span class="lbl">${I('check')}Al día</span><b class="num">${cnt('Al día')}</b><small>tiendas</small></div><div class="stat"><span class="lbl">${I('clock')}Por vencer</span><b class="num">${cnt('Por vencer')}</b><small>en 7 días</small></div><div class="stat"><span class="lbl">${I('alert')}Vencidas</span><b class="num">${cnt('Vencida')}</b><small>${L(overdue().reduce((a, s) => a + s.cuota, 0))} sin cobrar</small></div></section>
     <section class="panel"><div class="filters">${searchBar('tiendas', 'Buscar tienda, dueño, plan o teléfono')}<select class="f" id="tsort" aria-label="Ordenar">${Object.keys(SORT).map(k => `<option ${k === so ? 'selected' : ''}>${k === 'Vencimiento' ? 'Primero las que deben' : k === 'Nombre' ? 'Nombre, de la A a la Z' : 'Mensualidad más alta'}</option>`).join('')}</select></div><div class="pills" style="margin:8px 0 4px">${Object.keys(FIL).map(k => `<button type="button" class="pill" data-tf="${k}" aria-pressed="${k === f}">${k}</button>`).join('')}</div><p class="count">${list.length} de ${db.stores.length} tiendas</p><ul class="list">${list.map(s => `<li class="row" data-sid="${s.id}">${av(s.tienda, s.logo)}<div class="who"><b>${hl(s.tienda, q)}</b><div class="meta"><span>${I('users')}${esc(s.dueno)}</span><span>${I('tag')}Plan ${esc(s.plan)}</span>${s.proximo ? `<span>${I('calendar')}Cobro ${day(s.proximo)}</span>` : ''}</div></div><div class="side"><span class="amt">${s.cuota ? L(s.cuota) + '<small style="color:var(--mute);font-weight:500"> /mes</small>' : 'Propia'}</span>${chip(s.estado)}</div>${s.plan !== 'Propia' ? `<div class="tools">${s.estado !== 'Pausada' ? `<button class="btn sm" data-pay="${s.id}">${I('check')}Registrar pago</button>` : ''}${s.whatsapp && ['Vencida','Por vencer'].includes(s.estado) ? `<a class="btn sm wa" target="_blank" rel="noopener" href="${wa(s.whatsapp, `Hola ${s.dueno}, te recordamos que la mensualidad de tu tienda ${s.tienda} (${L(s.cuota)}) ${s.estado === 'Vencida' ? 'venció' : 'vence'} el ${day(s.proximo)}. ¡Gracias por confiar en AI Creadores!`)}">${I('chat')}Recordar por WhatsApp</a>` : ''}${sw(s.estado !== 'Pausada', `data-toggle="${s.id}"`, s.estado === 'Pausada' ? 'Tienda apagada' : 'Tienda en línea')}</div>` : ''}</li>`).join('') || `<li>${empty('Ninguna tienda coincide', 'Prueba con otro nombre o quita el filtro.')}</li>`}</ul></section>`;
   };
+
+  /* ===== AI Store: tiendas, autolotes y bienes raíces en vivo (solo lectura) ===== */
+  // Cada producto se maneja en su propia administración; aquí se ve todo junto y se activan los avisos al teléfono.
+  const AIS_SYS = new URLSearchParams(location.search).get('sis') === 'pruebas' ? 'pruebas' : 'produccion';
+  const AIS_FN = AIS_SYS === 'pruebas' ? 'https://us-east1-aistore-hn-pruebas.cloudfunctions.net/control' : 'https://us-east1-aistore-hn.cloudfunctions.net/control';
+  // Claves públicas de avisos web (Firebase Cloud Messaging) de cada proyecto.
+  const AIS_VAPID = {produccion:'', pruebas:''};
+  const AIS = {st:'idle', data:null, err:'', at:0, f:'todo'};
+  const AIS_PLAN = {vitrina:'Vitrina', pro:'Pro', pro_dominio:'Pro con dominio', agencia:'Agencia', agencia_pro:'Agencia Pro', realtor:'Realtor', realtor_pro:'Realtor Pro'};
+  const AIS_ST = {activa:'Activa', prueba:'En prueba', revision:'En revisión', pausada:'Pausada'};
+  const AIS_TIPO = {pago:['good','wallet',0], nuevo:['info','store',1], vencio:['crit','alert',2], vence:['warn','clock',3]};
+  async function aisCall(action, extra = {}) {
+    if (!FB || !FB.user) throw new Error('sesion');
+    const r = await fetch(AIS_FN, {method:'POST', headers:{'Content-Type':'application/json', Authorization:'Bearer ' + await FB.user.getIdToken()}, body:JSON.stringify({action, ...extra})});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error(j.error || String(r.status));
+    return j;
+  }
+  async function aisLoad(quiet) {
+    if (AIS.st === 'loading') return;
+    AIS.st = 'loading'; if (!quiet && view === 'aistore') render();
+    try { AIS.data = await aisCall('resumen'); AIS.st = 'ok'; AIS.at = Date.now(); AIS.err = ''; }
+    catch (e) { AIS.st = 'err'; AIS.err = e.message === 'permiso' ? 'Tu cuenta de Control no está anotada como administradora de AI Store. Entra una vez a la administración de tiendas con la misma cuenta de Google.' : 'No se pudo conectar con AI Store. Revisa tu internet y toca Actualizar.'; }
+    if (view === 'aistore' || !quiet) render(); else drawNav();
+    // Le pide a la función que revise si hay algo que avisar (no manda datos).
+    fetch(AIS_FN, {method:'POST', headers:{'Content-Type':'application/json'}, body:'{"action":"revisar"}'}).catch(() => {});
+  }
+  const aisPend = () => AIS.data ? AIS.data.pendientes.filter(p => p.tipo !== 'vence').length : 0;
+  const aisDate = t => t ? new Date(t).toLocaleDateString('es-HN', {day:'numeric', month:'long', year: new Date(t).getFullYear() === new Date().getFullYear() ? undefined : 'numeric'}) : '';
+  const aisWa = n => `https://wa.me/${String(n || '').replace(/\D/g, '')}`;
+  const aisDevice = () => { const u = navigator.userAgent; return /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Mac/.test(u) ? 'Mac' : /Windows/.test(u) ? 'Windows' : 'Navegador'; };
+  const aisToken = () => { try { return localStorage.getItem('ais:tok:' + AIS_SYS) || ''; } catch (e) { return ''; } };
+  async function aisAvisos() {
+    const ios = /iPhone|iPad/.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    if (ios && !standalone) { toast('En iPhone: toca Compartir y «Agregar a pantalla de inicio». Abre Control desde ese ícono y vuelve a tocar Activar avisos.'); return; }
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) { toast('Este navegador no puede recibir avisos. Usa Chrome en Android o Control instalado en iPhone.'); return; }
+    if (!AIS_VAPID[AIS_SYS]) { toast('Los avisos todavía no están activados en este sistema.'); return; }
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') { toast('Sin permiso no te pueden llegar avisos. Actívalo en los ajustes del navegador para aicreadores.com.'); return; }
+    try {
+      const reg = await navigator.serviceWorker.register('/admin/avisos-sw.js', {scope:'/admin/'});
+      await navigator.serviceWorker.ready;
+      const {web} = await aisCall('config');
+      const b = 'https://www.gstatic.com/firebasejs/10.12.2/';
+      const [{initializeApp, getApps}, M] = await Promise.all([import(b + 'firebase-app.js'), import(b + 'firebase-messaging.js')]);
+      const name = 'ais-' + AIS_SYS, app2 = getApps().find(a => a.name === name) || initializeApp(web, name);
+      const token = await M.getToken(M.getMessaging(app2), {vapidKey:AIS_VAPID[AIS_SYS], serviceWorkerRegistration:reg});
+      if (!token) throw new Error('token');
+      await aisCall('registrar', {token, ua:aisDevice()});
+      try { localStorage.setItem('ais:tok:' + AIS_SYS, token); } catch (e) {}
+      log('Avisos de AI Store activados en ' + aisDevice()); save();
+      toast('Avisos activados en este dispositivo.'); aisLoad(true);
+    } catch (e) { console.error(e); toast('No se pudieron activar los avisos. Inténtalo otra vez.'); }
+  }
+  R.aistore = () => {
+    if (AIS.st === 'idle') setTimeout(() => aisLoad(), 0);
+    const d = AIS.data, sys = AIS_SYS === 'pruebas' ? '<div class="demo" style="display:flex">' + I('info') + 'Sistema de pruebas: aquí nada es real.</div>' : '';
+    const tools = `<button class="btn" id="aisRef">${I('history')}Actualizar</button>`;
+    const top = head('AI Store', 'Tiendas, autolotes y bienes raíces en un solo lugar. Activar, cobrar o pausar se hace en la administración de cada uno.', tools) + sys;
+    if (!d) return top + (AIS.st === 'err' ? empty('No se pudo cargar', esc(AIS.err)) : '<section class="panel"><p class="sub">Cargando AI Store…</p></section>');
+    const all = d.productos.flatMap(p => p.items.map(x => ({...x, p:p.k, pn:p.n, admin:p.admin})));
+    const cnt = (k, s) => d.productos.find(p => p.k === k).items.filter(x => x.status === s).length;
+    const pend = [...d.pendientes].sort((a, b) => AIS_TIPO[a.tipo][2] - AIS_TIPO[b.tipo][2]);
+    const adminOf = k => d.productos.find(p => p.k === k).admin;
+    const mine = aisToken(), tels = d.telefonos || [];
+    const avisos = `<section class="panel"><header><div><h2>Avisos al teléfono</h2><p class="sub">${tels.length ? `Llegan a ${tels.length} ${tels.length === 1 ? 'dispositivo' : 'dispositivos'}: ${esc(tels.map(t => t.ua).join(', '))}` : 'Todavía no llegan a ningún dispositivo'}</p></div></header>
+      <p class="sub" style="margin:0 0 12px">Te avisa cuando se registra un negocio, cuando alguien marca «Ya pagué», cuando un plan está por vencer o venció, y cuando entra una solicitud por el formulario.</p>
+      <div class="acts-top" style="justify-content:flex-start;flex-wrap:wrap">${mine ? `<button class="btn" id="aisTest">${I('check')}Mandar un aviso de prueba</button><button class="btn" id="aisOff">${I('x')}Apagar en este dispositivo</button>` : `<button class="btn main" id="aisOn">${I('alert')}Activar avisos en este dispositivo</button>`}</div>
+      ${/iPhone|iPad/.test(navigator.userAgent) ? '<p class="sub" style="margin:12px 0 0">En iPhone primero agrega Control a la pantalla de inicio (Compartir, «Agregar a pantalla de inicio») y actívalos desde ese ícono.</p>' : ''}</section>`;
+    const prodCards = d.productos.map(p => `<div class="stat"><span class="lbl">${I(p.k === 'autos' ? 'car' : p.k === 're' ? 'layers' : 'store')}${esc(p.n)}</span><b class="num">${cnt(p.k, 'activa')}</b><small>activos · ${cnt(p.k, 'prueba')} en prueba · ${cnt(p.k, 'revision')} en revisión${cnt(p.k, 'pausada') ? ` · ${cnt(p.k, 'pausada')} pausados` : ''}</small></div>`).join('');
+    const pendHtml = pend.map(e => { const [c, ic] = AIS_TIPO[e.tipo]; return `<a class="alert row click" href="${esc(adminOf(e.p))}" target="_blank" rel="noopener" style="grid-template-columns:36px minmax(0,1fr);text-decoration:none;color:inherit"><div class="ic st ${c}" style="padding:0;justify-content:center;border-radius:10px">${I(ic)}</div><div><b>${esc(e.title)}</b><span>${esc(e.body)}</span></div></a>`; }).join('') || empty('Todo en orden', 'No hay pagos por confirmar, negocios por revisar ni planes vencidos.');
+    const F = AIS.f, q = QS.aistore || '';
+    const FIL = {todo:'Todos', tiendas:'Tiendas', autos:'Autolotes', re:'Bienes raíces'};
+    const list = all.filter(x => (F === 'todo' || x.p === F) && match(x.name + ' ' + x.slug + ' ' + x.whatsapp + ' ' + x.pn, q));
+    const row = x => { const venc = x.paidUntil && x.paidUntil < d.now && ['activa','prueba'].includes(x.status); const lbl = venc ? 'Vencido' : AIS_ST[x.status] || x.status;
+      return `<li class="row">${av(x.name)}<div class="who"><b>${hl(x.name, q)}</b><div class="meta"><span>${I(x.p === 'autos' ? 'car' : x.p === 're' ? 'layers' : 'store')}${esc(x.pn)}</span>${x.plan ? `<span>${I('tag')}${esc(AIS_PLAN[x.plan] || x.plan)}</span>` : ''}${x.paidUntil ? `<span>${I('calendar')}${venc ? 'Venció' : 'Pagado hasta'} el ${aisDate(x.paidUntil)}</span>` : ''}${x.claimAt ? `<span>${I('wallet')}Avisó que pagó</span>` : ''}</div></div><div class="side">${chip(lbl)}</div><div class="tools"><a class="btn sm" target="_blank" rel="noopener" href="${esc(x.admin)}">${I('arrow')}Abrir su administración</a>${x.whatsapp ? `<a class="btn sm wa" target="_blank" rel="noopener" href="${esc(aisWa(x.whatsapp))}">${I('chat')}WhatsApp</a>` : ''}</div></li>`; };
+    return top + `<section class="strip">${prodCards}</section>
+      <div class="cols eq">
+        <section class="panel"><header><div><h2>Para atender</h2><p class="sub">${pend.length ? pend.length + (pend.length === 1 ? ' pendiente' : ' pendientes') : 'Nada pendiente'} · actualizado ${new Date(AIS.at).toLocaleTimeString('es-HN', {hour:'numeric', minute:'2-digit'})}</p></div></header><div>${pendHtml}</div></section>
+        ${avisos}
+      </div>
+      <section class="panel"><div class="filters">${searchBar('aistore', 'Buscar negocio, enlace o teléfono')}</div><div class="pills" style="margin:8px 0 4px">${Object.entries(FIL).map(([k, n]) => `<button type="button" class="pill" data-aisf="${k}" aria-pressed="${k === F}">${n}</button>`).join('')}</div><p class="count">${list.length} de ${all.length} negocios</p><ul class="list">${list.map(row).join('') || '<li>' + empty('Sin resultados', 'Prueba con otra búsqueda.') + '</li>'}</ul></section>`;
+  };
+  function bindAis(m) {
+    const r = m.querySelector('#aisRef'); if (r) r.onclick = () => aisLoad();
+    m.querySelectorAll('[data-aisf]').forEach(b => b.onclick = () => { AIS.f = b.dataset.aisf; render(); });
+    const on = m.querySelector('#aisOn'); if (on) on.onclick = () => aisAvisos();
+    const t = m.querySelector('#aisTest'); if (t) t.onclick = async () => { t.disabled = true; try { const j = await aisCall('probar'); toast(j.sent ? 'Aviso enviado. Debe llegarte en unos segundos.' : 'No se envió: ningún dispositivo activo.'); } catch (e) { toast('No se pudo enviar la prueba.'); } t.disabled = false; };
+    const off = m.querySelector('#aisOff'); if (off) off.onclick = async () => { try { await aisCall('quitar', {token:aisToken()}); localStorage.removeItem('ais:tok:' + AIS_SYS); toast('Avisos apagados en este dispositivo.'); aisLoad(true); } catch (e) { toast('No se pudo apagar. Inténtalo otra vez.'); } };
+  }
 
   R.cobros = () => {
     const total = db.payments.reduce((a, p) => a + p.monto, 0);
@@ -956,6 +1057,7 @@ dialog.wide{width:min(620px,94vw)}
   function bind() {
     const m = $('#main');
     wireTips(m);
+    if (view === 'aistore') bindAis(m);
     m.querySelectorAll('[data-csv]').forEach(b => b.onclick = () => csv(b.dataset.csv));
     m.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
     const ex = $('#exportAll'); if (ex) ex.onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], {type:'application/json'})); a.download = 'aicreadores-panel.json'; a.click(); };
@@ -1046,7 +1148,7 @@ dialog.wide{width:min(620px,94vw)}
   document.addEventListener('click', e => { if (e.target.closest('[data-pal]')) palOpen(); });
   addEventListener('keydown', e => { const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName); if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !typing)) { e.preventDefault(); pal.open ? pal.close() : palOpen(); } });
 
-  function render() { if (!R[view]) view = 'resumen'; drawNav(); $('#main').innerHTML = R[view](); hideTip(); bind(); }
+  function render() { if (!R[view] || (view === 'aistore' && !AIS_ON)) view = 'resumen'; drawNav(); $('#main').innerHTML = R[view](); hideTip(); bind(); }
   addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v !== view && R[v]) { view = v; render(); } });
   let rw = innerWidth; addEventListener('resize', () => { if ((rw < 600) !== (innerWidth < 600)) render(); rw = innerWidth; });
   if (LIVE) { document.body.classList.add('live'); startLive(); } else render();

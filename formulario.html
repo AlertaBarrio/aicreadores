@@ -518,6 +518,8 @@ footer b{background:var(--grad);-webkit-background-clip:text;background-clip:tex
       }
     }
     await setDoc(doc(db, 'solicitudes', code), {folio: code, servicio: svcId, servicioNombre: svc.n, respuestas: Object.fromEntries(allFields().filter(f => f.type !== 'file' && data[f.k] !== undefined && data[f.k] !== '').map(f => [f.k, data[f.k]])), resumen: texto(code), detalle: detalle(), extras: data.extras || [], archivos, estado: 'nuevo', creado: serverTimestamp()});
+    // Avisa al teléfono de AI Creadores que entró una solicitud (no manda datos del cliente).
+    fetch('https://us-east1-aistore-hn.cloudfunctions.net/control', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'solicitud'}), keepalive:true}).catch(() => {});
   }
 
   async function send() {

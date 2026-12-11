@@ -1,0 +1,13 @@
+{
+  "name": "Control · AI Creadores",
+  "short_name": "Control",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "background_color": "#01062A",
+  "theme_color": "#01062A",
+  "icons": [
+    { "src": "/img/logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
