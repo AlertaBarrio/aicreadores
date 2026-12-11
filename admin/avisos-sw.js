@@ -9,6 +9,8 @@ self.addEventListener('push', (e) => {
   e.waitUntil(self.registration.showNotification(String(d.title || 'AI Creadores').slice(0, 60), {
     body: String(d.body || '').slice(0, 220), icon: '/img/logo-512.png', badge: '/img/favicon.png',
     tag: String(d.tag || 'aviso').slice(0, 120), data: { link },
+    // Que se sienta: vibra fuerte, vuelve a sonar si llega otro y se queda hasta que lo veas.
+    vibrate: [300, 120, 300, 120, 500], renotify: true, requireInteraction: true,
   }));
 });
 self.addEventListener('notificationclick', (e) => {
