@@ -70,32 +70,41 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.025em;line-hei
 @keyframes slide{to{background-position:200% 0}}
 
 
-/* ---------- VIDEO DE FONDO ---------- */
-.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-6;opacity:0;transition:opacity 1.6s ease}
-.bgv.on{opacity:1}
-.shade{position:absolute;inset:0;z-index:-5;pointer-events:none;opacity:0;transition:opacity 1.6s ease;background:
-  radial-gradient(60% 55% at 50% 48%,rgba(2,4,26,.78),rgba(2,4,26,.45) 60%,rgba(2,4,26,.25) 100%),
-  linear-gradient(180deg,rgba(2,4,26,.55),rgba(2,4,26,.1) 30%,rgba(2,4,26,.1) 65%,rgba(2,4,26,.9))}
-.hero.vid-on .shade{opacity:1}
-.hero.vid-on .aur{opacity:.55}
-.hero.vid-on #fx{opacity:.6}
-.bgctl{position:absolute;right:clamp(14px,3vw,34px);bottom:clamp(14px,3vw,30px);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(2,4,26,.45);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:2}
-.bgctl svg{width:18px;height:18px}
+/* ---------- PORTADA CON VIDEO ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;padding:110px 0 0;background:#02041A}
+.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:settle 2.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes settle{from{transform:scale(1.1);filter:blur(6px) brightness(.5)}}
+.shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  linear-gradient(90deg,rgba(2,4,26,.82) 0%,rgba(2,4,26,.55) 38%,rgba(2,4,26,.12) 70%,rgba(2,4,26,.05) 100%),
+  linear-gradient(180deg,rgba(2,4,26,.6) 0%,rgba(2,4,26,0) 22%,rgba(2,4,26,0) 55%,rgba(2,4,26,.92) 100%)}
+.hcore{display:grid;justify-items:start;gap:22px;padding-bottom:clamp(26px,5vh,56px)}
+.mark{position:relative;width:76px;height:76px;display:grid;place-items:center;animation:rise 1s .1s cubic-bezier(.2,.8,.2,1) both}
+.mark i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from var(--ang),transparent 0 10%,var(--cyan) 22%,var(--violet) 36%,transparent 46% 58%,var(--magenta) 70%,var(--orange) 82%,transparent 92%);-webkit-mask:radial-gradient(closest-side,transparent 92%,#000 94%);mask:radial-gradient(closest-side,transparent 92%,#000 94%);animation:spin 6s linear infinite}
+.mark img{width:62%;height:auto;margin-left:-5%;filter:drop-shadow(0 8px 20px rgba(0,0,0,.6))}
+.hero h1{font-size:clamp(48px,8.4vw,128px);line-height:.95;letter-spacing:-.035em;font-weight:900;max-width:11ch;background:linear-gradient(100deg,#fff 0 38%,#9FF4FF 45%,#E9B3FF 52%,#fff 60% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(0,0,0,.45));animation:rise 1.1s .25s cubic-bezier(.2,.8,.2,1) both,shine 6s 1.6s ease-in-out infinite}
+@keyframes shine{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}
+.scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px);width:100%;max-width:980px;margin-top:clamp(8px,3vh,28px);animation:rise 1.1s .5s cubic-bezier(.2,.8,.2,1) both}
+.scenes a{display:grid;gap:12px;color:rgba(245,247,255,.62);text-decoration:none;font:700 clamp(13px,1.15vw,16px) Montserrat,sans-serif;padding-top:6px;transition:color .4s}
+.scenes a:hover,.scenes a:focus-visible,.scenes a.on{color:#fff}
+.scenes a:focus-visible{outline:2px solid var(--cyan);outline-offset:6px;border-radius:4px}
+.scenes .bar{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
+.scenes .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--magenta))}
+.scenes a.on .bar i{width:var(--p,0%)}
+.hfoot{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-bottom:clamp(14px,3vh,26px)}
+.ia{margin:0;font:500 12px Inter,sans-serif;color:rgba(245,247,255,.5)}
+.bgctl{justify-self:end;grid-column:3;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(2,4,26,.35);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer}
+.bgctl[hidden]{display:none}
+.bgctl svg{width:16px;height:16px}
 .bgctl .pl{display:none}.bgctl.paused .pl{display:block}.bgctl.paused .ps{display:none}
 .bgctl:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.ia{position:absolute;left:clamp(14px,3vw,34px);bottom:clamp(22px,3vw,40px);margin:0;font:500 12px Inter,sans-serif;color:rgba(245,247,255,.55);z-index:2}
+@media (max-width:700px){
+  .shade{background:linear-gradient(180deg,rgba(2,4,26,.55) 0%,rgba(2,4,26,.1) 25%,rgba(2,4,26,.4) 50%,rgba(2,4,26,.95) 100%)}
+  .scenes{grid-template-columns:1fr 1fr;row-gap:18px}
+  .hfoot .cue{display:none}
+  .bgctl{grid-column:2/4}
+}
 
 /* ---------- PORTADA ---------- */
-.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;isolation:isolate;padding:96px 0 70px}
-#fx{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,var(--night));z-index:-1}
-.aur{position:absolute;inset:-20%;z-index:-3;background:
-  radial-gradient(40% 35% at 25% 30%,rgba(0,229,255,.22),transparent 70%),
-  radial-gradient(35% 35% at 78% 28%,rgba(255,31,209,.20),transparent 70%),
-  radial-gradient(45% 40% at 60% 80%,rgba(138,43,255,.22),transparent 70%);
-  filter:blur(30px);animation:drift 18s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate3d(4%,-3%,0) rotate(8deg) scale(1.08)}}
-.core{display:grid;justify-items:center;text-align:center;gap:26px;padding:0 18px}
 .orb{position:relative;width:min(56vw,360px);aspect-ratio:1;display:grid;place-items:center}
 .orb .r{position:absolute;inset:0;border-radius:50%;
   background:conic-gradient(from var(--ang),transparent 0 8%,var(--cyan) 18%,var(--violet) 32%,transparent 42% 58%,var(--magenta) 68%,var(--orange) 80%,transparent 90%);
@@ -113,8 +122,6 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.025em;line-hei
 .orb .dot.b{background:var(--magenta);box-shadow:0 0 16px 4px var(--magenta);animation-duration:11s;animation-direction:reverse}
 .orb .dot.c{background:var(--sun);box-shadow:0 0 16px 4px var(--sun);animation-duration:15s}
 @keyframes orbit{from{transform:rotate(0) translateX(calc(min(56vw,360px)*.55)) rotate(0)}to{transform:rotate(360deg) translateX(calc(min(56vw,360px)*.55)) rotate(-360deg)}}
-.hero h1{font-size:clamp(44px,8.2vw,116px);font-weight:900;background:linear-gradient(100deg,#fff 0 38%,#9FF4FF 45%,#E9B3FF 52%,#fff 60% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.1s .25s cubic-bezier(.2,.8,.2,1) both,shine 5s 1.4s ease-in-out infinite}
-@keyframes shine{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}}
 .cue{display:grid;justify-items:center;gap:8px;color:var(--soft);font-size:14px;font-weight:600;text-decoration:none;animation:rise 1.1s .6s both}
 .cue i{width:26px;height:42px;border-radius:14px;box-shadow:inset 0 0 0 2px rgba(167,177,216,.5);position:relative}
@@ -321,20 +328,22 @@ footer a:hover{color:var(--ink)}
 
 <main>
 <section class="hero" aria-labelledby="q">
-  <video class="bgv" id="bgv" muted loop playsinline preload="none" poster="img/dowara-fondo.jpg" aria-hidden="true" hidden></video>
+  <video class="bgv" id="bgv" muted loop playsinline preload="none" poster="img/dowara-fondo.jpg" aria-hidden="true"></video>
   <div class="shade" aria-hidden="true"></div>
-  <div class="aur" aria-hidden="true"></div>
-  <canvas id="fx" aria-hidden="true"></canvas>
-  <button class="bgctl" id="bgctl" type="button" aria-label="Pausar el video de fondo" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="ps" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="pl" d="M8 5v14l11-7z"/></svg></button>
-  <p class="ia" id="bgia" hidden>Escenas creadas con IA</p>
-  <div class="core">
-    <div class="orb" aria-hidden="true">
-      <div class="glow"></div><div class="r r3"></div><div class="r"></div><div class="r r2"></div>
-      <i class="dot"></i><i class="dot b"></i><i class="dot c"></i>
-      <img src="img/dowara-logo.webp" alt="" width="512" height="512">
-    </div>
+  <div class="wrap hcore">
+    <div class="mark" aria-hidden="true"><i></i><img src="img/dowara-logo.webp" alt="" width="512" height="512"></div>
     <h1 id="q">¿Qué quieres crear?</h1>
+    <nav class="scenes" aria-label="Lo que puedes crear">
+      <a href="/stores"><b>DOWARA Stores</b><span class="bar"><i></i></span></a>
+      <a href="/cars"><b>DOWARA Cars</b><span class="bar"><i></i></span></a>
+      <a href="/realestate"><b>DOWARA Real Estate</b><span class="bar"><i></i></span></a>
+      <a href="/aicreadores"><b>AI Creadores</b><span class="bar"><i></i></span></a>
+    </nav>
+  </div>
+  <div class="hfoot wrap">
+    <p class="ia">Escenas creadas con IA</p>
     <a class="cue" href="#crear"><i></i>Elige aquí</a>
+    <button class="bgctl" id="bgctl" type="button" aria-label="Pausar el video de fondo" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="ps" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="pl" d="M8 5v14l11-7z"/></svg></button>
   </div>
 </section>
 
@@ -516,68 +525,30 @@ footer a:hover{color:var(--ink)}
 
 
 
-  // Video de fondo: solo si el archivo existe y la persona no pidió menos movimiento
-  var bg = document.getElementById('bgv'), hero = document.querySelector('.hero'), ctl = document.getElementById('bgctl'), ia = document.getElementById('bgia');
+  // Video de fondo. La imagen fija se ve siempre; el video solo corre si la persona no pidió menos movimiento ni ahorro de datos.
+  var bg = document.getElementById('bgv'), hero = document.querySelector('.hero'), ctl = document.getElementById('bgctl');
+  var links = [].slice.call(document.querySelectorAll('.scenes a'));
   var slow = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
-  if (bg && !reduce && !slow) {
-    var src = window.matchMedia('(max-width: 900px)').matches ? 'img/dowara-fondo-720.mp4' : 'img/dowara-fondo-1080.mp4';
-    fetch(src, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
-      if (!r.ok || !/video/.test(r.headers.get('content-type') || '')) return;
-      bg.hidden = false; ctl.hidden = false; ia.hidden = false; bg.src = src;
-      bg.addEventListener('playing', function () { bg.classList.add('on'); hero.classList.add('vid-on'); }, { once: true });
-      var want = true;
-      var play = function () { var p = bg.play(); if (p && p.catch) p.catch(function () {}); };
-      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && want) play(); else bg.pause(); }); }, { threshold: .1 }).observe(hero);
-      document.addEventListener('visibilitychange', function () { if (document.hidden) bg.pause(); else if (want) play(); });
-      ctl.addEventListener('click', function () {
-        want = !want; if (want) play(); else bg.pause();
-        ctl.classList.toggle('paused', !want);
-        ctl.setAttribute('aria-label', want ? 'Pausar el video de fondo' : 'Reproducir el video de fondo');
-      });
-    }).catch(function () {});
+  var LOOP = 16, SCN = 4, cur = -1;
+  function mark(t) {
+    var u = (t + .5) % LOOP, i = Math.floor(u / SCN) % links.length;
+    if (i !== cur) { links.forEach(function (a, k) { a.classList.toggle('on', k === i); }); cur = i; }
+    links[i].style.setProperty('--p', ((u % SCN) / SCN * 100).toFixed(1) + '%');
   }
-
-  // Cintas de luz vivas (canvas). Se pausa cuando no se ve.
-  var cv = document.getElementById('fx'), ctx = cv.getContext('2d');
-  var W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, 1.5), t = 0, run = false, raf = 0, seen = true;
-  var cols = ['#00E5FF', '#2F6BFF', '#8A2BFF', '#FF1FD1', '#FF7A18', '#FFD21F'];
-  var dots = [];
-  function size() {
-    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    dots = []; var n = Math.round(Math.min(90, W * H / 14000));
-    for (var k = 0; k < n; k++) dots.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + .4, v: Math.random() * .3 + .08, c: cols[k % cols.length] });
-  }
-  function frame() {
-    ctx.clearRect(0, 0, W, H);
-    ctx.globalCompositeOperation = 'lighter';
-    var strands = W < 600 ? 4 : 6;
-    for (var s = 0; s < strands; s++) {
-      var g = ctx.createLinearGradient(0, 0, W, 0);
-      g.addColorStop(0, cols[s % 6] + '00'); g.addColorStop(.3, cols[s % 6] + 'aa'); g.addColorStop(.7, cols[(s + 2) % 6] + 'aa'); g.addColorStop(1, cols[(s + 2) % 6] + '00');
-      ctx.strokeStyle = g; ctx.lineWidth = 1.4 + (s % 3); ctx.beginPath();
-      var amp = H * (.08 + s * .025), base = H * (.5 + Math.sin(t * .3 + s) * .06);
-      for (var x = -20; x <= W + 20; x += 14) {
-        var y = base + Math.sin(x * .004 + t * (.6 + s * .12) + s * 1.7) * amp + Math.sin(x * .011 - t * .9 + s) * amp * .35;
-        if (x < 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.shadowBlur = 18; ctx.shadowColor = cols[s % 6]; ctx.stroke();
-    }
-    ctx.shadowBlur = 0;
-    for (var d = 0; d < dots.length; d++) {
-      var p = dots[d]; p.y -= p.v; if (p.y < -5) { p.y = H + 5; p.x = Math.random() * W; }
-      ctx.globalAlpha = .55 + Math.sin(t * 2 + d) * .35; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
-    }
-    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-    t += .016;
-    if (run) raf = requestAnimationFrame(frame);
-  }
-  function play() { if (!run && seen && !document.hidden && !reduce) { run = true; raf = requestAnimationFrame(frame); } }
-  function stop() { run = false; cancelAnimationFrame(raf); }
-  size(); addEventListener('resize', size);
-  if (reduce) frame();
-  new IntersectionObserver(function (es) { seen = es[0].isIntersecting; seen ? play() : stop(); }).observe(cv);
-  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : play(); });
-  play();
+  if (!reduce && !slow) {
+    var want = true, seenHero = true;
+    bg.src = matchMedia('(max-width: 900px)').matches ? 'img/dowara-fondo-720.mp4' : 'img/dowara-fondo-1080.mp4';
+    var go = function () { if (want && seenHero && !document.hidden) { var p = bg.play(); if (p && p.catch) p.catch(function () {}); } else bg.pause(); };
+    bg.addEventListener('playing', function () { ctl.hidden = false; });
+    var tick = function () { if (!bg.paused) mark(bg.currentTime); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    new IntersectionObserver(function (es) { seenHero = es[0].isIntersecting; go(); }, { threshold: .1 }).observe(hero);
+    document.addEventListener('visibilitychange', go);
+    ctl.addEventListener('click', function () {
+      want = !want; go(); ctl.classList.toggle('paused', !want);
+      ctl.setAttribute('aria-label', want ? 'Pausar el video de fondo' : 'Reproducir el video de fondo');
+    });
+  } else { links[0].classList.add('on'); links[0].style.setProperty('--p', '100%'); }
 })();
 </script>
 </body>
