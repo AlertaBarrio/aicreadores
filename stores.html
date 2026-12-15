@@ -136,11 +136,6 @@ details p{color:var(--soft);padding:0 0 18px}
 .others a{display:grid;text-align:left;padding:12px 18px;border-radius:16px;border:1px solid var(--line);text-decoration:none;font:600 17px Inter,sans-serif}
 .others a small{font-size:11px;letter-spacing:.3em;color:var(--c)}
 .others a:hover{border-color:var(--c)}
-footer{border-top:1px solid var(--line);padding:30px 0 calc(30px + env(safe-area-inset-bottom));color:var(--soft);font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
-footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
-footer a{text-decoration:none}
-footer a:hover{color:var(--ink)}
 .fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px rgba(37,211,102,.45);animation:float 4s ease-in-out infinite}
 .fab svg{width:32px;height:32px}
 .up{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
@@ -160,6 +155,16 @@ footer a:hover{color:var(--ink)}
   .sec{padding:64px 0}
   .hero .acts .btn{flex:1 1 100%}
 }
+footer{border-top:1px solid var(--line);padding:56px 0 calc(28px + env(safe-area-inset-bottom));color:var(--soft);font-size:15px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:36px}
+.fb p{margin-top:14px;max-width:30ch;line-height:1.55}
+footer nav{display:grid;align-content:start;gap:10px}
+footer nav b{color:var(--ink);font-weight:600;font-size:15px;margin-bottom:4px}
+footer a{text-decoration:none;color:var(--soft);transition:color .2s}
+footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
+.fbot{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:14px}
+@media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr;gap:30px 20px}.fb{grid-column:1/-1}}
+@media (max-width:420px){.fgrid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.up{opacity:1;transform:none}}
 </style>
 </head>
@@ -241,13 +246,16 @@ footer a:hover{color:var(--ink)}
 </main>
 
 <footer>
-  <div class="wrap">
-    <a class="brand" href="/"><img src="img/dowara-logo.webp" alt="" width="28" height="28"><b>DOWARA</b></a>
-    <nav aria-label="Enlaces">
-      <a href="/">Inicio</a><a href="/aicreadores">AI Creadores</a><a href="/legal">Documentos legales</a><a href="/legal/privacidad">Privacidad</a><a href="/aicreadores#acceso">Acceso</a>
-    </nav>
-    <span>© <span id="yr">2026</span> DOWARA</span>
+  <div class="wrap fgrid">
+    <div class="fb">
+      <a class="brand" href="/"><img src="img/dowara-logo.webp" alt="" width="30" height="30"><b>DOWARA</b></a>
+      <p>Herramientas sencillas y poderosas para hacer crecer tu negocio o hacer realidad la idea que tienes en mente.</p>
+    </div>
+    <nav aria-label="Productos"><b>Productos</b><a href="/stores">Tienda</a><a href="/cars">Autolote</a><a href="/realestate">Inmobiliaria</a></nav>
+    <nav aria-label="DOWARA"><b>DOWARA</b><a href="/aicreadores">AI Creadores</a><a href="/aicreadores#acceso">Acceso</a><a href="mailto:hola@aicreadores.com">hola@aicreadores.com</a></nav>
+    <nav aria-label="Legal"><b>Legal</b><a href="/legal/terminos-ai-store">Términos de tiendas y autolotes</a><a href="/legal/terminos-realestate">Términos de inmobiliarias</a><a href="/legal/privacidad">Privacidad</a><a href="/legal/uso-aceptable">Uso aceptable</a><a href="/legal">Todos los documentos</a></nav>
   </div>
+  <div class="wrap fbot"><span>© <span id="yr">2026</span> DOWARA</span></div>
 </footer>
 <a class="fab wa" data-msg="Hola DOWARA, quiero mi tienda con DOWARA Stores." href="/aicreadores#contacto" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.1-4.5-4-4.6-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z"/></svg></a>
 
