@@ -301,11 +301,6 @@ h1,h2,h3{font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.035em;lin
 .end .orb{width:min(40vw,180px);margin:0 auto 26px}
 .end h2{font-size:clamp(38px,6vw,82px);font-weight:600;margin-bottom:28px}
 .end .acts{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-footer{border-top:1px solid var(--line);padding:34px 0 calc(34px + env(safe-area-inset-bottom));color:var(--soft);font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;justify-content:space-between}
-footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
-footer a{text-decoration:none}
-footer a:hover{color:var(--ink)}
 
 .up{opacity:0;transform:translateY(60px) scale(.97);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
 .up.in{opacity:1;transform:none}
@@ -326,6 +321,16 @@ footer a:hover{color:var(--ink)}
   .bn{border-radius:26px}
   .mosaic .m1{width:52%}
 }
+footer{border-top:1px solid var(--line);padding:56px 0 calc(28px + env(safe-area-inset-bottom));color:var(--soft);font-size:15px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:36px}
+.fb p{margin-top:14px;max-width:30ch;line-height:1.55}
+footer nav{display:grid;align-content:start;gap:10px}
+footer nav b{color:var(--ink);font-weight:600;font-size:15px;margin-bottom:4px}
+footer a{text-decoration:none;color:var(--soft);transition:color .2s}
+footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
+.fbot{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:14px}
+@media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr;gap:30px 20px}.fb{grid-column:1/-1}}
+@media (max-width:420px){.fgrid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.up{opacity:1;transform:none}}
 </style>
 </head>
@@ -493,17 +498,16 @@ footer a:hover{color:var(--ink)}
 <a class="totop" id="totop" href="#q" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
 <footer>
-  <div class="wrap">
-    <a class="brand" href="/"><img src="img/dowara-logo.webp" alt="" width="30" height="30"><b>DOWARA</b></a>
-    <nav aria-label="Enlaces">
-      <a href="/aicreadores">AI Creadores</a>
-      <a href="/legal">Documentos legales</a>
-      <a href="/legal/privacidad">Privacidad</a>
-      <a href="/aicreadores#acceso">Acceso</a>
-      <a href="mailto:hola@aicreadores.com">hola@aicreadores.com</a>
-    </nav>
-    <span>© <span id="yr">2026</span> DOWARA</span>
+  <div class="wrap fgrid">
+    <div class="fb">
+      <a class="brand" href="/"><img src="img/dowara-logo.webp" alt="" width="30" height="30"><b>DOWARA</b></a>
+      <p>Herramientas sencillas y poderosas para hacer crecer tu negocio o hacer realidad la idea que tienes en mente.</p>
+    </div>
+    <nav aria-label="Productos"><b>Productos</b><a href="/stores">Tienda</a><a href="/cars">Autolote</a><a href="/realestate">Inmobiliaria</a></nav>
+    <nav aria-label="DOWARA"><b>DOWARA</b><a href="/aicreadores">AI Creadores</a><a href="/aicreadores#acceso">Acceso</a><a href="mailto:hola@aicreadores.com">hola@aicreadores.com</a></nav>
+    <nav aria-label="Legal"><b>Legal</b><a href="/legal/terminos-ai-store">Términos de tiendas y autolotes</a><a href="/legal/terminos-realestate">Términos de inmobiliarias</a><a href="/legal/privacidad">Privacidad</a><a href="/legal/uso-aceptable">Uso aceptable</a><a href="/legal">Todos los documentos</a></nav>
   </div>
+  <div class="wrap fbot"><span>© <span id="yr">2026</span> DOWARA</span></div>
 </footer>
 
 <script>
