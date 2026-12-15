@@ -212,6 +212,69 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.025em;line-hei
 .mosaic .m3{width:30%;aspect-ratio:1;height:auto;left:16%;bottom:8%;animation:float 9s .4s ease-in-out infinite}
 .mosaic .lab{position:absolute;right:10%;bottom:16%;background:rgba(2,4,26,.85);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:700 13px Inter,sans-serif}
 
+
+/* ---------- VIDEO ---------- */
+.vid{padding:10px 0 70px}
+.vbox{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:16/9;border:1px solid var(--line);box-shadow:0 40px 120px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04);background:#050A28}
+.vbox::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ang),transparent 0 60%,var(--cyan) 75%,var(--magenta) 88%,transparent);animation:spin 5s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:2;pointer-events:none}
+.vbox video{width:100%;height:100%;object-fit:cover;display:block}
+.vplay{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;gap:14px;padding:clamp(16px,3vw,34px);border:0;cursor:pointer;color:var(--ink);background:linear-gradient(180deg,transparent 55%,rgba(2,4,26,.55));z-index:1;font:inherit;text-align:left}
+.vplay span{display:grid;place-items:center;width:72px;height:72px;flex:none;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);box-shadow:0 0 0 10px rgba(255,255,255,.06);animation:breathe 2.6s ease-in-out infinite}
+.vplay svg{width:30px;height:30px;margin-left:5px}
+.vpi{display:flex;align-items:center;gap:14px;font-style:normal}
+@media (max-width:640px){.vbox .vplay{padding:12px}.vbox .vplay span{width:46px;height:46px;box-shadow:0 0 0 6px rgba(255,255,255,.06)}.vbox .vplay svg{width:20px;height:20px;margin-left:3px}.vbox .vplay b{display:none}}
+.vplay b{font:800 clamp(18px,2vw,24px) Montserrat,sans-serif}
+.vbox.on .vplay{display:none}
+
+/* ---------- TODO SISTEMA TRAE ---------- */
+.inc{padding:90px 0 30px}
+.inc h2,.how h2{font-size:clamp(34px,4.8vw,62px);font-weight:900;margin-bottom:12px}
+.inc .sub{color:var(--soft);font-size:clamp(17px,1.5vw,19px);margin-bottom:38px}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{position:relative;overflow:hidden;border-radius:24px;padding:26px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012));border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:230px}
+.tile h3{font-size:21px;font-weight:800}
+.tile p{color:var(--soft);font-size:15.5px}
+.t-zero,.t-wa,.t-free,.t-help{grid-column:span 2}
+.t-free,.t-help{min-height:170px}
+.t-zero{background:radial-gradient(70% 90% at 90% 10%,rgba(0,229,255,.22),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012))}
+.t-zero .big{font:900 clamp(80px,10vw,140px)/.9 Montserrat,sans-serif;letter-spacing:-.05em;background:var(--spec);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:slide 6s linear infinite;margin-bottom:auto}
+.chat2{display:grid;gap:10px;margin-bottom:auto;font-size:14px;line-height:1.4}
+.chat2 span{max-width:80%;padding:10px 14px;border-radius:16px;animation:pop2 6s ease-in-out infinite}
+.chat2 .m1{justify-self:start;background:#13204F;border-radius:16px 16px 16px 4px}
+.chat2 .m2{justify-self:end;background:#0E3B2E;border:1px solid rgba(37,211,102,.4);border-radius:16px 16px 4px 16px;animation-delay:.8s}
+.chat2 b{display:block;color:#7CF0B5;font-size:12px}
+@keyframes pop2{0%,8%{opacity:0;transform:translateY(14px)}16%,86%{opacity:1;transform:none}96%,100%{opacity:0}}
+.ping{margin-bottom:auto;width:54px;height:88px;border-radius:14px;border:2px solid rgba(245,247,255,.5);position:relative}
+.ping i{position:absolute;right:-8px;top:-8px;width:18px;height:18px;border-radius:50%;background:var(--magenta);box-shadow:0 0 0 0 rgba(255,31,209,.6);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{to{box-shadow:0 0 0 18px rgba(255,31,209,0)}}
+.url{margin-bottom:auto;display:flex;align-items:center;gap:2px;padding:12px 14px;border-radius:12px;background:rgba(2,4,26,.6);border:1px solid var(--line);font:600 15px Inter,sans-serif;white-space:nowrap;overflow:hidden}
+.url span{color:var(--soft)}
+.url .caret{width:2px;height:18px;background:var(--cyan);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.faces{display:flex;margin-bottom:auto}
+.faces img,.faces span{width:48px;height:48px;border-radius:50%;border:3px solid #070D33;margin-left:-12px;object-fit:cover;display:grid;place-items:center;font:800 15px Montserrat,sans-serif;background:#13204F}
+.faces img{margin-left:0}
+.faces span:last-child{background:var(--spec);color:var(--night)}
+.trim{margin-bottom:auto;position:relative;height:46px;border-radius:10px;background:repeating-linear-gradient(90deg,#16245C 0 30px,#0E1A48 30px 32px)}
+.trim .win{position:absolute;top:-3px;bottom:-3px;width:38%;border:3px solid var(--sun);border-radius:10px;animation:slidewin 5s ease-in-out infinite alternate}
+@keyframes slidewin{from{left:2%}to{left:60%}}
+.t-free{background:radial-gradient(80% 80% at 100% 100%,rgba(138,43,255,.25),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012))}
+.t-help{background:radial-gradient(80% 80% at 0% 100%,rgba(37,211,102,.2),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012))}
+
+/* ---------- ASÍ DE FÁCIL ---------- */
+.how{padding:80px 0 20px}
+.tl{list-style:none;padding:0;margin-top:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative;counter-reset:s}
+.tl::before{content:"";position:absolute;left:24px;right:24px;top:24px;height:3px;border-radius:3px;background:var(--spec);background-size:200% 100%;animation:slide 6s linear infinite;opacity:.7}
+.tl li{position:relative;display:grid;align-content:start;gap:6px;padding-top:66px}
+.tl li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--night);border:3px solid var(--cyan);font:900 19px Montserrat,sans-serif;box-shadow:0 0 24px rgba(0,229,255,.4)}
+.tl li:nth-child(2)::before{border-color:var(--violet);box-shadow:0 0 24px rgba(138,43,255,.45)}
+.tl li:nth-child(3)::before{border-color:var(--magenta);box-shadow:0 0 24px rgba(255,31,209,.45)}
+.tl li:nth-child(4)::before{border-color:var(--orange);box-shadow:0 0 24px rgba(255,122,24,.45)}
+.tl b{font:800 21px Montserrat,sans-serif}
+.tl span{color:var(--soft);font-size:15.5px}
+@media (max-width:900px){.bento{grid-template-columns:repeat(2,1fr)}.tl{grid-template-columns:1fr 1fr;row-gap:30px}.tl::before{display:none}}
+@media (max-width:560px){.bento{grid-template-columns:1fr}.t-zero,.t-wa,.t-free,.t-help{grid-column:auto}.tile{min-height:0}.tl{grid-template-columns:1fr}.vbox{border-radius:22px}.vplay span{width:56px;height:56px}.vplay svg{width:24px;height:24px}}
+
 .end{position:relative;text-align:center;padding:110px 18px 120px;overflow:hidden}
 .end .orb{width:min(40vw,180px);margin:0 auto 26px}
 .end h2{font-size:clamp(38px,6vw,82px);font-weight:900;margin-bottom:28px}
@@ -265,6 +328,15 @@ footer a:hover{color:var(--ink)}
     </div>
     <h1 id="q">¿Qué quieres crear?</h1>
     <a class="cue" href="#crear"><i></i>Elige aquí</a>
+  </div>
+</section>
+
+<section class="vid" id="video" aria-labelledby="vidT" hidden>
+  <div class="wrap">
+    <div class="vbox up">
+      <video id="vplayer" playsinline preload="none" poster="img/dowara-video-portada.jpg" aria-labelledby="vidT"></video>
+      <button class="vplay" id="vplay" type="button" aria-label="Ver el video de DOWARA"><i class="vpi"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><b id="vidT">Ver el video</b></i></button>
+    </div>
   </div>
 </section>
 
@@ -364,78 +436,32 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section class="bns" aria-label="Sistemas DOWARA">
+<section class="inc" aria-labelledby="incT">
   <div class="wrap">
+    <h2 id="incT" class="up">Todo sistema DOWARA trae</h2>
+    <p class="sub up">Elijas lo que elijas, esto viene incluido.</p>
+    <div class="bento">
+      <article class="tile t-zero up"><b class="big">0 %</b><h3>De comisión por venta</h3><p>Pagas una cuota fija en lempiras. Lo que vendes es tuyo completo.</p></article>
+      <article class="tile t-wa up"><div class="chat2" aria-hidden="true"><span class="m1">Hola, quiero el bolso azul</span><span class="m2"><b>Pedido #0128</b>1 × Bolso artesanal · Entrega a domicilio</span></div><h3>Directo a tu WhatsApp</h3><p>Pedidos y solicitudes completos, ordenados y con número.</p></article>
+      <article class="tile t-phone up"><div class="ping" aria-hidden="true"><i></i></div><h3>Desde tu celular</h3><p>Lo armas y lo manejas desde el teléfono, sin saber de tecnología.</p></article>
+      <article class="tile t-dom up"><div class="url" aria-hidden="true"><span>https://</span><b id="typed">tunegocio.com</b><i class="caret"></i></div><h3>Tu marca y tu dominio</h3><p>Con el plan Pro, tu propio .com a tu nombre.</p></article>
+      <article class="tile t-team up"><div class="faces" aria-hidden="true"><img src="img/roxana-cara.webp" alt=""><span>MA</span><span>CP</span><span>+</span></div><h3>Tu equipo</h3><p>Colaboradores con foto, cargo y su WhatsApp.</p></article>
+      <article class="tile t-vid up"><div class="trim" aria-hidden="true"><i class="win"></i></div><h3>Fotos y videos</h3><p>Portadas con video: tú eliges la parte que se ve.</p></article>
+      <article class="tile t-free up"><h3>Prepáralo gratis</h3><p>Lo armas completo sin pagar. Se publica cuando activas tu plan.</p></article>
+      <article class="tile t-help up"><h3>Te ayudamos por WhatsApp</h3><p>Si algo no te sale, escríbenos y lo resolvemos contigo.</p></article>
+    </div>
+  </div>
+</section>
 
-    <article class="bn bn-st up">
-      <div class="copy">
-        <span class="eye">DOWARA STORES</span>
-        <h2>Tu tienda, tus clientes, tu dinero.</h2>
-        <p>Tus clientes eligen, arman su carrito y el pedido completo te llega a WhatsApp. Sin comisión por venta.</p>
-        <a class="btn lit" href="/stores">Crear mi tienda</a>
-      </div>
-      <div class="art" aria-hidden="true">
-        <div class="phone"><div class="feed">
-          <img src="img/tienda-bolso.webp" alt=""><img src="img/real-cafe.webp" alt=""><img src="img/tienda-camisa.webp" alt=""><img src="img/real-joyeria.webp" alt=""><img src="img/tienda-salsa.webp" alt=""><img src="img/real-cosmetico.webp" alt=""><img src="img/tienda-vasija.webp" alt=""><img src="img/real-tenis.webp" alt="">
-          <img src="img/tienda-bolso.webp" alt=""><img src="img/real-cafe.webp" alt=""><img src="img/tienda-camisa.webp" alt=""><img src="img/real-joyeria.webp" alt=""><img src="img/tienda-salsa.webp" alt=""><img src="img/real-cosmetico.webp" alt=""><img src="img/tienda-vasija.webp" alt=""><img src="img/real-tenis.webp" alt="">
-        </div></div>
-        <div class="float-o"><div class="bub"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></i><span><b>Nuevo pedido</b>Entrega a domicilio</span></div></div>
-      </div>
-    </article>
-
-    <article class="bn bn-re up">
-      <div class="copy">
-        <span class="eye">DOWARA REAL ESTATE</span>
-        <h2>Cada propiedad, en su lugar del mapa.</h2>
-        <p>Venta o renta, con fotos, videos y ubicación. Cada agente de tu equipo atiende a sus clientes.</p>
-        <a class="btn lit" href="/realestate">Crear mi portal</a>
-      </div>
-      <div class="art" aria-hidden="true">
-        <div class="map"></div>
-        <i class="ring" style="left:46%;top:44%"></i><i class="pin" style="left:46%;top:44%"></i>
-        <i class="ring" style="left:24%;top:66%;animation-delay:.7s"></i><i class="pin" style="left:24%;top:66%;animation-delay:.7s"></i>
-        <i class="ring" style="left:72%;top:62%;animation-delay:1.4s"></i><i class="pin" style="left:72%;top:62%;animation-delay:1.4s"></i>
-        <i class="ring" style="left:60%;top:80%;animation-delay:2s"></i><i class="pin" style="left:60%;top:80%;animation-delay:2s"></i>
-      </div>
-    </article>
-
-    <article class="bn bn-ca up">
-      <div class="copy">
-        <span class="eye">DOWARA CARS</span>
-        <h2>Tu autolote, a toda velocidad.</h2>
-        <p>Ficha técnica, financiamiento, comparador y prueba de manejo. Las solicitudes te llegan a WhatsApp.</p>
-        <a class="btn lit" href="/cars">Crear mi autolote</a>
-      </div>
-      <div class="art" aria-hidden="true">
-        <div class="road"></div>
-        <div class="s-cars">
-          <svg viewBox="0 0 320 200"><defs><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#00E5FF"/><stop offset=".6" stop-color="#2F6BFF"/><stop offset="1" stop-color="#FF1FD1"/></linearGradient></defs>
-            <path d="M40 170a120 120 0 0 1 240 0" fill="none" stroke="rgba(167,177,216,.15)" stroke-width="16" stroke-linecap="round"/>
-            <path class="arc" d="M40 170a120 120 0 0 1 240 0" fill="none" stroke="url(#g2)" stroke-width="16" stroke-linecap="round"/>
-            <g class="needle"><line x1="160" y1="170" x2="160" y2="72" stroke="#F5F7FF" stroke-width="5" stroke-linecap="round"/></g>
-            <circle cx="160" cy="170" r="11" fill="#F5F7FF"/>
-          </svg>
-        </div>
-      </div>
-    </article>
-
-    <article class="bn bn-ai up">
-      <div class="copy">
-        <span class="eye">AI CREADORES</span>
-        <h2>Tú traes la idea, nosotros la inteligencia.</h2>
-        <p>Canciones, jingles, videos con avatar, logos, fotos de producto, páginas web, gemelos digitales y apps a la medida.</p>
-        <a class="btn lit" href="/aicreadores">Ver servicios</a>
-      </div>
-      <div class="art" aria-hidden="true">
-        <div class="mosaic">
-          <img class="m1" src="img/roxana-presentadora.webp" alt="">
-          <img class="m2" src="img/servicio-musica.webp" alt="">
-          <img class="m3" src="img/servicio-logos.webp" alt="">
-          <span class="lab">Roxana es inteligencia artificial</span>
-        </div>
-      </div>
-    </article>
-
+<section class="how" aria-labelledby="howT">
+  <div class="wrap">
+    <h2 id="howT" class="up">Así de fácil</h2>
+    <ol class="tl">
+      <li class="up"><b>Eliges qué crear</b><span>Tienda, autolote, portal de casas o un servicio de AI Creadores.</span></li>
+      <li class="up"><b>Lo preparas gratis</b><span>Subes lo tuyo con calma desde tu celular.</span></li>
+      <li class="up"><b>Activas tu plan</b><span>Pagas tu cuota y lo publicamos.</span></li>
+      <li class="up"><b>Compartes y vendes</b><span>Tu enlace en WhatsApp y redes, y tus clientes te escriben directo.</span></li>
+    </ol>
   </div>
 </section>
 
@@ -483,6 +509,20 @@ footer a:hover{color:var(--ink)}
       c.addEventListener('pointerleave', function () { c.style.transform = ''; });
     });
   }
+
+
+  // Dominio que se escribe solo
+  var ty = document.getElementById('typed'), names = ['tunegocio.com', 'tuautolote.com', 'tuinmobiliaria.com', 'tutienda.com'], ni = 0;
+  if (ty && !reduce) setInterval(function () { ni = (ni + 1) % names.length; var w = names[ni], k = 0; ty.textContent = ''; var iv = setInterval(function () { ty.textContent = w.slice(0, ++k); if (k >= w.length) clearInterval(iv); }, 70); }, 3200);
+
+  // Video de inicio: la sección aparece sola cuando el video está subido
+  var vs = document.getElementById('video'), vp = document.getElementById('vplayer'), vb = document.getElementById('vplay');
+  fetch('img/dowara-video.mp4', { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+    if (!r.ok || !/video/.test(r.headers.get('content-type') || '')) return;
+    vs.hidden = false; vp.src = 'img/dowara-video.mp4';
+    var up = vs.querySelector('.up'); if (up) io.observe(up);
+    vb.addEventListener('click', function () { vp.closest('.vbox').classList.add('on'); vp.controls = true; vp.play(); });
+  }).catch(function () {});
 
   // Cintas de luz vivas (canvas). Se pausa cuando no se ve.
   var cv = document.getElementById('fx'), ctx = cv.getContext('2d');
