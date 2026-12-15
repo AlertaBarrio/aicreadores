@@ -100,7 +100,8 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.025em;line-hei
 @media (max-width:700px){
   .shade{background:linear-gradient(180deg,rgba(2,4,26,.5) 0%,rgba(2,4,26,0) 14%,rgba(2,4,26,0) 48%,rgba(2,4,26,.55) 66%,rgba(2,4,26,.92) 100%)}
   .scenes{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  .scenes a{font-size:12.5px;gap:10px}
+  .scenes a{font-size:14px;gap:10px}
+  .scenes .dw{display:none}
   .hero h1{font-size:clamp(42px,12vw,60px)}
   .mark{width:58px;height:58px}
   .hfoot .cue{display:none}
@@ -337,9 +338,9 @@ footer a:hover{color:var(--ink)}
     <div class="mark" aria-hidden="true"><i></i><img src="img/dowara-logo.webp" alt="" width="512" height="512"></div>
     <h1 id="q">¿Qué quieres crear?</h1>
     <nav class="scenes" aria-label="Lo que puedes crear">
-      <a href="/stores"><b>DOWARA Stores</b><span class="bar"><i></i></span></a>
-      <a href="/cars"><b>DOWARA Cars</b><span class="bar"><i></i></span></a>
-      <a href="/realestate"><b>DOWARA Real Estate</b><span class="bar"><i></i></span></a>
+      <a href="/stores"><b><span class="dw">DOWARA </span>Stores</b><span class="bar"><i></i></span></a>
+      <a href="/cars"><b><span class="dw">DOWARA </span>Cars</b><span class="bar"><i></i></span></a>
+      <a href="/realestate"><b><span class="dw">DOWARA </span>Real Estate</b><span class="bar"><i></i></span></a>
     </nav>
   </div>
   <div class="hfoot wrap">
