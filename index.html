@@ -69,6 +69,22 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.025em;line-hei
 .btn.lit{color:var(--night);background:var(--spec);background-size:200% 100%;animation:slide 6s linear infinite}
 @keyframes slide{to{background-position:200% 0}}
 
+
+/* ---------- VIDEO DE FONDO ---------- */
+.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-6;opacity:0;transition:opacity 1.6s ease}
+.bgv.on{opacity:1}
+.shade{position:absolute;inset:0;z-index:-5;pointer-events:none;opacity:0;transition:opacity 1.6s ease;background:
+  radial-gradient(60% 55% at 50% 48%,rgba(2,4,26,.78),rgba(2,4,26,.45) 60%,rgba(2,4,26,.25) 100%),
+  linear-gradient(180deg,rgba(2,4,26,.55),rgba(2,4,26,.1) 30%,rgba(2,4,26,.1) 65%,rgba(2,4,26,.9))}
+.hero.vid-on .shade{opacity:1}
+.hero.vid-on .aur{opacity:.55}
+.hero.vid-on #fx{opacity:.6}
+.bgctl{position:absolute;right:clamp(14px,3vw,34px);bottom:clamp(14px,3vw,30px);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(2,4,26,.45);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:2}
+.bgctl svg{width:18px;height:18px}
+.bgctl .pl{display:none}.bgctl.paused .pl{display:block}.bgctl.paused .ps{display:none}
+.bgctl:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.ia{position:absolute;left:clamp(14px,3vw,34px);bottom:clamp(22px,3vw,40px);margin:0;font:500 12px Inter,sans-serif;color:rgba(245,247,255,.55);z-index:2}
+
 /* ---------- PORTADA ---------- */
 .hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;isolation:isolate;padding:96px 0 70px}
 #fx{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
@@ -213,19 +229,6 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.025em;line-hei
 .mosaic .lab{position:absolute;right:10%;bottom:16%;background:rgba(2,4,26,.85);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:700 13px Inter,sans-serif}
 
 
-/* ---------- VIDEO ---------- */
-.vid{padding:10px 0 70px}
-.vbox{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:16/9;border:1px solid var(--line);box-shadow:0 40px 120px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04);background:#050A28}
-.vbox::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ang),transparent 0 60%,var(--cyan) 75%,var(--magenta) 88%,transparent);animation:spin 5s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:2;pointer-events:none}
-.vbox video{width:100%;height:100%;object-fit:cover;display:block}
-.vplay{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;gap:14px;padding:clamp(16px,3vw,34px);border:0;cursor:pointer;color:var(--ink);background:linear-gradient(180deg,transparent 55%,rgba(2,4,26,.55));z-index:1;font:inherit;text-align:left}
-.vplay span{display:grid;place-items:center;width:72px;height:72px;flex:none;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);box-shadow:0 0 0 10px rgba(255,255,255,.06);animation:breathe 2.6s ease-in-out infinite}
-.vplay svg{width:30px;height:30px;margin-left:5px}
-.vpi{display:flex;align-items:center;gap:14px;font-style:normal}
-@media (max-width:640px){.vbox .vplay{padding:12px}.vbox .vplay span{width:46px;height:46px;box-shadow:0 0 0 6px rgba(255,255,255,.06)}.vbox .vplay svg{width:20px;height:20px;margin-left:3px}.vbox .vplay b{display:none}}
-.vplay b{font:800 clamp(18px,2vw,24px) Montserrat,sans-serif}
-.vbox.on .vplay{display:none}
-
 /* ---------- TODO SISTEMA TRAE ---------- */
 .inc{padding:90px 0 30px}
 .inc h2,.how h2{font-size:clamp(34px,4.8vw,62px);font-weight:900;margin-bottom:12px}
@@ -273,7 +276,7 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.025em;line-hei
 .tl b{font:800 21px Montserrat,sans-serif}
 .tl span{color:var(--soft);font-size:15.5px}
 @media (max-width:900px){.bento{grid-template-columns:repeat(2,1fr)}.tl{grid-template-columns:1fr 1fr;row-gap:30px}.tl::before{display:none}}
-@media (max-width:560px){.bento{grid-template-columns:1fr}.t-zero,.t-wa,.t-free,.t-help{grid-column:auto}.tile{min-height:0}.tl{grid-template-columns:1fr}.vbox{border-radius:22px}.vplay span{width:56px;height:56px}.vplay svg{width:24px;height:24px}}
+@media (max-width:560px){.bento{grid-template-columns:1fr}.t-zero,.t-wa,.t-free,.t-help{grid-column:auto}.tile{min-height:0}.tl{grid-template-columns:1fr}}
 
 .end{position:relative;text-align:center;padding:110px 18px 120px;overflow:hidden}
 .end .orb{width:min(40vw,180px);margin:0 auto 26px}
@@ -318,8 +321,12 @@ footer a:hover{color:var(--ink)}
 
 <main>
 <section class="hero" aria-labelledby="q">
+  <video class="bgv" id="bgv" muted loop playsinline preload="none" poster="img/dowara-fondo.jpg" aria-hidden="true" hidden></video>
+  <div class="shade" aria-hidden="true"></div>
   <div class="aur" aria-hidden="true"></div>
   <canvas id="fx" aria-hidden="true"></canvas>
+  <button class="bgctl" id="bgctl" type="button" aria-label="Pausar el video de fondo" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="ps" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="pl" d="M8 5v14l11-7z"/></svg></button>
+  <p class="ia" id="bgia" hidden>Escenas creadas con IA</p>
   <div class="core">
     <div class="orb" aria-hidden="true">
       <div class="glow"></div><div class="r r3"></div><div class="r"></div><div class="r r2"></div>
@@ -331,14 +338,6 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section class="vid" id="video" aria-labelledby="vidT" hidden>
-  <div class="wrap">
-    <div class="vbox up">
-      <video id="vplayer" playsinline preload="none" poster="img/dowara-video-portada.jpg" aria-labelledby="vidT"></video>
-      <button class="vplay" id="vplay" type="button" aria-label="Ver el video de DOWARA"><i class="vpi"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><b id="vidT">Ver el video</b></i></button>
-    </div>
-  </div>
-</section>
 
 <section class="cards" id="crear" aria-label="Lo que puedes crear">
   <div class="wrap grid">
@@ -515,14 +514,28 @@ footer a:hover{color:var(--ink)}
   var ty = document.getElementById('typed'), names = ['tunegocio.com', 'tuautolote.com', 'tuinmobiliaria.com', 'tutienda.com'], ni = 0;
   if (ty && !reduce) setInterval(function () { ni = (ni + 1) % names.length; var w = names[ni], k = 0; ty.textContent = ''; var iv = setInterval(function () { ty.textContent = w.slice(0, ++k); if (k >= w.length) clearInterval(iv); }, 70); }, 3200);
 
-  // Video de inicio: la sección aparece sola cuando el video está subido
-  var vs = document.getElementById('video'), vp = document.getElementById('vplayer'), vb = document.getElementById('vplay');
-  fetch('img/dowara-video.mp4', { method: 'HEAD', cache: 'no-store' }).then(function (r) {
-    if (!r.ok || !/video/.test(r.headers.get('content-type') || '')) return;
-    vs.hidden = false; vp.src = 'img/dowara-video.mp4';
-    var up = vs.querySelector('.up'); if (up) io.observe(up);
-    vb.addEventListener('click', function () { vp.closest('.vbox').classList.add('on'); vp.controls = true; vp.play(); });
-  }).catch(function () {});
+
+
+  // Video de fondo: solo si el archivo existe y la persona no pidió menos movimiento
+  var bg = document.getElementById('bgv'), hero = document.querySelector('.hero'), ctl = document.getElementById('bgctl'), ia = document.getElementById('bgia');
+  var slow = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
+  if (bg && !reduce && !slow) {
+    var src = window.matchMedia('(max-width: 900px)').matches ? 'img/dowara-fondo-720.mp4' : 'img/dowara-fondo-1080.mp4';
+    fetch(src, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+      if (!r.ok || !/video/.test(r.headers.get('content-type') || '')) return;
+      bg.hidden = false; ctl.hidden = false; ia.hidden = false; bg.src = src;
+      bg.addEventListener('playing', function () { bg.classList.add('on'); hero.classList.add('vid-on'); }, { once: true });
+      var want = true;
+      var play = function () { var p = bg.play(); if (p && p.catch) p.catch(function () {}); };
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && want) play(); else bg.pause(); }); }, { threshold: .1 }).observe(hero);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) bg.pause(); else if (want) play(); });
+      ctl.addEventListener('click', function () {
+        want = !want; if (want) play(); else bg.pause();
+        ctl.classList.toggle('paused', !want);
+        ctl.setAttribute('aria-label', want ? 'Pausar el video de fondo' : 'Reproducir el video de fondo');
+      });
+    }).catch(function () {});
+  }
 
   // Cintas de luz vivas (canvas). Se pausa cuando no se ve.
   var cv = document.getElementById('fx'), ctx = cv.getContext('2d');

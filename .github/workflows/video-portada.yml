@@ -1,0 +1,53 @@
+# Arma el video de fondo de la portada a partir de las tomas listadas en
+# herramientas/tomas-portada.txt (una dirección por línea, en orden).
+# Une las tomas con fundidos de 1 s y cierra el bucle sin salto visible.
+# Guarda img/dowara-fondo-1080.mp4, img/dowara-fondo-720.mp4 e
+# img/dowara-fondo.jpg en la misma rama. No publica nada.
+name: Video de fondo de la portada
+
+on:
+  push:
+    paths: ['herramientas/tomas-portada.txt']
+    branches-ignore: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  armar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar tomas
+        run: |
+          mkdir -p /tmp/t && i=0
+          grep -E '^https://d8j0ntlcm91z4\.cloudfront\.net/[A-Za-z0-9_/.-]+\.mp4$' herramientas/tomas-portada.txt | while read -r u; do
+            curl -fsSL --max-filesize 200000000 -o "/tmp/t/c$i.mp4" "$u"; i=$((i+1))
+          done
+          ls -la /tmp/t
+      - name: Unir en bucle
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          cd /tmp/t
+          n=$(ls c*.mp4 | wc -l); [ "$n" -ge 2 ] || { echo "Faltan tomas"; exit 1; }
+          D=5; F=1
+          inputs=""; for k in $(seq 0 $((n-1))); do inputs="$inputs -t $D -i c$k.mp4"; done
+          inputs="$inputs -t $D -i c0.mp4"
+          fc=""; for k in $(seq 0 $n); do fc="$fc[$k:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,format=yuv420p,setsar=1[v$k];"; done
+          prev="v0"; for k in $(seq 1 $n); do off=$(( k*(D-F) )); fc="$fc[$prev][v$k]xfade=transition=fade:duration=$F:offset=$off[x$k];"; prev="x$k"; done
+          end=$(( n*(D-F) + F ))
+          fc="$fc[$prev]trim=start=$F:end=$end,setpts=PTS-STARTPTS[out]"
+          ffmpeg -y -loglevel error $inputs -filter_complex "$fc" -map "[out]" -an -c:v libx264 -preset slow -crf 24 -profile:v high -pix_fmt yuv420p -movflags +faststart full.mp4
+          ffmpeg -y -loglevel error -i full.mp4 -an -c:v libx264 -preset slow -crf 23 -movflags +faststart -vf scale=1920:1080 fondo-1080.mp4
+          ffmpeg -y -loglevel error -i full.mp4 -an -c:v libx264 -preset slow -crf 27 -movflags +faststart -vf scale=1280:720 fondo-720.mp4
+          ffmpeg -y -loglevel error -i full.mp4 -frames:v 1 -q:v 3 -vf scale=1920:1080 fondo.jpg
+          ls -la
+      - name: Guardar en la rama
+        run: |
+          cp /tmp/t/fondo-1080.mp4 img/dowara-fondo-1080.mp4
+          cp /tmp/t/fondo-720.mp4 img/dowara-fondo-720.mp4
+          cp /tmp/t/fondo.jpg img/dowara-fondo.jpg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add img/dowara-fondo-1080.mp4 img/dowara-fondo-720.mp4 img/dowara-fondo.jpg
+          git commit -m "Video de fondo de la portada" && git push
