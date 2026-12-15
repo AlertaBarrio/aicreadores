@@ -7,9 +7,9 @@
 <script>
   /* Enlaces viejos de aicreadores.com (#contacto, #acceso, #servicios…) siguen llevando a su sección. */
   (function () {
-    var h = location.hash.slice(1);
     var old = ['acceso','avatares','contacto','cotizador','equipo','inicio','politica','preguntas','proceso','productos','proyectos','real','servicios','total'];
-    if (old.indexOf(h) >= 0) location.replace('/aicreadores#' + h);
+    function go() { var h = location.hash.slice(1); if (old.indexOf(h) >= 0) location.replace('/aicreadores#' + h); }
+    go(); addEventListener('hashchange', go);
   })();
 </script>
 <meta name="description" content="DOWARA: crea tu tienda con ventas por WhatsApp, tu autolote o tu portal de casas, y pide canciones, jingles, videos con avatar, logos, páginas web y apps con AI Creadores.">
