@@ -1,13 +1,14 @@
-# Arma el video de fondo de la portada a partir de las tomas listadas en
-# herramientas/tomas-portada.txt (una dirección por línea, en orden).
-# Une las tomas con fundidos de 1 s y cierra el bucle sin salto visible.
-# Guarda img/dowara-fondo-1080.mp4, img/dowara-fondo-720.mp4 e
-# img/dowara-fondo.jpg en la misma rama. No publica nada.
+# Arma los videos de fondo de la portada a partir de las tomas listadas en
+#   herramientas/tomas-portada.txt   (horizontales, para escritorio)
+#   herramientas/tomas-vertical.txt  (verticales, para celular)
+# Una dirección por línea, en orden. Une las tomas con fundidos de 1 s, cierra
+# el bucle sin salto visible y aclara un poco la imagen. Guarda el resultado en
+# la misma rama. No publica nada.
 name: Video de fondo de la portada
 
 on:
   push:
-    paths: ['herramientas/tomas-portada.txt']
+    paths: ['herramientas/tomas-portada.txt', 'herramientas/tomas-vertical.txt']
     branches-ignore: [main]
 
 permissions:
@@ -18,36 +19,45 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Descargar tomas
+      - name: Preparar ffmpeg
+        run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+      - name: Armar los bucles
         run: |
-          mkdir -p /tmp/t && i=0
-          grep -E '^https://d8j0ntlcm91z4\.cloudfront\.net/[A-Za-z0-9_/.-]+\.mp4$' herramientas/tomas-portada.txt | while read -r u; do
-            curl -fsSL --max-filesize 200000000 -o "/tmp/t/c$i.mp4" "$u"; i=$((i+1))
-          done
-          ls -la /tmp/t
-      - name: Unir en bucle
-        run: |
-          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
-          cd /tmp/t
-          n=$(ls c*.mp4 | wc -l); [ "$n" -ge 2 ] || { echo "Faltan tomas"; exit 1; }
-          D=5; F=1
-          inputs=""; for k in $(seq 0 $((n-1))); do inputs="$inputs -t $D -i c$k.mp4"; done
-          inputs="$inputs -t $D -i c0.mp4"
-          fc=""; for k in $(seq 0 $n); do fc="$fc[$k:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,format=yuv420p,setsar=1[v$k];"; done
-          prev="v0"; for k in $(seq 1 $n); do off=$(( k*(D-F) )); fc="$fc[$prev][v$k]xfade=transition=fade:duration=$F:offset=$off[x$k];"; prev="x$k"; done
-          end=$(( n*(D-F) + F ))
-          fc="$fc[$prev]trim=start=$F:end=$end,setpts=PTS-STARTPTS[out]"
-          ffmpeg -y -loglevel error $inputs -filter_complex "$fc" -map "[out]" -an -c:v libx264 -preset slow -crf 24 -profile:v high -pix_fmt yuv420p -movflags +faststart full.mp4
-          ffmpeg -y -loglevel error -i full.mp4 -an -c:v libx264 -preset slow -crf 23 -movflags +faststart -vf scale=1920:1080 fondo-1080.mp4
-          ffmpeg -y -loglevel error -i full.mp4 -an -c:v libx264 -preset slow -crf 27 -movflags +faststart -vf scale=1280:720 fondo-720.mp4
-          ffmpeg -y -loglevel error -i full.mp4 -frames:v 1 -q:v 3 -vf scale=1920:1080 fondo.jpg
-          ls -la
+          set -e
+          armar () {  # lista ancho alto filtro_de_color carpeta
+            lista=$1; W=$2; H=$3; COLOR=$4; dir=$5
+            [ -f "$lista" ] || return 0
+            mkdir -p "$dir"; i=0
+            for u in $(grep -E '^https://d8j0ntlcm91z4\.cloudfront\.net/[A-Za-z0-9_/.-]+\.mp4$' "$lista"); do
+              curl -fsSL --max-filesize 200000000 -o "$dir/c$i.mp4" "$u"; i=$((i+1))
+            done
+            n=$i; [ "$n" -ge 2 ] || { echo "Faltan tomas en $lista"; exit 1; }
+            D=5; F=1; inputs=""
+            for k in $(seq 0 $((n-1))); do inputs="$inputs -t $D -i $dir/c$k.mp4"; done
+            inputs="$inputs -t $D -i $dir/c0.mp4"
+            fc=""
+            for k in $(seq 0 $n); do fc="$fc[$k:v]scale=$W:$H:force_original_aspect_ratio=increase:flags=lanczos,crop=$W:$H,fps=30,$COLOR,format=yuv420p,setsar=1[v$k];"; done
+            prev="v0"
+            for k in $(seq 1 $n); do off=$(( k*(D-F) )); fc="$fc[$prev][v$k]xfade=transition=fade:duration=$F:offset=$off[x$k];"; prev="x$k"; done
+            end=$(( n*(D-F) + F ))
+            fc="$fc[$prev]trim=start=$F:end=$end,setpts=PTS-STARTPTS[out]"
+            ffmpeg -y -loglevel error $inputs -filter_complex "$fc" -map "[out]" -an -c:v libx264 -preset slow -crf 21 -profile:v high -pix_fmt yuv420p -movflags +faststart "$dir/out.mp4"
+          }
+          armar herramientas/tomas-portada.txt 1920 1080 "eq=gamma=1.22:brightness=0.03:contrast=1.04:saturation=1.08,unsharp=5:5:0.4" /tmp/h
+          armar herramientas/tomas-vertical.txt 1080 1920 "eq=gamma=1.06:saturation=1.05,unsharp=5:5:0.5" /tmp/v
+          if [ -f /tmp/h/out.mp4 ]; then
+            ffmpeg -y -loglevel error -i /tmp/h/out.mp4 -an -c:v libx264 -preset slow -crf 22 -movflags +faststart img/dowara-fondo-1080.mp4
+            ffmpeg -y -loglevel error -i /tmp/h/out.mp4 -an -c:v libx264 -preset slow -crf 25 -vf scale=1280:720:flags=lanczos -movflags +faststart img/dowara-fondo-720.mp4
+            ffmpeg -y -loglevel error -i /tmp/h/out.mp4 -frames:v 1 -q:v 3 img/dowara-fondo.jpg
+          fi
+          if [ -f /tmp/v/out.mp4 ]; then
+            ffmpeg -y -loglevel error -i /tmp/v/out.mp4 -an -c:v libx264 -preset slow -crf 24 -movflags +faststart img/dowara-fondo-vertical.mp4
+            ffmpeg -y -loglevel error -i /tmp/v/out.mp4 -frames:v 1 -q:v 3 -vf scale=720:1280 img/dowara-fondo-vertical.jpg
+          fi
+          ls -la img/dowara-fondo*
       - name: Guardar en la rama
         run: |
-          cp /tmp/t/fondo-1080.mp4 img/dowara-fondo-1080.mp4
-          cp /tmp/t/fondo-720.mp4 img/dowara-fondo-720.mp4
-          cp /tmp/t/fondo.jpg img/dowara-fondo.jpg
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add img/dowara-fondo-1080.mp4 img/dowara-fondo-720.mp4 img/dowara-fondo.jpg
-          git commit -m "Video de fondo de la portada" && git push
+          git add img/dowara-fondo*
+          git diff --cached --quiet || { git commit -m "Videos de fondo de la portada" && git push; }
