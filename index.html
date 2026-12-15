@@ -2,6 +2,18 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<style id="ldcss">html{background:#02041A}
+#ld{position:fixed;inset:0;z-index:2147483000;display:grid;place-content:center;justify-items:center;gap:22px;background:#02041A;transition:opacity .45s ease,visibility .45s;animation:ldo .4s 6s forwards}
+#ld img{width:76px;height:76px;animation:ldb 1.6s cubic-bezier(.2,.7,.2,1) infinite}
+#ld i{display:block;width:140px;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;position:relative}
+#ld i::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(100deg,#00C2FF,#2F6BFF 30%,#8A2BFF 62%,#FF1FD1);animation:lds 1.1s cubic-bezier(.2,.7,.2,1) infinite}
+#ld.out{opacity:0;visibility:hidden}
+html:not(.ok) main *{animation-play-state:paused!important}
+@keyframes lds{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+@keyframes ldb{50%{transform:scale(1.06);filter:drop-shadow(0 0 18px rgba(138,43,255,.6))}}
+@keyframes ldo{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#ld img,#ld i::after{animation:none}}
+</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DOWARA · ¿Qué quieres crear?</title>
 <script>
@@ -335,6 +347,8 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
 </style>
 </head>
 <body>
+<div id="ld" role="status" aria-label="Cargando"><img src="img/dowara-logo.webp" alt="" width="76" height="76"><i></i></div>
+<script>(function(){var d=document.getElementById('ld'),h=document.documentElement,done=0;function hide(){if(done||!d)return;done=1;var w=Math.max(0,900-(window.performance?performance.now():900));setTimeout(function(){h.classList.add('ok');d.classList.add('out');setTimeout(function(){d.remove()},500)},w)}if(document.readyState==='complete')hide();else{addEventListener('load',hide);document.addEventListener('DOMContentLoaded',function(){setTimeout(hide,2500)})}addEventListener('pageshow',function(e){if(e.persisted)hide()})})();</script>
 
 <header class="top" id="top">
   <div class="wrap">
