@@ -12,13 +12,13 @@
     go(); addEventListener('hashchange', go);
   })();
 </script>
-<meta name="description" content="DOWARA: crea tu tienda con ventas por WhatsApp, tu autolote o tu portal de casas, y pide canciones, jingles, videos con avatar, logos, páginas web y apps con AI Creadores.">
-<meta name="theme-color" content="#03071E">
+<meta name="description" content="DOWARA: DOWARA Stores, DOWARA Real Estate, DOWARA Cars y AI Creadores. Elige qué quieres crear.">
+<meta name="theme-color" content="#02041A">
 <link rel="canonical" href="https://dowara.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DOWARA">
 <meta property="og:title" content="DOWARA · ¿Qué quieres crear?">
-<meta property="og:description" content="Tiendas con ventas por WhatsApp, autolotes, bienes raíces y los servicios de AI Creadores, en un solo lugar.">
+<meta property="og:description" content="DOWARA Stores, DOWARA Real Estate, DOWARA Cars y AI Creadores, en un solo lugar.">
 <meta property="og:url" content="https://dowara.com/">
 <meta property="og:image" content="https://dowara.com/img/og-dowara.jpg">
 <meta property="og:image:width" content="1200">
@@ -34,301 +34,415 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"DOWARA","url":"https://dowara.com/","logo":"https://dowara.com/img/dowara-icono-512.png","subOrganization":{"@type":"ProfessionalService","name":"AI Creadores","url":"https://dowara.com/aicreadores"}}</script>
 <style>
 /*
-  DOWARA — la cinta del logo es la luz de toda la página.
-  Noche profunda + el espectro del logo. Cada opción de «¿Qué quieres crear?» tiene su color del espectro,
-  y al elegirla, la luz detrás del logo toma ese color. Ese es el único momento «show»; lo demás, sobrio.
+  DOWARA — «show» con la luz del logo:
+  · Portada: cintas de luz vivas (canvas) detrás del logo flotando con anillos que giran, y la pregunta sola.
+  · Tarjetas: cada sistema con su escena animada y borde de luz que corre.
+  · Franjas que se deslizan con los servicios y banners grandes por sistema.
 */
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
 :root{
-  --night:#03071E;      /* fondo */
-  --deep:#08113A;       /* superficies */
-  --line:rgba(170,185,240,.16);
-  --ink:#F4F6FF;        /* texto */
-  --soft:#A9B3D9;       /* texto secundario */
-  --cyan:#00E5FF; --blue:#2F6BFF; --violet:#8A2BFF; --magenta:#FF1FD1; --orange:#FF7A18; --sun:#FFD21F;
+  --night:#02041A; --deep:#070D33; --line:rgba(170,185,240,.14);
+  --ink:#F5F7FF; --soft:#A7B1D8;
+  --cyan:#00E5FF; --blue:#2F6BFF; --violet:#8A2BFF; --magenta:#FF1FD1; --orange:#FF7A18; --sun:#FFD21F; --wa:#25D366;
   --spec:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet),var(--magenta),var(--orange),var(--sun));
-  --glow:#2F6BFF;
 }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
 body{background:var(--night);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:8px}
-.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
-h1,h2,h3{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.02em;line-height:1.04}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:10px}
+.wrap{width:min(1200px,100% - 36px);margin-inline:auto}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.025em;line-height:1.02}
 
-/* Barra */
-.top{position:sticky;top:0;z-index:20;background:rgba(3,7,30,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
-.top.sc{border-color:var(--line)}
-.top .wrap{display:flex;align-items:center;gap:18px;height:68px}
+.top{position:fixed;inset:0 0 auto;z-index:30;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+.top.sc{background:rgba(2,4,26,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:70px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
-.brand img{width:38px;height:38px}
-.brand b{font:900 21px Montserrat,sans-serif;letter-spacing:.06em}
-.top nav{display:flex;gap:6px}
-.top nav a{text-decoration:none;color:var(--soft);font-weight:600;font-size:15px;padding:9px 12px;border-radius:10px}
-.top nav a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:14px;font:700 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
-.btn.w{background:var(--ink);color:var(--night)}
-.btn.w:hover{background:#fff}
-.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(244,246,255,.32)}
+.brand img{width:40px;height:40px}
+.brand b{font:900 21px Montserrat,sans-serif;letter-spacing:.07em}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:14px;font:700 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .2s}
+.btn:active{transform:scale(.97)}
+.btn.o{color:var(--ink);background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1.5px rgba(245,247,255,.3);backdrop-filter:blur(8px)}
 .btn.o:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .btn.sm{min-height:42px;padding:0 16px;font-size:15px;border-radius:12px}
-.btn svg{width:18px;height:18px}
+.btn.lit{color:var(--night);background:var(--spec);background-size:200% 100%;animation:slide 6s linear infinite}
+@keyframes slide{to{background-position:200% 0}}
 
-/* Portada: el logo con la luz que cambia de color */
-.hero{position:relative;padding:48px 0 72px}
-.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:center}
-.hero h1{font-size:clamp(44px,6.2vw,92px);font-weight:900;margin-bottom:18px;max-width:11ch}
-.hero .sub{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:34ch;margin-bottom:28px}
-.stage{position:relative;aspect-ratio:1;display:grid;place-items:center}
-.stage .halo{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent 75%);filter:blur(40px);opacity:.9;transition:background .6s ease}
-.stage .ring{position:absolute;inset:3%;border-radius:50%;background:conic-gradient(from 200deg,var(--cyan),var(--blue),var(--violet),var(--magenta),var(--orange),var(--sun),var(--cyan));-webkit-mask:radial-gradient(closest-side,transparent 97%,#000 98%);mask:radial-gradient(closest-side,transparent 97%,#000 98%);opacity:.45;animation:spin 40s linear infinite}
-.stage img{position:relative;width:74%;margin-left:-7%;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55));animation:arrive 1.4s cubic-bezier(.2,.8,.2,1) both}
-@keyframes arrive{from{opacity:0;transform:scale(.7) rotate(-24deg)}to{opacity:1;transform:none}}
-@keyframes spin{to{transform:rotate(360deg)}}
+/* ---------- PORTADA ---------- */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;isolation:isolate;padding:96px 0 70px}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,var(--night));z-index:-1}
+.aur{position:absolute;inset:-20%;z-index:-3;background:
+  radial-gradient(40% 35% at 25% 30%,rgba(0,229,255,.22),transparent 70%),
+  radial-gradient(35% 35% at 78% 28%,rgba(255,31,209,.20),transparent 70%),
+  radial-gradient(45% 40% at 60% 80%,rgba(138,43,255,.22),transparent 70%);
+  filter:blur(30px);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(4%,-3%,0) rotate(8deg) scale(1.08)}}
+.core{display:grid;justify-items:center;text-align:center;gap:26px;padding:0 18px}
+.orb{position:relative;width:min(56vw,360px);aspect-ratio:1;display:grid;place-items:center}
+.orb .r{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from var(--ang),transparent 0 8%,var(--cyan) 18%,var(--violet) 32%,transparent 42% 58%,var(--magenta) 68%,var(--orange) 80%,transparent 90%);
+  -webkit-mask:radial-gradient(closest-side,transparent 96.5%,#000 97.5%);mask:radial-gradient(closest-side,transparent 96.5%,#000 97.5%);
+  animation:spin 6s linear infinite}
+.orb .r2{inset:9%;animation-duration:9s;animation-direction:reverse;opacity:.7}
+.orb .r3{inset:-9%;animation-duration:14s;opacity:.4}
+@keyframes spin{to{--ang:360deg}}
+.orb .glow{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(47,107,255,.65),rgba(138,43,255,.25) 55%,transparent 75%);filter:blur(22px);animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.75}}
+.orb img{position:relative;width:66%;margin-left:-6%;filter:drop-shadow(0 24px 50px rgba(0,0,0,.6));animation:arrive 1.4s cubic-bezier(.2,.8,.2,1) both,float 6s 1.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(-3deg)}}
+@keyframes arrive{from{opacity:0;transform:scale(.4) rotate(-90deg);filter:blur(12px)}}
+.orb .dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px 4px var(--cyan);top:50%;left:50%;margin:-5px;animation:orbit 7s linear infinite}
+.orb .dot.b{background:var(--magenta);box-shadow:0 0 16px 4px var(--magenta);animation-duration:11s;animation-direction:reverse}
+.orb .dot.c{background:var(--sun);box-shadow:0 0 16px 4px var(--sun);animation-duration:15s}
+@keyframes orbit{from{transform:rotate(0) translateX(calc(min(56vw,360px)*.55)) rotate(0)}to{transform:rotate(360deg) translateX(calc(min(56vw,360px)*.55)) rotate(-360deg)}}
+.hero h1{font-size:clamp(44px,8.2vw,116px);font-weight:900;background:linear-gradient(100deg,#fff 0 38%,#9FF4FF 45%,#E9B3FF 52%,#fff 60% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.1s .25s cubic-bezier(.2,.8,.2,1) both,shine 5s 1.4s ease-in-out infinite}
+@keyframes shine{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.cue{display:grid;justify-items:center;gap:8px;color:var(--soft);font-size:14px;font-weight:600;text-decoration:none;animation:rise 1.1s .6s both}
+.cue i{width:26px;height:42px;border-radius:14px;box-shadow:inset 0 0 0 2px rgba(167,177,216,.5);position:relative}
+.cue i::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--ink);animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{60%{transform:translateY(12px);opacity:0}61%{transform:none;opacity:0}}
 
-/* «¿Qué quieres crear?» — la lista es el corazón de la portada */
-.pick{list-style:none;padding:0;display:grid;gap:2px;max-width:560px}
-.pick a{--c:var(--cyan);position:relative;display:grid;grid-template-columns:12px 1fr auto;align-items:center;gap:16px;padding:15px 16px;border-radius:14px;text-decoration:none;transition:background .25s}
-.pick a::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
-.pick b{font:700 clamp(18px,1.9vw,22px)/1.2 Montserrat,sans-serif;letter-spacing:-.01em}
-.pick small{display:block;color:var(--soft);font:500 14px Inter,sans-serif;margin-top:3px;letter-spacing:0}
-.pick svg{width:22px;height:22px;color:var(--soft);transition:transform .25s,color .25s}
-.pick a:hover,.pick a:focus-visible{background:color-mix(in srgb,var(--c) 12%,transparent)}
-.pick a:hover svg,.pick a:focus-visible svg{transform:translateX(4px);color:var(--c)}
-.pick .group{font:600 13px Inter,sans-serif;color:var(--soft);padding:14px 16px 4px;letter-spacing:.01em}
+/* ---------- TARJETAS ---------- */
+.cards{position:relative;padding:20px 0 90px;scroll-margin-top:70px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.card{--c:var(--cyan);--c2:var(--blue);position:relative;border-radius:28px;padding:2px;text-decoration:none;display:block;transition:transform .25s ease}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:conic-gradient(from var(--ang),rgba(255,255,255,.06) 0 55%,var(--c) 70%,var(--c2) 82%,rgba(255,255,255,.06) 95%);animation:spin 4.5s linear infinite}
+.card::after{content:"";position:absolute;inset:-30px;border-radius:50px;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 30%,transparent),transparent);filter:blur(30px);opacity:0;transition:opacity .4s;z-index:-1}
+.card:hover::after,.card:focus-visible::after{opacity:1}
+.card .in{position:relative;height:100%;border-radius:26px;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 14%,#070D33),#050A28 60%);overflow:hidden;display:flex;flex-direction:column}
+.scene{position:relative;height:250px;overflow:hidden;border-bottom:1px solid var(--line)}
+.txt{padding:24px 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.txt h3{font-size:clamp(28px,2.8vw,36px);font-weight:900}
+.txt h3 small{display:block;font:800 13px Montserrat,sans-serif;letter-spacing:.32em;color:var(--c);margin-bottom:6px}
+.txt p{color:var(--soft);font-size:16px}
+.txt .go{margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:10px;font-weight:700}
+.txt .go span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:var(--night);transition:transform .3s}
+.card:hover .go span{transform:translateX(6px) rotate(-45deg)}
+.go svg{width:18px;height:18px}
 
-/* Bloques */
-section{scroll-margin-top:80px}
-.sec{padding:88px 0}
-.sec h2{font-size:clamp(34px,4.6vw,60px);font-weight:900;margin-bottom:14px}
-.sec .lead{color:var(--soft);font-size:clamp(17px,1.5vw,19px);max-width:56ch;margin-bottom:40px}
-.spec-rule{height:3px;border-radius:3px;background:var(--spec);width:120px;margin-bottom:22px}
+.s-stores .lane{position:absolute;inset:18px 0;display:flex;gap:14px;animation:lane 22s linear infinite;width:max-content}
+.s-stores .lane img{width:150px;height:150px;border-radius:18px;object-fit:cover;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.s-stores .lane img:nth-child(even){margin-top:56px}
+@keyframes lane{to{transform:translateX(-50%)}}
+.bub{position:absolute;right:16px;bottom:18px;display:flex;gap:10px;align-items:center;background:#0E3B2E;border:1px solid rgba(37,211,102,.4);padding:10px 14px;border-radius:16px 16px 4px 16px;font-size:14px;line-height:1.35;box-shadow:0 20px 40px rgba(0,0,0,.5);animation:pop 4s ease-in-out infinite}
+.bub b{display:block;color:#7CF0B5;font-size:12px}
+.bub i{width:34px;height:34px;border-radius:50%;background:var(--wa);display:grid;place-items:center;flex:none}
+.bub i svg{width:20px;height:20px;color:#fff}
+@keyframes pop{0%,12%{opacity:0;transform:translateY(20px) scale(.9)}20%,80%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-10px)}}
 
-/* Créalo tú: tres sistemas, cada uno con su color y una mini pantalla del sistema real */
-.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.app{--c:var(--cyan);position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,var(--deep)),var(--deep) 46%);border:1px solid var(--line);border-radius:24px;padding:26px;overflow:hidden}
-.app h3{font-size:26px;font-weight:800;margin:18px 0 8px}
-.app p{color:var(--soft);font-size:16px;margin-bottom:22px}
-.app .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
-.app .motto{font:700 15px Inter,sans-serif;color:var(--c);margin-bottom:16px}
-.mini{height:190px;border-radius:16px;background:rgba(3,7,30,.6);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px;justify-content:center}
-/* tienda: pedidos que llegan al WhatsApp */
-.chat{align-self:flex-end;max-width:86%;background:#0E3B2E;border-radius:14px 14px 4px 14px;padding:10px 12px;font-size:13px;line-height:1.4}
-.chat b{display:block;font-size:12px;color:#7CF0B5;margin-bottom:2px}
-.chat.l{align-self:flex-start;background:#13204F;border-radius:14px 14px 14px 4px}
-.chat .row{display:flex;align-items:center;gap:8px}
-.chat img{width:34px;height:34px;border-radius:8px;object-fit:cover}
-/* autolote: el tacómetro de su entrada */
-.gauge{display:grid;place-items:center}
-.gauge svg{width:200px;height:120px}
-.gauge .lbl{font:800 14px Montserrat,sans-serif;fill:var(--ink)}
-/* casas: el mapa con su punto */
-.map{position:relative;padding:0;overflow:hidden;background:#0A1440}
-.map::before{content:"";position:absolute;inset:0;background:
-  linear-gradient(90deg,transparent 48%,rgba(169,180,221,.18) 48% 52%,transparent 52%) 0 0/72px 72px,
-  linear-gradient(0deg,transparent 48%,rgba(169,180,221,.18) 48% 52%,transparent 52%) 0 0/72px 72px}
-.map .pin{position:absolute;left:58%;top:30%;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);box-shadow:0 0 0 10px color-mix(in srgb,var(--c) 22%,transparent)}
-.map .card{position:absolute;left:14px;bottom:14px;right:14px;background:rgba(3,7,30,.88);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
-.map .card b{display:block;font-size:14px}
+.s-re{perspective:700px}
+.s-re .map{position:absolute;inset:-40% -20% -10%;transform:rotateX(58deg);background:
+  linear-gradient(90deg,rgba(167,177,216,.16) 1px,transparent 1px) 0 0/46px 46px,
+  linear-gradient(0deg,rgba(167,177,216,.16) 1px,transparent 1px) 0 0/46px 46px,
+  radial-gradient(60% 50% at 50% 50%,rgba(138,43,255,.35),transparent 70%);animation:pan 14s linear infinite}
+@keyframes pan{to{background-position:46px 46px,46px 46px,0 0}}
+.pin{position:absolute;width:26px;height:26px;margin:-26px 0 0 -13px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);box-shadow:0 0 22px var(--c);animation:hop 2.4s ease-in-out infinite}
+.pin::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#050A28}
+.ring{position:absolute;width:70px;height:28px;margin:-14px 0 0 -35px;border-radius:50%;border:2px solid var(--c);animation:ripple 2.4s ease-out infinite}
+@keyframes hop{50%{transform:rotate(-45deg) translate(6px,-6px)}}
+@keyframes ripple{from{transform:scale(.2);opacity:1}to{transform:scale(1.6);opacity:0}}
+.tag{position:absolute;left:16px;top:16px;background:rgba(5,10,40,.85);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.4;backdrop-filter:blur(6px)}
+.tag b{display:block;font-size:14px}
 
-/* Lo hacemos por ti: AI Creadores */
-.ac{background:radial-gradient(1200px 500px at 80% 0%,rgba(138,43,255,.16),transparent 60%),radial-gradient(900px 500px at 0% 100%,rgba(0,229,255,.10),transparent 60%)}
-.ac-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:36px}
-.ac-head .lead{margin-bottom:0}
-.ac-tag{display:inline-flex;align-items:center;gap:10px;font:700 15px Inter,sans-serif;color:var(--soft);margin-bottom:16px}
-.ac-tag img{width:26px;height:26px}
-.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.svc a{position:relative;display:block;border-radius:20px;overflow:hidden;text-decoration:none;background:var(--deep);border:1px solid var(--line);aspect-ratio:4/5}
-.svc a.wide{grid-column:span 2;aspect-ratio:auto}
-.svc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
-.svc a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(3,7,30,.92))}
-.svc span{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
-.svc b{display:block;font:800 20px/1.15 Montserrat,sans-serif}
-.svc small{color:var(--soft);font-size:14px}
-.svc a:hover img{transform:scale(1.05)}
+.s-cars{display:grid;place-items:center;background:radial-gradient(60% 70% at 50% 100%,rgba(47,107,255,.28),transparent 70%)}
+.s-cars svg{width:min(320px,86%);overflow:visible}
+.s-cars .arc{stroke-dasharray:380;stroke-dashoffset:380;animation:fill 3.6s cubic-bezier(.3,.7,.2,1) infinite}
+.s-cars .needle{transform-box:view-box;transform-origin:160px 170px;animation:rev 3.6s cubic-bezier(.3,.7,.2,1) infinite}
+@keyframes fill{0%{stroke-dashoffset:380}55%,75%{stroke-dashoffset:50}100%{stroke-dashoffset:380}}
+@keyframes rev{0%{transform:rotate(-90deg)}55%,75%{transform:rotate(62deg)}60%{transform:rotate(56deg)}100%{transform:rotate(-90deg)}}
+.s-cars .lbl{font:700 12px Inter,sans-serif;fill:#A7B1D8;letter-spacing:.2em}
 
-/* Roxana */
-.rox{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center;margin-top:56px;background:var(--deep);border:1px solid var(--line);border-radius:28px;overflow:hidden}
-.rox img{width:100%;height:100%;max-height:520px;object-fit:cover;object-position:top}
-.rox div{padding:36px 36px 36px 0}
-.rox h3{font-size:clamp(26px,3vw,38px);font-weight:900;margin-bottom:12px}
-.rox p{color:var(--soft);margin-bottom:22px;max-width:46ch}
+.s-ai{display:flex;align-items:flex-end;justify-content:flex-start;padding:0 0 26px 24px;background:radial-gradient(60% 80% at 70% 30%,rgba(255,31,209,.22),transparent 70%)}
+.s-ai .bars{display:flex;align-items:flex-end;gap:6px;height:150px}
+.s-ai .bars i{width:10px;border-radius:6px;background:linear-gradient(var(--magenta),var(--orange));animation:eq 1.2s ease-in-out infinite;height:30%}
+.s-ai .face{position:absolute;right:18px;top:18px;width:150px;height:200px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.s-ai .face img{width:100%;height:100%;object-fit:cover;object-position:top}
+.s-ai .face::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,229,255,.5) 50%,transparent 55%);background-size:100% 220%;animation:scan 3s linear infinite}
+.s-ai .face span{position:absolute;left:6px;bottom:6px;font:700 11px Inter,sans-serif;background:rgba(2,4,26,.8);padding:3px 7px;border-radius:6px;z-index:1}
+@keyframes eq{50%{height:100%}}
+@keyframes scan{from{background-position:0 -120%}to{background-position:0 120%}}
 
-/* Pasos (es una secuencia real) */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
-.step{border-top:3px solid;border-image:var(--spec) 1;padding-top:22px}
-.step h3{font-size:22px;font-weight:800;margin-bottom:8px;display:flex;gap:12px;align-items:baseline}
-.step h3::before{counter-increment:s;content:counter(s);font:900 15px Montserrat,sans-serif;color:var(--soft)}
-.step p{color:var(--soft)}
+/* ---------- FRANJAS ---------- */
+.band{padding:34px 0;overflow:hidden;border-block:1px solid var(--line);background:linear-gradient(90deg,rgba(0,229,255,.05),rgba(255,31,209,.06))}
+.row{display:flex;gap:14px;width:max-content;animation:lane 40s linear infinite}
+.row.rev{animation-direction:reverse;margin-top:14px;animation-duration:46s}
+.chip{display:flex;align-items:center;gap:12px;padding:10px 20px 10px 10px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);font:800 18px Montserrat,sans-serif;white-space:nowrap}
+.chip img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.chip.t{padding:10px 22px;background:none;border:0;font-size:clamp(22px,3vw,34px);color:transparent;-webkit-text-stroke:1.2px rgba(245,247,255,.45)}
 
-/* Cierre */
-.end{text-align:center;padding:96px 0}
-.end img{width:120px;margin:0 auto 22px}
-.end h2{font-size:clamp(36px,5vw,64px);font-weight:900;margin-bottom:26px}
+/* ---------- BANNERS ---------- */
+.bns{padding:90px 0 40px}
+.bn{position:relative;overflow:hidden;border-radius:34px;margin:0 auto 26px;min-height:440px;display:grid;grid-template-columns:1fr 1fr;align-items:center;isolation:isolate;border:1px solid var(--line)}
+.bn .copy{padding:48px;display:grid;gap:16px;justify-items:start;z-index:1}
+.bn h2{font-size:clamp(32px,4.4vw,60px);font-weight:900}
+.bn p{color:var(--soft);font-size:18px;max-width:40ch}
+.bn .eye{font:800 13px Montserrat,sans-serif;letter-spacing:.32em}
+.bn .art{position:relative;height:100%;min-height:440px;overflow:hidden}
+.bn-st{background:radial-gradient(70% 90% at 90% 50%,rgba(0,229,255,.28),transparent 70%),linear-gradient(120deg,#061A3A,#04082A)}
+.bn-st .eye{color:var(--cyan)}
+.phone{position:absolute;right:14%;top:50%;width:230px;height:430px;margin-top:-215px;border-radius:38px;background:#050A28;border:2px solid rgba(255,255,255,.16);box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 8px rgba(255,255,255,.03);overflow:hidden;animation:float 7s ease-in-out infinite}
+.phone .feed{position:absolute;inset:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;animation:feed 16s linear infinite;height:max-content}
+.phone .feed img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+@keyframes feed{to{transform:translateY(-50%)}}
+.float-o{position:absolute;left:4%;top:22%;animation:float 6s 1s ease-in-out infinite;z-index:1}
+.float-o .bub{position:static;animation:none}
+.bn-re{--c:#B26BFF;background:radial-gradient(70% 90% at 15% 50%,rgba(138,43,255,.32),transparent 70%),linear-gradient(240deg,#14083A,#04082A)}
+.bn-re .eye{color:#C08BFF}
+.bn-re .art{order:-1;perspective:800px}
+.bn-re .map{position:absolute;inset:-30% -10% -20%;transform:rotateX(60deg) rotateZ(-14deg);background:
+  linear-gradient(90deg,rgba(192,139,255,.22) 1px,transparent 1px) 0 0/56px 56px,
+  linear-gradient(0deg,rgba(192,139,255,.22) 1px,transparent 1px) 0 0/56px 56px;animation:pan2 10s linear infinite}
+@keyframes pan2{to{background-position:56px 56px,56px 56px}}
+.bn-ca{background:radial-gradient(60% 90% at 80% 80%,rgba(47,107,255,.35),transparent 70%),linear-gradient(120deg,#030B2E,#02041A)}
+.bn-ca .eye{color:#6E9BFF}
+.bn-ca .art{display:grid;place-items:center}
+.road{position:absolute;inset:auto 0 0;height:50%;overflow:hidden;perspective:260px;-webkit-mask:linear-gradient(transparent,#000 50%);mask:linear-gradient(transparent,#000 50%)}
+.road::before{content:"";position:absolute;left:50%;top:0;width:14px;height:400%;margin-left:-7px;background:repeating-linear-gradient(transparent 0 30px,rgba(245,247,255,.6) 30px 70px);transform:rotateX(72deg);transform-origin:top;animation:dash .7s linear infinite}
+@keyframes dash{to{background-position:0 70px}}
+.bn-ca .s-cars{position:relative;width:100%;height:100%;background:none}
+.bn-ai{background:radial-gradient(60% 90% at 85% 40%,rgba(255,31,209,.28),transparent 70%),radial-gradient(50% 70% at 10% 90%,rgba(255,122,24,.18),transparent 70%),linear-gradient(130deg,#1A0630,#04082A)}
+.bn-ai .eye{color:#FF7BE5}
+.mosaic{position:absolute;inset:0}
+.mosaic img{position:absolute;border-radius:22px;object-fit:cover;box-shadow:0 30px 70px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12)}
+.mosaic .m1{width:46%;height:76%;right:8%;top:12%;object-position:top;animation:float 8s ease-in-out infinite}
+.mosaic .m2{width:30%;aspect-ratio:1;height:auto;left:8%;top:10%;animation:float 7s .8s ease-in-out infinite}
+.mosaic .m3{width:30%;aspect-ratio:1;height:auto;left:16%;bottom:8%;animation:float 9s .4s ease-in-out infinite}
+.mosaic .lab{position:absolute;right:10%;bottom:16%;background:rgba(2,4,26,.85);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:700 13px Inter,sans-serif}
+
+.end{position:relative;text-align:center;padding:110px 18px 120px;overflow:hidden}
+.end .orb{width:min(40vw,180px);margin:0 auto 26px}
+.end h2{font-size:clamp(38px,6vw,82px);font-weight:900;margin-bottom:28px}
 .end .acts{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-
-footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area-inset-bottom));color:var(--soft);font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between}
+footer{border-top:1px solid var(--line);padding:34px 0 calc(34px + env(safe-area-inset-bottom));color:var(--soft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;justify-content:space-between}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
 
-@media (max-width:980px){
-  .hero .wrap{grid-template-columns:1fr}
-  .stage{order:-1;max-width:360px;width:70%;margin:0 auto -8px}
-  .apps{grid-template-columns:1fr}
-  .svc{grid-template-columns:repeat(2,1fr)}
-  .rox{grid-template-columns:1fr}
-  .rox div{padding:0 26px 30px}
-  .rox img{max-height:380px}
-  .steps{grid-template-columns:1fr}
+.up{opacity:0;transform:translateY(60px) scale(.97);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.up.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .bn{grid-template-columns:1fr}
+  .bn .art{min-height:360px}
+  .bn-re .art{order:0}
+  .bn .copy{padding:34px 26px 6px}
+  .phone{right:50%;margin-right:-115px;transform:scale(.85)}
+  .float-o{left:3%;top:auto;bottom:8%}
 }
-@media (max-width:640px){
-  .top nav{display:none}
-  .hero{padding:20px 0 48px}
-  .hero h1{text-align:center;margin-inline:auto}
-  .hero .sub{text-align:center;margin-inline:auto}
-  .pick a{padding:14px 10px;gap:12px}
-  .sec{padding:64px 0}
-  .svc{gap:10px}
-  .svc a.wide{grid-column:span 2;aspect-ratio:16/10}
-  .svc b{font-size:17px}
-  .app{padding:22px}
+@media (max-width:560px){
+  .scene{height:220px}
+  .s-stores .lane img{width:120px;height:120px}
+  .s-ai .face{width:110px;height:150px}
+  .bn{border-radius:26px}
+  .mosaic .m1{width:52%}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.up{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="DOWARA, inicio"><img src="img/dowara-logo.webp" alt="" width="38" height="38"><b>DOWARA</b></a>
-    <nav aria-label="Secciones">
-      <a href="#crealo">Créalo tú</a>
-      <a href="#aicreadores">AI Creadores</a>
-      <a href="#como">Cómo funciona</a>
-    </nav>
+    <a class="brand" href="/" aria-label="DOWARA, inicio"><img src="img/dowara-logo.webp" alt="" width="40" height="40"><b>DOWARA</b></a>
     <a class="btn sm o" href="/aicreadores#acceso">Acceso</a>
   </div>
 </header>
 
 <main>
 <section class="hero" aria-labelledby="q">
-  <div class="wrap">
-    <div>
-      <h1 id="q">¿Qué quieres crear?</h1>
-      <p class="sub">Tu tienda, tu autolote, tu portal de casas o tu marca. Elige y empezamos.</p>
-      <ul class="pick" id="pick">
-        <li class="group" aria-hidden="true">Créalo tú, desde tu celular</li>
-        <li><a href="#tiendas" style="--c:#00E5FF"><span><b>Una tienda que vende por WhatsApp</b><small>Tu tienda, tus clientes, tu dinero.</small></span></a></li>
-        <li><a href="#autolotes" style="--c:#2F6BFF"><span><b>Un autolote en línea</b><small>Tus vehículos con ficha completa y solicitudes a tu WhatsApp</small></span></a></li>
-        <li><a href="#casas" style="--c:#8A2BFF"><span><b>Un portal de bienes raíces</b><small>Tus propiedades con mapa, fotos, videos y tu equipo</small></span></a></li>
-        <li class="group" aria-hidden="true">Lo hacemos por ti, con AI Creadores</li>
-        <li><a href="/formulario?s=song" style="--c:#FF1FD1"><span><b>Una canción o un jingle</b><small>Música original para un regalo o para tu negocio</small></span></a></li>
-        <li><a href="/formulario?s=video" style="--c:#FF7A18"><span><b>Un video con avatar</b><small>Presentadores virtuales para tus redes</small></span></a></li>
-        <li><a href="#aicreadores" style="--c:#FFD21F"><span><b>Un logo, una web o una app</b><small>Y fotos de producto, gemelos digitales y más</small></span></a></li>
-      </ul>
-    </div>
-    <div class="stage" aria-hidden="true">
-      <div class="halo" id="halo"></div>
-      <div class="ring"></div>
+  <div class="aur" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="core">
+    <div class="orb" aria-hidden="true">
+      <div class="glow"></div><div class="r r3"></div><div class="r"></div><div class="r r2"></div>
+      <i class="dot"></i><i class="dot b"></i><i class="dot c"></i>
       <img src="img/dowara-logo.webp" alt="" width="512" height="512">
     </div>
+    <h1 id="q">¿Qué quieres crear?</h1>
+    <a class="cue" href="#crear"><i></i>Elige aquí</a>
   </div>
 </section>
 
-<section class="sec" id="crealo" aria-labelledby="crealoT">
-  <div class="wrap">
-    <div class="spec-rule"></div>
-    <h2 id="crealoT">Créalo tú</h2>
-    <p class="lead">Lo armas desde tu celular, sin saber de tecnología. Tus clientes te escriben directo a tu WhatsApp y no cobramos comisión por venta.</p>
-    <div class="apps">
-      <article class="app" id="tiendas" style="--c:#00E5FF">
-        <div class="mini" aria-hidden="true">
-          <div class="chat l"><div class="row"><img src="img/tienda-bolso.webp" alt=""><span>Bolso artesanal ×1<br>L 650</span></div></div>
-          <div class="chat"><b>Nuevo pedido</b>Entrega a domicilio · Pago contra entrega</div>
+<section class="cards" id="crear" aria-label="Lo que puedes crear">
+  <div class="wrap grid">
+
+    <a class="card up" href="https://panel.aicreadores.com/" style="--c:#00E5FF;--c2:#2F6BFF">
+      <div class="in">
+        <div class="scene s-stores" aria-hidden="true">
+          <div class="lane">
+            <img src="img/tienda-bolso.webp" alt=""><img src="img/real-pastel.webp" alt=""><img src="img/tienda-camisa.webp" alt=""><img src="img/real-perfume.webp" alt=""><img src="img/tienda-vasija.webp" alt=""><img src="img/real-tenis.webp" alt="">
+            <img src="img/tienda-bolso.webp" alt=""><img src="img/real-pastel.webp" alt=""><img src="img/tienda-camisa.webp" alt=""><img src="img/real-perfume.webp" alt=""><img src="img/tienda-vasija.webp" alt=""><img src="img/real-tenis.webp" alt="">
+          </div>
+          <div class="bub"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></i><span><b>Nuevo pedido</b>Bolso artesanal ×1</span></div>
         </div>
-        <h3>Tiendas</h3>
-        <p class="motto">Tu tienda, tus clientes, tu dinero.</p>
-        <p>Tus productos con fotos y precios. El cliente arma su carrito y el pedido completo te llega a WhatsApp.</p>
-        <div class="acts"><a class="btn w" href="https://panel.aicreadores.com/">Crear mi tienda</a></div>
-      </article>
-      <article class="app" id="autolotes" style="--c:#2F6BFF">
-        <div class="mini gauge" aria-hidden="true">
-          <svg viewBox="0 0 200 120"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#00E5FF"/><stop offset=".5" stop-color="#2F6BFF"/><stop offset="1" stop-color="#FF1FD1"/></linearGradient></defs>
-            <path d="M20 108a80 80 0 0 1 160 0" fill="none" stroke="rgba(169,180,221,.18)" stroke-width="12" stroke-linecap="round"/>
-            <path d="M20 108a80 80 0 0 1 140-52" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round"/>
-            <line x1="100" y1="108" x2="152" y2="62" stroke="#F4F6FF" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="108" r="7" fill="#F4F6FF"/>
+        <div class="txt">
+          <h3><small>DOWARA</small>Stores</h3>
+          <p>Tu tienda, tus clientes, tu dinero.</p>
+          <div class="go"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Crear mi tienda</div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card up" href="https://panelrealestate.aicreadores.com/" style="--c:#B26BFF;--c2:#FF1FD1">
+      <div class="in">
+        <div class="scene s-re" aria-hidden="true">
+          <div class="map"></div>
+          <i class="ring" style="left:58%;top:52%"></i><i class="pin" style="left:58%;top:52%"></i>
+          <i class="ring" style="left:28%;top:70%;animation-delay:.8s"></i><i class="pin" style="left:28%;top:70%;animation-delay:.8s"></i>
+          <i class="ring" style="left:80%;top:76%;animation-delay:1.6s"></i><i class="pin" style="left:80%;top:76%;animation-delay:1.6s"></i>
+          <div class="tag"><b>Casa en venta</b>3 cuartos · 2 baños</div>
+        </div>
+        <div class="txt">
+          <h3><small>DOWARA</small>Real Estate</h3>
+          <p>Tus propiedades con mapa, fotos, videos y tu equipo.</p>
+          <div class="go"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Crear mi portal</div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card up" href="https://panelautos.aicreadores.com/" style="--c:#2F6BFF;--c2:#00E5FF">
+      <div class="in">
+        <div class="scene s-cars" aria-hidden="true">
+          <svg viewBox="0 0 320 200"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#00E5FF"/><stop offset=".6" stop-color="#2F6BFF"/><stop offset="1" stop-color="#FF1FD1"/></linearGradient></defs>
+            <path d="M40 170a120 120 0 0 1 240 0" fill="none" stroke="rgba(167,177,216,.15)" stroke-width="16" stroke-linecap="round"/>
+            <path class="arc" d="M40 170a120 120 0 0 1 240 0" fill="none" stroke="url(#g1)" stroke-width="16" stroke-linecap="round"/>
+            <g class="needle"><line x1="160" y1="170" x2="160" y2="72" stroke="#F5F7FF" stroke-width="5" stroke-linecap="round"/></g>
+            <circle cx="160" cy="170" r="11" fill="#F5F7FF"/>
+            <text class="lbl" x="160" y="140" text-anchor="middle">KM/H</text>
           </svg>
         </div>
-        <h3>Autolotes</h3>
-        <p>Cada vehículo con su ficha técnica, financiamiento, comparador y prueba de manejo. Las solicitudes te llegan a WhatsApp.</p>
-        <div class="acts"><a class="btn w" href="https://panelautos.aicreadores.com/">Crear mi autolote</a></div>
-      </article>
-      <article class="app" id="casas" style="--c:#8A2BFF">
-        <div class="mini map" aria-hidden="true"><i class="pin"></i><div class="card"><b>Casa en venta</b>3 cuartos · 2 baños · Tegucigalpa</div></div>
-        <h3>Bienes raíces</h3>
-        <p>Tus propiedades en venta o renta, con mapa, fotos y videos. Cada agente de tu equipo atiende a sus clientes.</p>
-        <div class="acts"><a class="btn w" href="https://panelrealestate.aicreadores.com/">Crear mi portal</a></div>
-      </article>
-    </div>
+        <div class="txt">
+          <h3><small>DOWARA</small>Cars</h3>
+          <p>Tu autolote en línea, con la ficha completa de cada vehículo.</p>
+          <div class="go"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Crear mi autolote</div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card up" href="/aicreadores" style="--c:#FF1FD1;--c2:#FF7A18">
+      <div class="in">
+        <div class="scene s-ai" aria-hidden="true">
+          <div class="bars" id="eq"></div>
+          <div class="face"><img src="img/roxana-cara.webp" alt=""><span>Roxana · IA</span></div>
+        </div>
+        <div class="txt">
+          <h3><small>DOWARA</small>AI Creadores</h3>
+          <p>Tú traes la idea, nosotros la inteligencia.</p>
+          <div class="go"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Ver servicios</div>
+        </div>
+      </div>
+    </a>
+
   </div>
 </section>
 
-<section class="sec ac" id="aicreadores" aria-labelledby="acT">
-  <div class="wrap">
-    <div class="ac-head">
-      <div>
-        <p class="ac-tag"><img src="img/dowara-logo.webp" alt="" width="26" height="26">AI Creadores, parte de DOWARA</p>
-        <h2 id="acT">Lo hacemos por ti</h2>
-        <p class="lead">Tú traes la idea, nosotros la inteligencia. Combinamos inteligencia artificial con dirección creativa humana.</p>
-      </div>
-      <a class="btn o" href="/aicreadores">Ver AI Creadores</a>
-    </div>
-    <div class="svc">
-      <a href="/formulario?s=song"><img src="img/servicio-musica.webp" alt="" loading="lazy"><span><b>Canciones</b><small>Para regalar o celebrar</small></span></a>
-      <a href="/formulario?s=jingle"><img src="img/servicio-jingle.webp" alt="" loading="lazy"><span><b>Jingles</b><small>La canción de tu negocio</small></span></a>
-      <a href="/formulario?s=video"><img src="img/servicio-video.webp" alt="" loading="lazy"><span><b>Videos con avatar</b><small>Sin grabarte</small></span></a>
-      <a href="/formulario?s=logo"><img src="img/servicio-logos.webp" alt="" loading="lazy"><span><b>Logos</b><small>Tu marca, lista para todo</small></span></a>
-      <a href="/formulario?s=foto"><img src="img/producto-despues.webp" alt="" loading="lazy"><span><b>Fotos de producto</b><small>Como de catálogo</small></span></a>
-      <a href="/formulario?s=web"><img src="img/servicio-web.webp" alt="" loading="lazy"><span><b>Páginas web</b><small>Rápidas y a tu medida</small></span></a>
-      <a href="/formulario?s=twin"><img src="img/gemelo-proceso.webp" alt="" loading="lazy"><span><b>Gemelos digitales</b><small>Tu avatar con tu voz</small></span></a>
-      <a href="/formulario?s=apps"><img src="img/app-ejemplo.webp" alt="" loading="lazy"><span><b>Apps a la medida</b><small>Hechas para tu negocio</small></span></a>
-    </div>
-
-    <div class="rox">
-      <img src="img/roxana-presentadora.webp" alt="Roxana, la vocera virtual de AI Creadores" loading="lazy" width="683" height="1024">
-      <div>
-        <h3>Ella es Roxana, y es inteligencia artificial</h3>
-        <p>Es nuestra vocera virtual. Así de natural puede presentar tu negocio en videos para tus redes.</p>
-        <a class="btn w" href="/formulario?s=video">Quiero un video</a>
-      </div>
-    </div>
+<section class="band" aria-label="Lo que hacemos">
+  <div class="row">
+    <span class="chip"><img src="img/servicio-musica.webp" alt="">Canciones</span><span class="chip t">DOWARA</span>
+    <span class="chip"><img src="img/servicio-jingle.webp" alt="">Jingles</span><span class="chip t">STORES</span>
+    <span class="chip"><img src="img/servicio-video.webp" alt="">Videos con avatar</span><span class="chip t">CARS</span>
+    <span class="chip"><img src="img/servicio-logos.webp" alt="">Logos</span><span class="chip t">REAL ESTATE</span>
+    <span class="chip"><img src="img/servicio-musica.webp" alt="">Canciones</span><span class="chip t">DOWARA</span>
+    <span class="chip"><img src="img/servicio-jingle.webp" alt="">Jingles</span><span class="chip t">STORES</span>
+    <span class="chip"><img src="img/servicio-video.webp" alt="">Videos con avatar</span><span class="chip t">CARS</span>
+    <span class="chip"><img src="img/servicio-logos.webp" alt="">Logos</span><span class="chip t">REAL ESTATE</span>
+  </div>
+  <div class="row rev">
+    <span class="chip"><img src="img/producto-despues.webp" alt="">Fotos de producto</span><span class="chip t">AI CREADORES</span>
+    <span class="chip"><img src="img/servicio-web.webp" alt="">Páginas web</span><span class="chip t">DOWARA</span>
+    <span class="chip"><img src="img/gemelo-proceso.webp" alt="">Gemelos digitales</span><span class="chip t">AI CREADORES</span>
+    <span class="chip"><img src="img/app-ejemplo.webp" alt="">Apps a la medida</span><span class="chip t">DOWARA</span>
+    <span class="chip"><img src="img/producto-despues.webp" alt="">Fotos de producto</span><span class="chip t">AI CREADORES</span>
+    <span class="chip"><img src="img/servicio-web.webp" alt="">Páginas web</span><span class="chip t">DOWARA</span>
+    <span class="chip"><img src="img/gemelo-proceso.webp" alt="">Gemelos digitales</span><span class="chip t">AI CREADORES</span>
+    <span class="chip"><img src="img/app-ejemplo.webp" alt="">Apps a la medida</span><span class="chip t">DOWARA</span>
   </div>
 </section>
 
-<section class="sec" id="como" aria-labelledby="comoT">
+<section class="bns" aria-label="Sistemas DOWARA">
   <div class="wrap">
-    <h2 id="comoT">Cómo funciona</h2>
-    <p class="lead">Igual de simple para una tienda que para una canción.</p>
-    <div class="steps">
-      <div class="step"><h3>Eliges qué crear</h3><p>Una tienda, un autolote, un portal de casas o un servicio de AI Creadores.</p></div>
-      <div class="step"><h3>Lo armas, o lo armamos</h3><p>Tus sistemas los preparas tú desde el celular. Los servicios los hacemos nosotros y tú apruebas.</p></div>
-      <div class="step"><h3>Lo compartes y vendes</h3><p>Tu enlace listo para WhatsApp y redes, y tus clientes te escriben directo.</p></div>
-    </div>
+
+    <article class="bn bn-st up">
+      <div class="copy">
+        <span class="eye">DOWARA STORES</span>
+        <h2>Tu tienda, tus clientes, tu dinero.</h2>
+        <p>Tus clientes eligen, arman su carrito y el pedido completo te llega a WhatsApp. Sin comisión por venta.</p>
+        <a class="btn lit" href="https://panel.aicreadores.com/">Crear mi tienda</a>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="phone"><div class="feed">
+          <img src="img/tienda-bolso.webp" alt=""><img src="img/real-cafe.webp" alt=""><img src="img/tienda-camisa.webp" alt=""><img src="img/real-joyeria.webp" alt=""><img src="img/tienda-salsa.webp" alt=""><img src="img/real-cosmetico.webp" alt=""><img src="img/tienda-vasija.webp" alt=""><img src="img/real-tenis.webp" alt="">
+          <img src="img/tienda-bolso.webp" alt=""><img src="img/real-cafe.webp" alt=""><img src="img/tienda-camisa.webp" alt=""><img src="img/real-joyeria.webp" alt=""><img src="img/tienda-salsa.webp" alt=""><img src="img/real-cosmetico.webp" alt=""><img src="img/tienda-vasija.webp" alt=""><img src="img/real-tenis.webp" alt="">
+        </div></div>
+        <div class="float-o"><div class="bub"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></i><span><b>Nuevo pedido</b>Entrega a domicilio</span></div></div>
+      </div>
+    </article>
+
+    <article class="bn bn-re up">
+      <div class="copy">
+        <span class="eye">DOWARA REAL ESTATE</span>
+        <h2>Cada propiedad, en su lugar del mapa.</h2>
+        <p>Venta o renta, con fotos, videos y ubicación. Cada agente de tu equipo atiende a sus clientes.</p>
+        <a class="btn lit" href="https://panelrealestate.aicreadores.com/">Crear mi portal</a>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="map"></div>
+        <i class="ring" style="left:46%;top:44%"></i><i class="pin" style="left:46%;top:44%"></i>
+        <i class="ring" style="left:24%;top:66%;animation-delay:.7s"></i><i class="pin" style="left:24%;top:66%;animation-delay:.7s"></i>
+        <i class="ring" style="left:72%;top:62%;animation-delay:1.4s"></i><i class="pin" style="left:72%;top:62%;animation-delay:1.4s"></i>
+        <i class="ring" style="left:60%;top:80%;animation-delay:2s"></i><i class="pin" style="left:60%;top:80%;animation-delay:2s"></i>
+      </div>
+    </article>
+
+    <article class="bn bn-ca up">
+      <div class="copy">
+        <span class="eye">DOWARA CARS</span>
+        <h2>Tu autolote, a toda velocidad.</h2>
+        <p>Ficha técnica, financiamiento, comparador y prueba de manejo. Las solicitudes te llegan a WhatsApp.</p>
+        <a class="btn lit" href="https://panelautos.aicreadores.com/">Crear mi autolote</a>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="road"></div>
+        <div class="s-cars">
+          <svg viewBox="0 0 320 200"><defs><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#00E5FF"/><stop offset=".6" stop-color="#2F6BFF"/><stop offset="1" stop-color="#FF1FD1"/></linearGradient></defs>
+            <path d="M40 170a120 120 0 0 1 240 0" fill="none" stroke="rgba(167,177,216,.15)" stroke-width="16" stroke-linecap="round"/>
+            <path class="arc" d="M40 170a120 120 0 0 1 240 0" fill="none" stroke="url(#g2)" stroke-width="16" stroke-linecap="round"/>
+            <g class="needle"><line x1="160" y1="170" x2="160" y2="72" stroke="#F5F7FF" stroke-width="5" stroke-linecap="round"/></g>
+            <circle cx="160" cy="170" r="11" fill="#F5F7FF"/>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <article class="bn bn-ai up">
+      <div class="copy">
+        <span class="eye">AI CREADORES</span>
+        <h2>Tú traes la idea, nosotros la inteligencia.</h2>
+        <p>Canciones, jingles, videos con avatar, logos, fotos de producto, páginas web, gemelos digitales y apps a la medida.</p>
+        <a class="btn lit" href="/aicreadores">Ver servicios</a>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="mosaic">
+          <img class="m1" src="img/roxana-presentadora.webp" alt="">
+          <img class="m2" src="img/servicio-musica.webp" alt="">
+          <img class="m3" src="img/servicio-logos.webp" alt="">
+          <span class="lab">Roxana es inteligencia artificial</span>
+        </div>
+      </div>
+    </article>
+
   </div>
 </section>
 
 <section class="end" aria-labelledby="endT">
-  <div class="wrap">
-    <img src="img/dowara-logo.webp" alt="" width="120" height="120">
-    <h2 id="endT">¿Qué quieres crear hoy?</h2>
-    <div class="acts">
-      <a class="btn w" href="#top">Elegir qué crear</a>
-      <a class="btn o" href="/aicreadores#contacto">Escribir por WhatsApp</a>
-    </div>
-  </div>
+  <div class="orb" aria-hidden="true"><div class="glow"></div><div class="r"></div><div class="r r2"></div><img src="img/dowara-logo.webp" alt="" width="512" height="512"></div>
+  <h2 id="endT">¿Qué quieres crear hoy?</h2>
+  <div class="acts"><a class="btn lit" href="#crear">Elegir qué crear</a><a class="btn o" href="/aicreadores#contacto">Escribir por WhatsApp</a></div>
 </section>
 </main>
 
@@ -347,18 +461,71 @@ footer a:hover{color:var(--ink)}
 </footer>
 
 <script>
+(function () {
   document.getElementById('yr').textContent = new Date().getFullYear();
-  // La barra se marca al bajar.
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   var bar = document.getElementById('top');
-  addEventListener('scroll', function () { bar.classList.toggle('sc', scrollY > 8); }, { passive: true });
-  // La luz del logo toma el color de la opción que señalas.
-  var halo = document.getElementById('halo');
-  document.querySelectorAll('#pick a').forEach(function (a) {
-    var c = a.style.getPropertyValue('--c');
-    var on = function () { halo.style.setProperty('--glow', c); };
-    a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
-  });
-  document.getElementById('pick').addEventListener('mouseleave', function () { halo.style.removeProperty('--glow'); });
+  addEventListener('scroll', function () { bar.classList.toggle('sc', scrollY > 10); }, { passive: true });
+
+  var eq = document.getElementById('eq');
+  for (var i = 0; i < 16; i++) { var b = document.createElement('i'); b.style.animationDelay = (-Math.random() * 1.2).toFixed(2) + 's'; b.style.animationDuration = (0.8 + Math.random() * 0.8).toFixed(2) + 's'; eq.appendChild(b); }
+
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
+  document.querySelectorAll('.up').forEach(function (el) { io.observe(el); });
+
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    document.querySelectorAll('.card').forEach(function (c) {
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        c.style.transform = 'perspective(900px) rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 8) + 'deg) translateY(-6px)';
+      });
+      c.addEventListener('pointerleave', function () { c.style.transform = ''; });
+    });
+  }
+
+  // Cintas de luz vivas (canvas). Se pausa cuando no se ve.
+  var cv = document.getElementById('fx'), ctx = cv.getContext('2d');
+  var W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, 1.5), t = 0, run = false, raf = 0, seen = true;
+  var cols = ['#00E5FF', '#2F6BFF', '#8A2BFF', '#FF1FD1', '#FF7A18', '#FFD21F'];
+  var dots = [];
+  function size() {
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    dots = []; var n = Math.round(Math.min(90, W * H / 14000));
+    for (var k = 0; k < n; k++) dots.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + .4, v: Math.random() * .3 + .08, c: cols[k % cols.length] });
+  }
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    var strands = W < 600 ? 4 : 6;
+    for (var s = 0; s < strands; s++) {
+      var g = ctx.createLinearGradient(0, 0, W, 0);
+      g.addColorStop(0, cols[s % 6] + '00'); g.addColorStop(.3, cols[s % 6] + 'aa'); g.addColorStop(.7, cols[(s + 2) % 6] + 'aa'); g.addColorStop(1, cols[(s + 2) % 6] + '00');
+      ctx.strokeStyle = g; ctx.lineWidth = 1.4 + (s % 3); ctx.beginPath();
+      var amp = H * (.08 + s * .025), base = H * (.5 + Math.sin(t * .3 + s) * .06);
+      for (var x = -20; x <= W + 20; x += 14) {
+        var y = base + Math.sin(x * .004 + t * (.6 + s * .12) + s * 1.7) * amp + Math.sin(x * .011 - t * .9 + s) * amp * .35;
+        if (x < 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.shadowBlur = 18; ctx.shadowColor = cols[s % 6]; ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+    for (var d = 0; d < dots.length; d++) {
+      var p = dots[d]; p.y -= p.v; if (p.y < -5) { p.y = H + 5; p.x = Math.random() * W; }
+      ctx.globalAlpha = .55 + Math.sin(t * 2 + d) * .35; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    t += .016;
+    if (run) raf = requestAnimationFrame(frame);
+  }
+  function play() { if (!run && seen && !document.hidden && !reduce) { run = true; raf = requestAnimationFrame(frame); } }
+  function stop() { run = false; cancelAnimationFrame(raf); }
+  size(); addEventListener('resize', size);
+  if (reduce) frame();
+  new IntersectionObserver(function (es) { seen = es[0].isIntersecting; seen ? play() : stop(); }).observe(cv);
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : play(); });
+  play();
+})();
 </script>
 </body>
 </html>
