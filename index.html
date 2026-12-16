@@ -93,7 +93,7 @@ h1,h2,h3{font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.035em;lin
 .notif small{display:flex;justify-content:space-between;font:600 12px Inter,sans-serif;letter-spacing:.02em;color:#5A6080}
 .notif em{font-style:normal;font-weight:500}
 .notif b{font:600 16px Inter,sans-serif}
-@media (max-width:700px){.notif{top:auto;bottom:calc(100% - 50svh);left:auto;right:12px;width:min(250px,calc(100% - 24px));padding:9px 12px 9px 9px;border-radius:16px;gap:10px}.notif img{width:32px;height:32px;border-radius:9px;padding:5px}.notif b{font-size:14px}.notif small{font-size:11px}}
+@media (max-width:700px){.notif{top:auto;bottom:calc(100% - 42svh);left:auto;right:12px;width:min(250px,calc(100% - 24px));padding:9px 12px 9px 9px;border-radius:16px;gap:10px}.notif img{width:32px;height:32px;border-radius:9px;padding:5px}.notif b{font-size:14px}.notif small{font-size:11px}}
 /* ---------- PORTADA CON VIDEO ---------- */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;padding:110px 0 0;background:#02041A}
 .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:settle 1.8s cubic-bezier(.2,.8,.2,1) both}
@@ -105,7 +105,7 @@ h1,h2,h3{font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.035em;lin
 .hero h1{font-size:clamp(46px,6.2vw,96px);line-height:1;letter-spacing:-.045em;font-weight:600;max-width:12ch;background:linear-gradient(100deg,#fff 0 38%,#9FF4FF 45%,#E9B3FF 52%,#fff 60% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(0,0,0,.45));animation:rise 1.1s .25s cubic-bezier(.2,.8,.2,1) both,shine 6s 1.6s ease-in-out infinite}
 @keyframes shine{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}
 .lead{max-width:36ch;margin:0;font:400 clamp(17px,1.45vw,21px)/1.5 Inter,sans-serif;color:rgba(245,247,255,.86);text-wrap:pretty;animation:rise 1.1s .4s cubic-bezier(.2,.8,.2,1) both}
-.scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:720px;margin-top:clamp(8px,2.4vh,22px);animation:rise 1.1s .55s cubic-bezier(.2,.8,.2,1) both}
+.scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%;max-width:900px;margin-top:clamp(8px,2.4vh,22px);animation:rise 1.1s .55s cubic-bezier(.2,.8,.2,1) both}
 .scenes a{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:15px 16px 17px;border-radius:16px;color:rgba(245,247,255,.88);text-decoration:none;font:500 clamp(15px,1.2vw,17px) Inter,sans-serif;background:rgba(2,4,26,.38);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);transition:background .35s,border-color .35s,transform .25s,color .35s}
 .scenes .ic{width:22px;height:22px;flex:none;opacity:.9}
 .scenes b{font-weight:500;flex:1}
@@ -126,8 +126,9 @@ h1,h2,h3{font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.035em;lin
 .bgctl:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 @media (max-width:700px){
   .shade{background:linear-gradient(180deg,rgba(2,4,26,.5) 0%,rgba(2,4,26,0) 14%,rgba(2,4,26,0) 48%,rgba(2,4,26,.55) 66%,rgba(2,4,26,.92) 100%)}
-  .scenes{gap:8px}
-  .scenes a{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 12px 14px;font-size:14.5px}
+  .scenes{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .scenes a{gap:9px;padding:12px 12px 14px;font-size:14.5px}
+  .scenes .ic{width:20px;height:20px}
   .scenes .go{display:none}
   .hero h1{font-size:clamp(38px,10.5vw,52px)}
   .lead{font-size:16px;max-width:32ch}
@@ -377,6 +378,7 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
       <a href="/stores"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b>Tienda</b><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="bar"><i></i></span></a>
       <a href="/cars"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-2 2-1.5-3.7A2 2 0 0 0 15.8 5H8.2a2 2 0 0 0-1.8 1.3L5 10 3 8"/><rect x="3" y="10" width="18" height="8" rx="2"/><path d="M7 14h.01M17 14h.01M5 18v2M19 18v2"/></svg><b>Autolote</b><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="bar"><i></i></span></a>
       <a href="/realestate"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><b>Inmobiliaria</b><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="bar"><i></i></span></a>
+      <a href="/aicreadores"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg><b>AI Creadores</b><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="bar"><i></i></span></a>
     </nav>
   </div>
   <div class="hfoot wrap">
@@ -571,16 +573,23 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
 
   // Video de fondo. La imagen fija se ve siempre; el video solo corre si la persona no pidió menos movimiento ni ahorro de datos.
   var bg = document.getElementById('bgv'), hero = document.querySelector('.hero'), ctl = document.getElementById('bgctl');
-  var links = [].slice.call(document.querySelectorAll('.scenes a')), notif = document.getElementById('notif'), NT = matchMedia('(max-aspect-ratio: 4/5)').matches ? [3.6, 4.95] : [2.6, 4.95];
+  var links = [].slice.call(document.querySelectorAll('.scenes a')), notif = document.getElementById('notif');
   var slow = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
-  var LOOP = 15, SCN = 5, cur = -1;
-  var vert = matchMedia('(max-aspect-ratio: 4/5)').matches;
+  var vert = matchMedia('(max-aspect-ratio: 4/5)').matches, cur = -1;
+  // Dónde empieza cada escena (lo escribe el armado del video). Si no carga, se reparte parejo.
+  var SC = { loop: 25, starts: [0, 6.25, 12.5, 18.75] };
+  // Segundos dentro de la escena de la tienda en que aparece y se va la notificación.
+  var NT = vert ? [3.9, 1.0] : [2.5, 1.0];
+  fetch('img/dowara-fondo-escenas.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j && j[vert ? 'v' : 'h']) SC = j[vert ? 'v' : 'h']; }).catch(function () {});
   if (vert) bg.poster = bg.getAttribute('data-poster-v');
   function mark(t) {
-    var u = (t + .5) % LOOP, i = Math.floor(u / SCN) % links.length;
+    var st = SC.starts, n = Math.min(st.length, links.length), i = 0, u = t % SC.loop;
+    for (var k = 0; k < n; k++) if (u >= st[k]) i = k;
+    var end = i + 1 < n ? st[i + 1] : SC.loop, into = u - st[i], len = end - st[i];
     if (i !== cur) { links.forEach(function (a, k) { a.classList.toggle('on', k === i); }); cur = i; }
-    notif.classList.toggle('on', i === 0 && (u % SCN) > NT[0] && (u % SCN) < NT[1]);
-    links[i].style.setProperty('--p', ((u % SCN) / SCN * 100).toFixed(1) + '%');
+    notif.classList.toggle('on', i === 0 && into > NT[0] && into < len - NT[1]);
+    links[i].style.setProperty('--p', Math.min(100, into / len * 100).toFixed(1) + '%');
   }
   if (!reduce && !slow) {
     var want = true, seenHero = true;

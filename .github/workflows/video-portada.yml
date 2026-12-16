@@ -1,9 +1,14 @@
 # Arma los videos de fondo de la portada a partir de las tomas listadas en
 #   herramientas/tomas-portada.txt   (horizontales, para escritorio)
 #   herramientas/tomas-vertical.txt  (verticales, para celular)
-# Una dirección por línea, en orden. Une las tomas con fundidos de 1 s, cierra
-# el bucle sin salto visible y aclara un poco la imagen. Guarda el resultado en
-# la misma rama. No publica nada.
+# Una línea por toma, en orden:  dirección [velocidad] [pausa_final]
+#   velocidad opcional (por ejemplo 0.85 = cámara lenta suave; 1 = normal).
+#   pausa_final opcional en segundos (0 a 2): cuánto se sostiene el último cuadro.
+# Cada toma se aclara un poco, se alarga un instante al final para que la
+# reacción se vea completa, y se une a la siguiente con un fundido de 1 s.
+# El final empata con el inicio para que el bucle no salte.
+# Guarda los videos y img/dowara-fondo-escenas.json (dónde empieza cada escena).
+# No publica nada.
 name: Video de fondo de la portada
 
 on:
@@ -20,40 +25,55 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Preparar ffmpeg
-        run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+        run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg jq bc >/dev/null
       - name: Armar los bucles
         run: |
           set -e
-          armar () {  # lista ancho alto filtro_de_color carpeta
-            lista=$1; W=$2; H=$3; COLOR=$4; dir=$5
+          F=1; HOLD=0.6
+          armar () {  # lista ancho alto filtro_de_color carpeta clave
+            lista=$1; W=$2; H=$3; COLOR=$4; dir=$5; key=$6
             [ -f "$lista" ] || return 0
             mkdir -p "$dir"; i=0
-            for u in $(grep -E '^https://d8j0ntlcm91z4\.cloudfront\.net/[A-Za-z0-9_/.-]+\.mp4$' "$lista"); do
-              curl -fsSL --max-filesize 200000000 -o "$dir/c$i.mp4" "$u"; i=$((i+1))
-            done
+            while read -r u sp hd; do
+              echo "$u" | grep -Eq '^https://d8j0ntlcm91z4\.cloudfront\.net/[A-Za-z0-9_/.-]+\.mp4$' || continue
+              sp=${sp:-1}
+              echo "$sp" | grep -Eq '^(0\.[5-9][0-9]*|1(\.0+)?)$' || sp=1
+              hd=${hd:-$HOLD}
+              echo "$hd" | grep -Eq '^[0-2](\.[0-9]+)?$' || hd=$HOLD
+              curl -fsSL --max-filesize 200000000 -o "$dir/raw$i.mp4" "$u"
+              ffmpeg -nostdin -y -loglevel error -i "$dir/raw$i.mp4" -an -vf "setpts=PTS/$sp,tpad=stop_mode=clone:stop_duration=$hd,framerate=fps=30,scale=$W:$H:force_original_aspect_ratio=increase:flags=lanczos,crop=$W:$H,$COLOR,format=yuv420p,setsar=1" -c:v libx264 -preset fast -crf 14 "$dir/c$i.mp4"
+              i=$((i+1))
+            done < "$lista"
             n=$i; [ "$n" -ge 2 ] || { echo "Faltan tomas en $lista"; exit 1; }
-            D=6; F=1; inputs=""
-            for k in $(seq 0 $((n-1))); do inputs="$inputs -t $D -i $dir/c$k.mp4"; done
-            inputs="$inputs -t $D -i $dir/c0.mp4"
-            fc=""
-            for k in $(seq 0 $n); do fc="$fc[$k:v]scale=$W:$H:force_original_aspect_ratio=increase:flags=lanczos,crop=$W:$H,fps=30,$COLOR,format=yuv420p,setsar=1[v$k];"; done
-            prev="v0"
-            for k in $(seq 1 $n); do off=$(( k*(D-F) )); fc="$fc[$prev][v$k]xfade=transition=fade:duration=$F:offset=$off[x$k];"; prev="x$k"; done
-            end=$(( n*(D-F) + F ))
+            durs=(); for k in $(seq 0 $((n-1))); do durs+=($(ffprobe -v error -show_entries format=duration -of csv=p=0 "$dir/c$k.mp4")); done
+            inputs=""; for k in $(seq 0 $((n-1))); do inputs="$inputs -i $dir/c$k.mp4"; done
+            inputs="$inputs -i $dir/c0.mp4"
+            fc=""; prev="0:v"; acc=0; starts="0"
+            for k in $(seq 1 $n); do
+              acc=$(printf "%.3f" $(echo "$acc + ${durs[$((k-1))]} - $F" | bc -l))
+              fc="$fc[$prev][$k:v]xfade=transition=fade:duration=$F:offset=$acc[x$k];"; prev="x$k"
+              if [ "$k" -lt "$n" ]; then starts="$starts,$(printf "%.3f" $(echo "$acc - $F + $F/2" | bc -l))"; fi
+            done
+            end=$(printf "%.3f" $(echo "$acc + $F" | bc -l))
+            loop=$(printf "%.3f" $(echo "$end - $F" | bc -l))
             fc="$fc[$prev]trim=start=$F:end=$end,setpts=PTS-STARTPTS[out]"
             ffmpeg -y -loglevel error $inputs -filter_complex "$fc" -map "[out]" -an -c:v libx264 -preset slow -crf 21 -profile:v high -pix_fmt yuv420p -movflags +faststart "$dir/out.mp4"
+            echo "\"$key\":{\"loop\":$loop,\"starts\":[$starts]}" > "$dir/meta.txt"
           }
-          armar herramientas/tomas-portada.txt 1920 1080 "eq=gamma=1.22:brightness=0.03:contrast=1.04:saturation=1.08,unsharp=5:5:0.4" /tmp/h
-          armar herramientas/tomas-vertical.txt 1080 1920 "eq=gamma=1.06:saturation=1.05,unsharp=5:5:0.5" /tmp/v
+          armar herramientas/tomas-portada.txt 1920 1080 "eq=gamma=1.22:brightness=0.03:contrast=1.04:saturation=1.08,unsharp=5:5:0.4" /tmp/h h
+          armar herramientas/tomas-vertical.txt 720 1280 "eq=gamma=1.06:saturation=1.05,unsharp=5:5:0.5" /tmp/v v
           if [ -f /tmp/h/out.mp4 ]; then
-            ffmpeg -y -loglevel error -i /tmp/h/out.mp4 -an -c:v libx264 -preset slow -crf 22 -movflags +faststart img/dowara-fondo-1080.mp4
+            ffmpeg -y -loglevel error -i /tmp/h/out.mp4 -an -c:v libx264 -preset slow -crf 24 -movflags +faststart img/dowara-fondo-1080.mp4
             ffmpeg -y -loglevel error -i /tmp/h/out.mp4 -an -c:v libx264 -preset slow -crf 25 -vf scale=1280:720:flags=lanczos -movflags +faststart img/dowara-fondo-720.mp4
             ffmpeg -y -loglevel error -i /tmp/h/out.mp4 -frames:v 1 -q:v 3 img/dowara-fondo.jpg
           fi
           if [ -f /tmp/v/out.mp4 ]; then
-            ffmpeg -y -loglevel error -i /tmp/v/out.mp4 -an -c:v libx264 -preset slow -crf 24 -movflags +faststart img/dowara-fondo-vertical.mp4
-            ffmpeg -y -loglevel error -i /tmp/v/out.mp4 -frames:v 1 -q:v 3 -vf scale=720:1280 img/dowara-fondo-vertical.jpg
+            ffmpeg -y -loglevel error -i /tmp/v/out.mp4 -an -c:v libx264 -preset slow -crf 25 -movflags +faststart img/dowara-fondo-vertical.mp4
+            ffmpeg -y -loglevel error -i /tmp/v/out.mp4 -frames:v 1 -q:v 3 img/dowara-fondo-vertical.jpg
           fi
+          parts=""; for f in /tmp/h/meta.txt /tmp/v/meta.txt; do if [ -f "$f" ]; then parts="$parts${parts:+,}$(cat $f)"; fi; done
+          echo "{$parts}" | jq . > img/dowara-fondo-escenas.json
+          cat img/dowara-fondo-escenas.json
           ls -la img/dowara-fondo*
       - name: Guardar en la rama
         run: |
