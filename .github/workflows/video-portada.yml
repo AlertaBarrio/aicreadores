@@ -16,7 +16,7 @@ name: Video de fondo de la portada
 
 on:
   push:
-    paths: ['herramientas/tomas-portada.txt', 'herramientas/tomas-vertical.txt']
+    paths: ['herramientas/tomas-portada.txt', 'herramientas/tomas-vertical.txt', 'herramientas/tarjeta.py', 'herramientas/tarjeta-app.png']
     branches-ignore: [main]
 
 permissions:

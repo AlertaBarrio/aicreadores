@@ -1,4 +1,4 @@
-"""Coloca una tarjeta (PNG con transparencia) sobre la pantalla de una toma.
+"""Coloca una tarjeta (PNG con transparencia) sobre la pantalla de una toma de video.
 
 Uso: python3 tarjeta.py entrada.mp4 salida.mp4 tarjeta.png X Y ANCHO SEGUNDO
 
