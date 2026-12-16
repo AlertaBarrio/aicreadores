@@ -42,7 +42,6 @@ def main():
 
     ref = None
     k_open = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))
-    k_grow = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
     k_fill = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))
     i = 0
     while True:
@@ -52,6 +51,7 @@ def main():
         roi = frame[y:y + h, x:x + w]
         t = i / fps
         if ref is None or t < t0:
+            ref_raw = roi.astype(np.float32)
             ref = cv2.GaussianBlur(roi, (5, 5), 0)
         f = min(1.0, max(0.0, (t - t0) / 0.35))
         if f > 0:
@@ -63,10 +63,13 @@ def main():
             cnts, _ = cv2.findContours(occ, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
             occ = np.zeros_like(occ)
             cv2.drawContours(occ, [c for c in cnts if cv2.contourArea(c) > 400], -1, 255, cv2.FILLED)
-            occ = cv2.dilate(occ, k_grow, iterations=1)
-            occ = cv2.GaussianBlur(occ, (7, 7), 0).astype(np.float32) / 255.0
+            occ = cv2.GaussianBlur(occ, (5, 5), 0).astype(np.float32) / 255.0
             a = (alpha * f * (1.0 - occ))[:, :, None]
-            roi[:] = (rgb * a + roi.astype(np.float32) * (1.0 - a)).astype(np.uint8)
+            # Cambia solo la parte de pantalla: en los bordes del brazo o la mano,
+            # donde el cuadro mezcla piel y pantalla, la pantalla se reemplaza por
+            # la tarjeta sin dejar un halo del color de fondo.
+            out = roi.astype(np.float32) + a * (rgb - ref_raw)
+            roi[:] = np.clip(out, 0, 255).astype(np.uint8)
         enc.stdin.write(frame.tobytes())
         i += 1
 
