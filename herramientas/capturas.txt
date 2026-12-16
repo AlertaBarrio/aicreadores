@@ -1,0 +1,6 @@
+market.html
+fashion.html
+tech.html
+bienes-raices.html
+bienes-raices-casa-noble.html
+detalle-propiedad.html
