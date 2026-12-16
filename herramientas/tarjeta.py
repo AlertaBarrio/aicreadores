@@ -43,6 +43,7 @@ def main():
     ref = None
     k_open = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))
     k_grow = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+    k_fill = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))
     i = 0
     while True:
         ok, frame = cap.read()
@@ -55,9 +56,13 @@ def main():
         f = min(1.0, max(0.0, (t - t0) / 0.35))
         if f > 0:
             diff = cv2.absdiff(cv2.GaussianBlur(roi, (5, 5), 0), ref).max(axis=2)
-            occ = (diff > 45).astype(np.uint8) * 255
+            occ = (diff > 30).astype(np.uint8) * 255
             occ = cv2.morphologyEx(occ, cv2.MORPH_OPEN, k_open)
-            occ = cv2.morphologyEx(occ, cv2.MORPH_CLOSE, k_open)
+            occ = cv2.morphologyEx(occ, cv2.MORPH_CLOSE, k_fill)
+            # Rellena los huecos dentro de la silueta (manga de color parecido a la pantalla).
+            cnts, _ = cv2.findContours(occ, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            occ = np.zeros_like(occ)
+            cv2.drawContours(occ, [c for c in cnts if cv2.contourArea(c) > 400], -1, 255, cv2.FILLED)
             occ = cv2.dilate(occ, k_grow, iterations=1)
             occ = cv2.GaussianBlur(occ, (7, 7), 0).astype(np.float32) / 255.0
             a = (alpha * f * (1.0 - occ))[:, :, None]
