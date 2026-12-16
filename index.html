@@ -17,9 +17,9 @@ html:not(.ok) main *{animation-play-state:paused!important}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DOWARA · ¿Qué quieres crear?</title>
 <script>
-  /* Enlaces viejos de aicreadores.com (#contacto, #acceso, #servicios…) siguen llevando a su sección. */
+  /* Enlaces viejos de aicreadores.com (#contacto, #servicios…) siguen llevando a su sección. */
   (function () {
-    var old = ['acceso','avatares','contacto','cotizador','equipo','inicio','politica','preguntas','proceso','productos','proyectos','real','servicios','total'];
+    var old = ['avatares','contacto','cotizador','equipo','inicio','politica','preguntas','proceso','productos','proyectos','real','servicios','total'];
     function go() { var h = location.hash.slice(1); if (old.indexOf(h) >= 0) location.replace('/aicreadores#' + h); }
     go(); addEventListener('hashchange', go);
   })();
@@ -190,6 +190,10 @@ h1,h2,h3{font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.035em;lin
 .bub i svg{width:20px;height:20px;color:#fff}
 @keyframes pop{0%,12%{opacity:0;transform:translateY(20px) scale(.9)}20%,80%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-10px)}}
 
+.s-ph .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.s-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,10,40,.55))}
+.card:hover .s-ph .ph{transform:scale(1.04)}
+.s-ph .tag{z-index:1}
 .s-re{perspective:700px}
 .s-re .map{position:absolute;inset:-40% -20% -10%;transform:rotateX(58deg);background:
   linear-gradient(90deg,rgba(167,177,216,.16) 1px,transparent 1px) 0 0/46px 46px,
@@ -354,6 +358,29 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
 @media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr;gap:30px 20px}.fb{grid-column:1/-1}}
 @media (max-width:420px){.fgrid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.up{opacity:1;transform:none}}
+
+.acc{width:min(420px,calc(100% - 28px));margin:auto;padding:0;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:#0A0D2A;color:#F5F7FF;font-family:Inter,sans-serif}
+.acc::backdrop{background:rgba(1,4,24,.78);backdrop-filter:blur(6px)}
+.acc[open]{animation:accIn .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes accIn{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.acc-in{position:relative;padding:30px 22px 22px;display:grid;gap:12px;text-align:center}
+.acc-in::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:24px 24px 0 0;background:linear-gradient(90deg,#00E5FF,#8A2BFF,#FF1FD1,#FFB21F)}
+.acc-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.07);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.acc-logo{justify-self:center;width:52px;height:52px}
+.acc h2{margin:0;font:600 24px/1.2 Inter,sans-serif;letter-spacing:-.02em}
+.acc-sub{margin:-4px 0 6px;color:rgba(245,247,255,.66);font-size:14.5px}
+.acc-main{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;text-align:left;text-decoration:none;color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);transition:transform .2s,border-color .2s,background .2s}
+.acc-main:hover,.acc-main:focus-visible{transform:translateY(-1px);border-color:rgba(0,229,255,.6);background:rgba(255,255,255,.08)}
+.acc-main svg{flex:none;width:22px;height:22px;color:#9FF4FF}
+.acc-main span{flex:1;min-width:0}
+.acc-main b{display:block;font-weight:600;font-size:15.5px}
+.acc-main small{color:rgba(245,247,255,.7);font-size:13px}
+.acc-main em{font-style:normal;font-size:24px;color:rgba(245,247,255,.5)}
+.acc-team{border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:12px;text-align:left}
+.acc-team summary{cursor:pointer;color:rgba(245,247,255,.6);font-size:13.5px;font-weight:500;list-style:none;text-align:center}
+.acc-team summary::-webkit-details-marker{display:none}
+.acc-team a{display:block;padding:11px 14px;margin-top:8px;border-radius:12px;border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;font-size:14px}
+.acc-team a:hover{border-color:rgba(0,229,255,.55)}
 </style>
 </head>
 <body>
@@ -363,7 +390,7 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="DOWARA, inicio"><img src="img/dowara-logo.webp" alt="" width="40" height="40"><b>DOWARA</b></a>
-    <a class="btn sm o" href="/aicreadores#acceso">Acceso</a>
+    <a class="btn sm o" href="#acceso">Acceso</a>
   </div>
 </header>
 
@@ -411,38 +438,30 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
       </div>
     </a>
 
+    
+    <a class="card up" href="/cars" style="--c:#2F6BFF;--c2:#00E5FF">
+      <div class="in">
+        <div class="scene s-cars s-ph" aria-hidden="true">
+          <img class="ph" src="img/escena-autolote.webp" alt="" loading="lazy" width="1000" height="562">
+        </div>
+        <div class="txt">
+          <h3><small>DOWARA</small>Autolote</h3>
+          <p>Tu autolote en línea, con la ficha completa de cada vehículo.</p>
+          <div class="go"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Crear mi autolote</div>
+        </div>
+      </div>
+    </a>
+
     <a class="card up" href="/realestate" style="--c:#B26BFF;--c2:#FF1FD1">
       <div class="in">
-        <div class="scene s-re" aria-hidden="true">
-          <div class="map"></div>
-          <i class="ring" style="left:58%;top:52%"></i><i class="pin" style="left:58%;top:52%"></i>
-          <i class="ring" style="left:28%;top:70%;animation-delay:.8s"></i><i class="pin" style="left:28%;top:70%;animation-delay:.8s"></i>
-          <i class="ring" style="left:80%;top:76%;animation-delay:1.6s"></i><i class="pin" style="left:80%;top:76%;animation-delay:1.6s"></i>
+        <div class="scene s-re s-ph" aria-hidden="true">
+          <img class="ph" src="img/escena-inmobiliaria.webp" alt="" loading="lazy" width="1000" height="562" style="object-position:50% 20%">
           <div class="tag"><b>Casa en venta</b>3 cuartos · 2 baños</div>
         </div>
         <div class="txt">
           <h3><small>DOWARA</small>Inmobiliaria</h3>
           <p>Tus propiedades con mapa, fotos, videos y tu equipo.</p>
           <div class="go"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Crear mi portal</div>
-        </div>
-      </div>
-    </a>
-
-    <a class="card up" href="/cars" style="--c:#2F6BFF;--c2:#00E5FF">
-      <div class="in">
-        <div class="scene s-cars" aria-hidden="true">
-          <svg viewBox="0 0 320 200"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#00E5FF"/><stop offset=".6" stop-color="#2F6BFF"/><stop offset="1" stop-color="#FF1FD1"/></linearGradient></defs>
-            <path d="M40 170a120 120 0 0 1 240 0" fill="none" stroke="rgba(167,177,216,.15)" stroke-width="16" stroke-linecap="round"/>
-            <path class="arc" d="M40 170a120 120 0 0 1 240 0" fill="none" stroke="url(#g1)" stroke-width="16" stroke-linecap="round"/>
-            <g class="needle"><line x1="160" y1="170" x2="160" y2="72" stroke="#F5F7FF" stroke-width="5" stroke-linecap="round"/></g>
-            <circle cx="160" cy="170" r="11" fill="#F5F7FF"/>
-            <text class="lbl" x="160" y="140" text-anchor="middle">KM/H</text>
-          </svg>
-        </div>
-        <div class="txt">
-          <h3><small>DOWARA</small>Autolote</h3>
-          <p>Tu autolote en línea, con la ficha completa de cada vehículo.</p>
-          <div class="go"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Crear mi autolote</div>
         </div>
       </div>
     </a>
@@ -519,7 +538,7 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
 <section class="end" aria-labelledby="endT">
   <div class="orb" aria-hidden="true"><div class="glow"></div><div class="r"></div><div class="r r2"></div><img src="img/dowara-logo.webp" alt="" width="512" height="512"></div>
   <h2 id="endT">¿Qué quieres crear hoy?</h2>
-  <div class="acts"><a class="btn lit" href="#crear">Elegir qué crear</a><a class="btn o" href="/aicreadores#contacto">Escribir por WhatsApp</a></div>
+  <div class="acts"><a class="btn lit" href="#crear">Elegir qué crear</a><a class="btn o" href="https://wa.me/50489979694?text=Hola%20DOWARA" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
 </section>
 </main>
 <a class="totop" id="totop" href="#q" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
@@ -531,7 +550,7 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
       <p>Herramientas sencillas y poderosas para hacer crecer tu negocio o hacer realidad la idea que tienes en mente.</p>
     </div>
     <nav aria-label="Productos"><b>Productos</b><a href="/stores">Tienda</a><a href="/cars">Autolote</a><a href="/realestate">Inmobiliaria</a></nav>
-    <nav aria-label="DOWARA"><b>DOWARA</b><a href="/aicreadores">AI Creadores</a><a href="/aicreadores#acceso">Acceso</a><a href="mailto:hola@dowara.com">hola@dowara.com</a></nav>
+    <nav aria-label="DOWARA"><b>DOWARA</b><a href="/aicreadores">AI Creadores</a><a href="#acceso">Acceso</a><a href="https://wa.me/50489979694" target="_blank" rel="noopener">WhatsApp 8997-9694</a><a href="mailto:hola@dowara.com">hola@dowara.com</a></nav>
     <nav aria-label="Legal"><b>Legal</b><a href="/legal/terminos-ai-store">Términos de tiendas y autolotes</a><a href="/legal/terminos-realestate">Términos de inmobiliarias</a><a href="/legal/privacidad">Privacidad</a><a href="/legal/uso-aceptable">Uso aceptable</a><a href="/legal">Todos los documentos</a></nav>
   </div>
   <div class="wrap fbot"><span>© <span id="yr">2026</span> DOWARA</span></div>
@@ -613,5 +632,7 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
   } else { links[0].classList.add('on'); links[0].style.setProperty('--p', '100%'); }
 })();
 </script>
+<dialog class="acc" id="acceso" aria-labelledby="accT"><div class="acc-in"><button type="button" class="acc-x" data-close aria-label="Cerrar">×</button><img class="acc-logo" src="img/dowara-logo.webp" alt="" width="52" height="52"><h2 id="accT">Acceso</h2><p class="acc-sub">Entra con tu cuenta de Google. No te pedimos contraseña.</p><a class="acc-main" href="https://panel.aicreadores.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span><b>Mi tienda</b><small>Sube productos, mira tus pedidos y tus ventas.</small></span><em aria-hidden="true">›</em></a><a class="acc-main" href="https://panelautos.aicreadores.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5v5Z"/><path d="M5 12h14"/><circle cx="8" cy="15" r=".6"/><circle cx="16" cy="15" r=".6"/><path d="M6 17v2M18 17v2"/></svg><span><b>Mi autolote</b><small>Sube tus vehículos y mira tus solicitudes.</small></span><em aria-hidden="true">›</em></a><a class="acc-main" href="https://panelrealestate.aicreadores.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/></svg><span><b>Mi inmobiliaria</b><small>Publica tus propiedades y mira quién te escribe.</small></span><em aria-hidden="true">›</em></a><details class="acc-team"><summary>Equipo DOWARA</summary><a href="admin/">Administración de la web</a><a href="https://panel.aicreadores.com/admin">Administración de tiendas</a><a href="https://panelautos.aicreadores.com/admin">Administración de autolotes</a><a href="https://panelrealestate.aicreadores.com/admin">Administración de inmobiliarias</a></details></div></dialog>
+<script>(function(){var d=document.getElementById('acceso');if(!d||!d.showModal)return;function o(){if(!d.open)d.showModal()}document.addEventListener('click',function(e){var a=e.target.closest('a[href="#acceso"]');if(a){e.preventDefault();history.replaceState(null,'','#acceso');o()}});d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-close]'))d.close()});d.addEventListener('close',function(){if(location.hash==='#acceso')history.replaceState(null,'',location.pathname+location.search)});function c(){if(location.hash==='#acceso')o()}addEventListener('hashchange',c);c();})();</script>
 </body>
 </html>
