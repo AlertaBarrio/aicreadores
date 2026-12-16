@@ -571,7 +571,7 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
 
   // Video de fondo. La imagen fija se ve siempre; el video solo corre si la persona no pidió menos movimiento ni ahorro de datos.
   var bg = document.getElementById('bgv'), hero = document.querySelector('.hero'), ctl = document.getElementById('bgctl');
-  var links = [].slice.call(document.querySelectorAll('.scenes a')), notif = document.getElementById('notif'), NT = [1.6, 4.6];
+  var links = [].slice.call(document.querySelectorAll('.scenes a')), notif = document.getElementById('notif'), NT = matchMedia('(max-aspect-ratio: 4/5)').matches ? [3.6, 4.95] : [2.6, 4.95];
   var slow = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
   var LOOP = 15, SCN = 5, cur = -1;
   var vert = matchMedia('(max-aspect-ratio: 4/5)').matches;
