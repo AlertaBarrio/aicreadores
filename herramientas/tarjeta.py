@@ -3,7 +3,8 @@
 Uso: python3 tarjeta.py entrada.mp4 salida.mp4 tarjeta.png X Y ANCHO SEGUNDO
 
 La tarjeta aparece en SEGUNDO con un fundido corto. La cámara de la toma
-debe estar fija: el primer cuadro sirve de referencia de la pantalla limpia,
+debe estar fija: el cuadro justo antes de SEGUNDO sirve de referencia de la
+pantalla limpia,
 y donde algo pasa por delante (un brazo, una mano) la tarjeta se oculta, así
 lo que está frente a la pantalla queda por delante del mensaje.
 """
@@ -40,16 +41,18 @@ def main():
         stdin=subprocess.PIPE)
 
     ref = None
-    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))
+    k_open = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))
+    k_grow = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
     i = 0
     while True:
         ok, frame = cap.read()
         if not ok:
             break
         roi = frame[y:y + h, x:x + w]
-        if ref is None:
+        t = i / fps
+        if ref is None or t < t0:
             ref = cv2.GaussianBlur(roi, (5, 5), 0)
-        f = min(1.0, max(0.0, (i / fps - t0) / 0.35))
+        f = min(1.0, max(0.0, (t - t0) / 0.35))
         if f > 0:
             diff = cv2.absdiff(cv2.GaussianBlur(roi, (5, 5), 0), ref).max(axis=2)
             occ = (diff > 40).astype(np.uint8) * 255
