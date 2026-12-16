@@ -86,6 +86,14 @@ h1,h2,h3{font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.035em;lin
 .totop.on{opacity:1;transform:none;pointer-events:auto}
 .totop svg{width:20px;height:20px}
 .totop:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.notif{position:absolute;z-index:3;top:clamp(90px,14vh,130px);right:clamp(16px,4vw,64px);display:flex;align-items:center;gap:12px;width:min(340px,calc(100% - 32px));padding:12px 16px 12px 12px;border-radius:20px;background:rgba(248,249,255,.82);color:#0B1030;backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 18px 50px rgba(0,0,0,.35);opacity:0;transform:translateY(-14px) scale(.97);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.9,.25,1.2);pointer-events:none}
+.notif.on{opacity:1;transform:none}
+.notif img{width:40px;height:40px;border-radius:11px;background:#02041A;padding:6px;flex:none}
+.notif span{display:grid;gap:2px;flex:1}
+.notif small{display:flex;justify-content:space-between;font:600 12px Inter,sans-serif;letter-spacing:.02em;color:#5A6080}
+.notif em{font-style:normal;font-weight:500}
+.notif b{font:600 16px Inter,sans-serif}
+@media (max-width:700px){.notif{top:78px;left:50%;right:auto;transform:translate(-50%,-14px) scale(.97)}.notif.on{transform:translate(-50%,0)}}
 /* ---------- PORTADA CON VIDEO ---------- */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;padding:110px 0 0;background:#02041A}
 .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:settle 1.8s cubic-bezier(.2,.8,.2,1) both}
@@ -361,6 +369,7 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
 <section class="hero" aria-labelledby="q">
   <video class="bgv" id="bgv" muted loop playsinline preload="none" poster="img/dowara-fondo.jpg" data-poster-v="img/dowara-fondo-vertical.jpg" aria-hidden="true"></video>
   <div class="shade" aria-hidden="true"></div>
+  <div class="notif" id="notif" aria-hidden="true"><img src="img/dowara-logo.webp" alt="" width="40" height="40"><span><small>DOWARA <em>ahora</em></small><b>Tienes un pedido</b></span></div>
   <div class="wrap hcore">
     <h1 id="q">¿Qué quieres crear?</h1>
     <p class="lead">Herramientas sencillas y poderosas para hacer crecer tu negocio o hacer realidad la idea que tienes en mente.</p>
@@ -562,14 +571,15 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
 
   // Video de fondo. La imagen fija se ve siempre; el video solo corre si la persona no pidió menos movimiento ni ahorro de datos.
   var bg = document.getElementById('bgv'), hero = document.querySelector('.hero'), ctl = document.getElementById('bgctl');
-  var links = [].slice.call(document.querySelectorAll('.scenes a'));
+  var links = [].slice.call(document.querySelectorAll('.scenes a')), notif = document.getElementById('notif'), NT = [1.6, 4.6];
   var slow = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
-  var LOOP = 12, SCN = 4, cur = -1;
+  var LOOP = 15, SCN = 5, cur = -1;
   var vert = matchMedia('(max-aspect-ratio: 4/5)').matches;
   if (vert) bg.poster = bg.getAttribute('data-poster-v');
   function mark(t) {
     var u = (t + .5) % LOOP, i = Math.floor(u / SCN) % links.length;
     if (i !== cur) { links.forEach(function (a, k) { a.classList.toggle('on', k === i); }); cur = i; }
+    notif.classList.toggle('on', i === 0 && (u % SCN) > NT[0] && (u % SCN) < NT[1]);
     links[i].style.setProperty('--p', ((u % SCN) / SCN * 100).toFixed(1) + '%');
   }
   if (!reduce && !slow) {

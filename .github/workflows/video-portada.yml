@@ -32,7 +32,7 @@ jobs:
               curl -fsSL --max-filesize 200000000 -o "$dir/c$i.mp4" "$u"; i=$((i+1))
             done
             n=$i; [ "$n" -ge 2 ] || { echo "Faltan tomas en $lista"; exit 1; }
-            D=5; F=1; inputs=""
+            D=6; F=1; inputs=""
             for k in $(seq 0 $((n-1))); do inputs="$inputs -t $D -i $dir/c$k.mp4"; done
             inputs="$inputs -t $D -i $dir/c0.mp4"
             fc=""
