@@ -1,0 +1,26 @@
+# Descarga para revisión las imágenes o videos listados en herramientas/revisar.txt
+# (solo direcciones de d8j0ntlcm91z4.cloudfront.net) y los guarda en la rama.
+# Solo corre fuera de main. No publica nada.
+name: Traer archivos para revisar
+on:
+  push:
+    paths: ['herramientas/revisar.txt']
+    branches-ignore: [main]
+permissions:
+  contents: write
+jobs:
+  traer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar
+        run: |
+          mkdir -p revisar
+          while read -r u; do
+            echo "$u" | grep -Eq '^https://d8j0ntlcm91z4\.cloudfront\.net/[A-Za-z0-9_/.-]+\.(png|jpg|jpeg|webp|mp4)$' || continue
+            curl -fsSL --max-filesize 100000000 -o "revisar/$(basename "$u")" "$u"
+          done < herramientas/revisar.txt
+          ls -la revisar
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add revisar && { git diff --cached --quiet || { git commit -m "Archivos para revisar" && git push; }; }
