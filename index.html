@@ -94,6 +94,7 @@ h1,h2,h3{font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.035em;lin
 .notif em{font-style:normal;font-weight:500}
 .notif b{font:600 16px Inter,sans-serif}
 @media (max-width:700px){.notif{top:auto;bottom:calc(100% - 42svh);left:auto;right:12px;width:min(250px,calc(100% - 24px));padding:9px 12px 9px 9px;border-radius:16px;gap:10px}.notif img{width:32px;height:32px;border-radius:9px;padding:5px}.notif b{font-size:14px}.notif small{font-size:11px}}
+@media (max-width:700px){#notif2{bottom:auto;top:37svh;width:min(178px,calc(100% - 24px))}#notif2 b{font-size:13px;line-height:1.25}}
 /* ---------- PORTADA CON VIDEO ---------- */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;padding:110px 0 0;background:#02041A}
 .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:settle 1.8s cubic-bezier(.2,.8,.2,1) both}
@@ -371,6 +372,7 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
   <video class="bgv" id="bgv" muted loop playsinline preload="none" poster="img/dowara-fondo.jpg" data-poster-v="img/dowara-fondo-vertical.jpg" aria-hidden="true"></video>
   <div class="shade" aria-hidden="true"></div>
   <div class="notif" id="notif" aria-hidden="true"><img src="img/dowara-logo.webp" alt="" width="40" height="40"><span><small>DOWARA <em>ahora</em></small><b>Tienes un pedido</b></span></div>
+  <div class="notif" id="notif2" aria-hidden="true"><img src="img/dowara-logo.webp" alt="" width="40" height="40"><span><small>DOWARA <em>ahora</em></small><b>Tu app está lista para ser publicada</b></span></div>
   <div class="wrap hcore">
     <h1 id="q">¿Qué quieres crear?</h1>
     <p class="lead">Herramientas sencillas y poderosas para hacer crecer tu negocio o hacer realidad la idea que tienes en mente.</p>
@@ -573,13 +575,16 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
 
   // Video de fondo. La imagen fija se ve siempre; el video solo corre si la persona no pidió menos movimiento ni ahorro de datos.
   var bg = document.getElementById('bgv'), hero = document.querySelector('.hero'), ctl = document.getElementById('bgctl');
-  var links = [].slice.call(document.querySelectorAll('.scenes a')), notif = document.getElementById('notif');
+  var links = [].slice.call(document.querySelectorAll('.scenes a')), notif = document.getElementById('notif'), notif2 = document.getElementById('notif2');
   var slow = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
   var vert = matchMedia('(max-aspect-ratio: 4/5)').matches, cur = -1;
   // Dónde empieza cada escena (lo escribe el armado del video). Si no carga, se reparte parejo.
   var SC = { loop: 25, starts: [0, 6.25, 12.5, 18.75] };
   // Segundos dentro de la escena de la tienda en que aparece y se va la notificación.
   var NT = vert ? [3.9, 1.0] : [2.5, 1.0];
+  // En celular la pantalla de la escena de AI Creadores queda detrás del título,
+  // así que el mensaje también sale como notificación (en escritorio se lee en la pantalla).
+  var NT2 = [2.1, 1.0];
   fetch('img/dowara-fondo-escenas.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) { if (j && j[vert ? 'v' : 'h']) SC = j[vert ? 'v' : 'h']; }).catch(function () {});
   if (vert) bg.poster = bg.getAttribute('data-poster-v');
@@ -589,6 +594,7 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
     var end = i + 1 < n ? st[i + 1] : SC.loop, into = u - st[i], len = end - st[i];
     if (i !== cur) { links.forEach(function (a, k) { a.classList.toggle('on', k === i); }); cur = i; }
     notif.classList.toggle('on', i === 0 && into > NT[0] && into < len - NT[1]);
+    notif2.classList.toggle('on', vert && i === 3 && into > NT2[0] && into < len - NT2[1]);
     links[i].style.setProperty('--p', Math.min(100, into / len * 100).toFixed(1) + '%');
   }
   if (!reduce && !slow) {
