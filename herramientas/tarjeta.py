@@ -68,8 +68,13 @@ def main():
             # Cambia solo la parte de pantalla: en los bordes del brazo o la mano,
             # donde el cuadro mezcla piel y pantalla, la pantalla se reemplaza por
             # la tarjeta sin dejar un halo del color de fondo.
-            out = roi.astype(np.float32) + a * (rgb - ref_raw)
-            roi[:] = np.clip(out, 0, 255).astype(np.uint8)
+            cur = roi.astype(np.float32)
+            solid = rgb * a + cur * (1.0 - a)
+            edge = cur + a * (rgb - ref_raw)
+            # Tarjeta sólida donde la pantalla está libre; mezcla fina solo junto
+            # a lo que pasa por delante.
+            wt = np.clip(cv2.GaussianBlur(occ, (21, 21), 0) * 4.0, 0.0, 1.0)[:, :, None]
+            roi[:] = np.clip(solid * (1.0 - wt) + edge * wt, 0, 255).astype(np.uint8)
         enc.stdin.write(frame.tobytes())
         i += 1
 
