@@ -41,7 +41,7 @@ jobs:
               hd=${hd:-$HOLD}
               echo "$hd" | grep -Eq '^[0-2](\.[0-9]+)?$' || hd=$HOLD
               curl -fsSL --max-filesize 200000000 -o "$dir/raw$i.mp4" "$u"
-              ffmpeg -y -loglevel error -i "$dir/raw$i.mp4" -an -vf "setpts=PTS/$sp,framerate=fps=30,scale=$W:$H:force_original_aspect_ratio=increase:flags=lanczos,crop=$W:$H,$COLOR,tpad=stop_mode=clone:stop_duration=$hd,format=yuv420p,setsar=1" -c:v libx264 -preset fast -crf 14 "$dir/c$i.mp4"
+              ffmpeg -nostdin -y -loglevel error -i "$dir/raw$i.mp4" -an -vf "setpts=PTS/$sp,framerate=fps=30,scale=$W:$H:force_original_aspect_ratio=increase:flags=lanczos,crop=$W:$H,$COLOR,tpad=stop_mode=clone:stop_duration=$hd,format=yuv420p,setsar=1" -c:v libx264 -preset fast -crf 14 "$dir/c$i.mp4"
               i=$((i+1))
             done < "$lista"
             n=$i; [ "$n" -ge 2 ] || { echo "Faltan tomas en $lista"; exit 1; }
