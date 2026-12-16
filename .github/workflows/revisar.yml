@@ -17,7 +17,7 @@ jobs:
         run: |
           mkdir -p revisar
           while read -r u; do
-            echo "$u" | grep -Eq '^https://d8j0ntlcm91z4\.cloudfront\.net/[A-Za-z0-9_/.-]+\.(png|jpg|jpeg|webp|mp4)$' || continue
+            echo "$u" | grep -Eq '^https://d8j0ntlcm91z4\.cloudfront\.net/[A-Za-z0-9_/.-]+\.(png|jpg|jpeg|webp|mp4|mp3)$' || continue
             curl -fsSL --max-filesize 100000000 -o "revisar/$(basename "$u")" "$u"
           done < herramientas/revisar.txt
           ls -la revisar
