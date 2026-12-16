@@ -93,7 +93,7 @@ h1,h2,h3{font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.035em;lin
 .notif small{display:flex;justify-content:space-between;font:600 12px Inter,sans-serif;letter-spacing:.02em;color:#5A6080}
 .notif em{font-style:normal;font-weight:500}
 .notif b{font:600 16px Inter,sans-serif}
-@media (max-width:700px){.notif{top:78px;left:50%;right:auto;transform:translate(-50%,-14px) scale(.97)}.notif.on{transform:translate(-50%,0)}}
+@media (max-width:700px){.notif{top:auto;bottom:calc(100% - 50svh);left:auto;right:12px;width:min(250px,calc(100% - 24px));padding:9px 12px 9px 9px;border-radius:16px;gap:10px}.notif img{width:32px;height:32px;border-radius:9px;padding:5px}.notif b{font-size:14px}.notif small{font-size:11px}}
 /* ---------- PORTADA CON VIDEO ---------- */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;padding:110px 0 0;background:#02041A}
 .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:settle 1.8s cubic-bezier(.2,.8,.2,1) both}
@@ -400,7 +400,7 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
           <div class="bub"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></i><span><b>Nuevo pedido</b>Bolso artesanal ×1</span></div>
         </div>
         <div class="txt">
-          <h3><small>DOWARA</small>Stores</h3>
+          <h3><small>DOWARA</small>Tienda</h3>
           <p>Tu tienda, tus clientes, tu dinero.</p>
           <div class="go"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Crear mi tienda</div>
         </div>
@@ -417,7 +417,7 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
           <div class="tag"><b>Casa en venta</b>3 cuartos · 2 baños</div>
         </div>
         <div class="txt">
-          <h3><small>DOWARA</small>Real Estate</h3>
+          <h3><small>DOWARA</small>Inmobiliaria</h3>
           <p>Tus propiedades con mapa, fotos, videos y tu equipo.</p>
           <div class="go"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Crear mi portal</div>
         </div>
@@ -436,7 +436,7 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
           </svg>
         </div>
         <div class="txt">
-          <h3><small>DOWARA</small>Cars</h3>
+          <h3><small>DOWARA</small>Autolote</h3>
           <p>Tu autolote en línea, con la ficha completa de cada vehículo.</p>
           <div class="go"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Crear mi autolote</div>
         </div>
@@ -463,13 +463,13 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
 <section class="band" aria-label="Lo que hacemos">
   <div class="row">
     <span class="chip"><img src="img/servicio-musica.webp" alt="">Canciones</span><span class="chip t">DOWARA</span>
-    <span class="chip"><img src="img/servicio-jingle.webp" alt="">Jingles</span><span class="chip t">STORES</span>
-    <span class="chip"><img src="img/servicio-video.webp" alt="">Videos con avatar</span><span class="chip t">CARS</span>
-    <span class="chip"><img src="img/servicio-logos.webp" alt="">Logos</span><span class="chip t">REAL ESTATE</span>
+    <span class="chip"><img src="img/servicio-jingle.webp" alt="">Jingles</span><span class="chip t">TIENDA</span>
+    <span class="chip"><img src="img/servicio-video.webp" alt="">Videos con avatar</span><span class="chip t">AUTOLOTE</span>
+    <span class="chip"><img src="img/servicio-logos.webp" alt="">Logos</span><span class="chip t">INMOBILIARIA</span>
     <span class="chip"><img src="img/servicio-musica.webp" alt="">Canciones</span><span class="chip t">DOWARA</span>
-    <span class="chip"><img src="img/servicio-jingle.webp" alt="">Jingles</span><span class="chip t">STORES</span>
-    <span class="chip"><img src="img/servicio-video.webp" alt="">Videos con avatar</span><span class="chip t">CARS</span>
-    <span class="chip"><img src="img/servicio-logos.webp" alt="">Logos</span><span class="chip t">REAL ESTATE</span>
+    <span class="chip"><img src="img/servicio-jingle.webp" alt="">Jingles</span><span class="chip t">TIENDA</span>
+    <span class="chip"><img src="img/servicio-video.webp" alt="">Videos con avatar</span><span class="chip t">AUTOLOTE</span>
+    <span class="chip"><img src="img/servicio-logos.webp" alt="">Logos</span><span class="chip t">INMOBILIARIA</span>
   </div>
   <div class="row rev">
     <span class="chip"><img src="img/producto-despues.webp" alt="">Fotos de producto</span><span class="chip t">AI CREADORES</span>
