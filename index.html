@@ -396,7 +396,7 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
 
 <main>
 <section class="hero" aria-labelledby="q">
-  <video class="bgv" id="bgv" muted loop playsinline preload="none" poster="img/dowara-fondo.jpg" data-poster-v="img/dowara-fondo-vertical.jpg" aria-hidden="true"></video>
+  <video class="bgv" id="bgv" muted loop playsinline preload="none" poster="img/dowara-fondo-v2.jpg" data-poster-v="img/dowara-fondo-vertical.jpg" aria-hidden="true"></video>
   <div class="shade" aria-hidden="true"></div>
   <div class="notif" id="notif" aria-hidden="true"><img src="img/dowara-logo.webp" alt="" width="40" height="40"><span><small>DOWARA <em>ahora</em></small><b>Tienes un pedido</b></span></div>
   <div class="notif" id="notif2" aria-hidden="true"><img src="img/dowara-logo.webp" alt="" width="40" height="40"><span><small>DOWARA <em>ahora</em></small><b>Tu app está lista para ser publicada</b></span></div>
@@ -604,7 +604,7 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
   // En celular la pantalla de la escena de AI Creadores queda detrás del título,
   // así que el mensaje también sale como notificación (en escritorio se lee en la pantalla).
   var NT2 = [2.1, 1.0];
-  fetch('img/dowara-fondo-escenas.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
+  fetch('img/dowara-fondo-escenas-v2.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) { if (j && j[vert ? 'v' : 'h']) SC = j[vert ? 'v' : 'h']; }).catch(function () {});
   if (vert) bg.poster = bg.getAttribute('data-poster-v');
   function mark(t) {
@@ -618,7 +618,7 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
   }
   if (!reduce && !slow) {
     var want = true, seenHero = true;
-    bg.src = vert ? 'img/dowara-fondo-vertical.mp4' : (matchMedia('(max-width: 1100px)').matches ? 'img/dowara-fondo-720.mp4' : 'img/dowara-fondo-1080.mp4');
+    bg.src = vert ? 'img/dowara-fondo-vertical.mp4' : (matchMedia('(max-width: 1100px)').matches ? 'img/dowara-fondo-720-v2.mp4' : 'img/dowara-fondo-1080-v2.mp4');
     var go = function () { if (want && seenHero && !document.hidden) { var p = bg.play(); if (p && p.catch) p.catch(function () {}); } else bg.pause(); };
     bg.addEventListener('playing', function () { ctl.hidden = false; });
     var tick = function () { if (!bg.paused) mark(bg.currentTime); requestAnimationFrame(tick); };
