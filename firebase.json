@@ -103,32 +103,32 @@
     "redirects": [
       {
         "source": "/mitienda",
-        "destination": "https://panel.aicreadores.com/",
+        "destination": "https://panel.dowara.com/",
         "type": 302
       },
       {
         "source": "/mitienda/**",
-        "destination": "https://panel.aicreadores.com/",
+        "destination": "https://panel.dowara.com/",
         "type": 302
       },
       {
         "source": "/miautolote",
-        "destination": "https://panelautos.aicreadores.com/",
+        "destination": "https://panelautos.dowara.com/",
         "type": 302
       },
       {
         "source": "/miautolote/**",
-        "destination": "https://panelautos.aicreadores.com/",
+        "destination": "https://panelautos.dowara.com/",
         "type": 302
       },
       {
         "source": "/miinmobiliaria",
-        "destination": "https://panelrealestate.aicreadores.com/",
+        "destination": "https://panelrealestate.dowara.com/",
         "type": 302
       },
       {
         "source": "/miinmobiliaria/**",
-        "destination": "https://panelrealestate.aicreadores.com/",
+        "destination": "https://panelrealestate.dowara.com/",
         "type": 302
       }
     ]
