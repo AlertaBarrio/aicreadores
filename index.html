@@ -171,6 +171,8 @@ h1,h2,h3{font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.035em;lin
 .card:hover::after,.card:focus-visible::after{opacity:1}
 .card .in{position:relative;height:100%;border-radius:26px;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 14%,#070D33),#050A28 60%);overflow:hidden;display:flex;flex-direction:column}
 .scene{position:relative;height:auto;aspect-ratio:1080/680;overflow:hidden;border-bottom:1px solid var(--line)}
+.card,.card .in,.scene{min-width:0}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .s-app video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .s-app .bub{z-index:2}
 @media (max-width:640px){.scene.s-app{aspect-ratio:1/1}}
@@ -344,7 +346,7 @@ h1,h2,h3{font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.035em;lin
   .float-o{left:3%;top:auto;bottom:8%}
 }
 @media (max-width:560px){
-  .scene{height:220px}
+  .scene:not(.s-app){height:220px}
   .s-stores .lane img{width:120px;height:120px}
   .s-ai .face{width:110px;height:150px}
   .bn{border-radius:26px}
