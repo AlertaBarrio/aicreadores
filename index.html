@@ -170,7 +170,10 @@ h1,h2,h3{font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.035em;lin
 .card::after{content:"";position:absolute;inset:-30px;border-radius:50px;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 30%,transparent),transparent);filter:blur(30px);opacity:0;transition:opacity .4s;z-index:-1}
 .card:hover::after,.card:focus-visible::after{opacity:1}
 .card .in{position:relative;height:100%;border-radius:26px;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 14%,#070D33),#050A28 60%);overflow:hidden;display:flex;flex-direction:column}
-.scene{position:relative;height:250px;overflow:hidden;border-bottom:1px solid var(--line)}
+.scene{position:relative;height:auto;aspect-ratio:1080/680;overflow:hidden;border-bottom:1px solid var(--line)}
+.s-app video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.s-app .bub{z-index:2}
+@media (max-width:640px){.scene.s-app{aspect-ratio:1/1}}
 .txt{padding:24px 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
 .txt h3{font-size:clamp(28px,2.8vw,36px);font-weight:600}
 .txt h3 small{display:block;font:600 13px Inter,sans-serif;letter-spacing:.32em;color:var(--c);margin-bottom:6px}
@@ -423,11 +426,8 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
 
     <a class="card up" href="/stores" style="--c:#00E5FF;--c2:#2F6BFF">
       <div class="in">
-        <div class="scene s-stores" aria-hidden="true">
-          <div class="lane">
-            <img src="img/tienda-bolso.webp" alt=""><img src="img/real-pastel.webp" alt=""><img src="img/tienda-camisa.webp" alt=""><img src="img/real-perfume.webp" alt=""><img src="img/tienda-vasija.webp" alt=""><img src="img/real-tenis.webp" alt="">
-            <img src="img/tienda-bolso.webp" alt=""><img src="img/real-pastel.webp" alt=""><img src="img/tienda-camisa.webp" alt=""><img src="img/real-perfume.webp" alt=""><img src="img/tienda-vasija.webp" alt=""><img src="img/real-tenis.webp" alt="">
-          </div>
+        <div class="scene s-stores s-app" aria-hidden="true">
+          <video muted loop playsinline preload="none" poster="img/tarjeta-store.jpg" data-src="img/tarjeta-store.mp4"></video>
           <div class="bub"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></i><span><b>Nuevo pedido</b>Bolso artesanal ×1</span></div>
         </div>
         <div class="txt">
@@ -441,8 +441,8 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
     
     <a class="card up" href="/cars" style="--c:#2F6BFF;--c2:#00E5FF">
       <div class="in">
-        <div class="scene s-cars s-ph" aria-hidden="true">
-          <img class="ph" src="img/escena-autolote.webp" alt="" loading="lazy" width="1000" height="562">
+        <div class="scene s-cars s-app" aria-hidden="true">
+          <video muted loop playsinline preload="none" poster="img/tarjeta-auto.jpg" data-src="img/tarjeta-auto.mp4"></video>
         </div>
         <div class="txt">
           <h3><small>DOWARA</small>Autolote</h3>
@@ -454,9 +454,8 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
 
     <a class="card up" href="/realestate" style="--c:#B26BFF;--c2:#FF1FD1">
       <div class="in">
-        <div class="scene s-re s-ph" aria-hidden="true">
-          <img class="ph" src="img/escena-inmobiliaria.webp" alt="" loading="lazy" width="1000" height="562" style="object-position:50% 20%">
-          <div class="tag"><b>Casa en venta</b>3 cuartos · 2 baños</div>
+        <div class="scene s-re s-app" aria-hidden="true">
+          <video muted loop playsinline preload="none" poster="img/tarjeta-re.jpg" data-src="img/tarjeta-re.mp4"></video>
         </div>
         <div class="txt">
           <h3><small>DOWARA</small>Inmobiliaria</h3>
@@ -579,6 +578,20 @@ footer a:hover,footer a:focus-visible,footer .brand b{color:var(--ink)}
     });
   }
 
+
+
+  // Tarjetas: la app real en el celular. Solo corre cuando la tarjeta se ve y si la persona no pidió menos movimiento.
+  var apps = [].slice.call(document.querySelectorAll('.s-app video'));
+  if (apps.length && !reduce && 'IntersectionObserver' in window) {
+    var aio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (!v.src) v.src = v.getAttribute('data-src'); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: .35 });
+    apps.forEach(function (v) { aio.observe(v); });
+  }
 
   // Dominio que se escribe solo
   var ty = document.getElementById('typed'), names = ['tunegocio.com', 'tuautolote.com', 'tuinmobiliaria.com', 'tutienda.com'], ni = 0;
