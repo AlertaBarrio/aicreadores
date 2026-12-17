@@ -355,7 +355,7 @@ dialog.wide{width:min(620px,94vw)}
   const SERVICES = {song:'Canción personalizada', jingle:'Jingle', video:'Video con avatar', logo:'Logo', foto:'Fotos de producto', web:'Página web', twin:'Gemelo digital', apps:'App a la medida'};
   const KEY = 'aic-admin-v1';
   // En vivo (con Firebase) solo en estos dominios; en cualquier otro lugar el panel abre en modo demostración.
-  const LIVE = ['alertabarrio.github.io', 'aicreadores.com', 'www.aicreadores.com', 'aicreadores-hn.web.app'].includes(location.hostname);
+  const LIVE = ['dowara.com', 'www.dowara.com', 'alertabarrio.github.io', 'aicreadores.com', 'www.aicreadores.com', 'aicreadores-hn.web.app'].includes(location.hostname);
   const ADMINS = ['webcreadoreshn@gmail.com'];
   const FIREBASE = {apiKey:'AIzaSyCBmaAtw_W2vCWOKQp3-Gz4fBhnxdzO4Fk', authDomain:'aicreadores-hn.firebaseapp.com', projectId:'aicreadores-hn', storageBucket:'aicreadores-hn.firebasestorage.app', messagingSenderId:'867403917697', appId:'1:867403917697:web:90e994039c433256fca080'};
   const KEY_LIVE = 'aic-admin-live';
@@ -510,7 +510,7 @@ dialog.wide{width:min(620px,94vw)}
     const b = 'https://www.gstatic.com/firebasejs/10.12.2/';
     try {
       const [{initializeApp}, A, F, S] = await Promise.all([import(b + 'firebase-app.js'), import(b + 'firebase-auth.js'), import(b + 'firebase-firestore.js'), import(b + 'firebase-storage.js')]);
-      const app = initializeApp({...FIREBASE, ...(location.hostname === 'aicreadores.com' ? {authDomain:'aicreadores.com'} : {})}), auth = A.getAuth(app);
+      const app = initializeApp({...FIREBASE, ...(['aicreadores.com', 'dowara.com'].includes(location.hostname) ? {authDomain:location.hostname} : {})}), auth = A.getAuth(app);
       const login = async () => { const e = $('#gerr'); if (e) e.textContent = ''; const inst = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches || navigator.standalone === true || matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent); if (inst) { await A.signInWithRedirect(auth, new A.GoogleAuthProvider()); return; } try { await A.signInWithPopup(auth, new A.GoogleAuthProvider()); } catch (err) { if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') A.signInWithRedirect(auth, new A.GoogleAuthProvider()); else if (err.code !== 'auth/popup-closed-by-user' && err.code !== 'auth/cancelled-popup-request') { const e2 = $('#gerr'); if (e2) e2.textContent = 'No se pudo entrar (' + err.code + ').'; } } };
       A.onAuthStateChanged(auth, async user => {
         if (!user) { FB = null; gate(`<p>Entra con tu cuenta de Google para ver tus solicitudes, tiendas y cobros.</p><button class="btn main" id="glogin">${I('check')}Entrar con Google</button><p class="err" id="gerr"></p>`); $('#glogin').onclick = login; return; }
