@@ -423,20 +423,20 @@ dialog.wide{width:min(620px,94vw)}
       {id:'AIC-261127-RR31', cliente:'Clínica Sonrisa', whatsapp:'9999-0008', servicio:'twin', fecha:'2026-11-27', estado:'Cotizado', monto:4000, notas:'Gemelo del doctor para videos.'}
     ],
     stores: [
-      {id:'t1', tienda:'El Fogón de Tencha', dueno:'Hortensia Ramos', whatsapp:'9999-0002', plan:'Negocio', cuota:799, proximo:'2026-12-15', estado:'Al día'},
-      {id:'t2', tienda:'Boutique Lirio', dueno:'Lirio Castro', whatsapp:'9999-0006', plan:'Completo', cuota:1199, proximo:'2026-12-08', estado:'Por vencer'},
-      {id:'t3', tienda:'Repuestos Zelaya', dueno:'Mario Zelaya', whatsapp:'9999-0009', plan:'Emprende', cuota:549, proximo:'2026-12-01', estado:'Vencida'},
+      {id:'t1', tienda:'El Fogón de Tencha', dueno:'Hortensia Ramos', whatsapp:'9999-0002', plan:'Vitrina', cuota:725, proximo:'2026-12-15', estado:'Al día'},
+      {id:'t2', tienda:'Boutique Lirio', dueno:'Lirio Castro', whatsapp:'9999-0006', plan:'Vitrina Pro', cuota:1047, proximo:'2026-12-08', estado:'Por vencer'},
+      {id:'t3', tienda:'Repuestos Zelaya', dueno:'Mario Zelaya', whatsapp:'9999-0009', plan:'Vitrina', cuota:725, proximo:'2026-12-01', estado:'Vencida'},
       {id:'t4', tienda:'Tienda AI Creadores', dueno:'Edgar', whatsapp:'', plan:'Propia', cuota:0, proximo:'', estado:'Al día'}
     ],
     payments: [
-      {fecha:'2026-12-05', cliente:'El Fogón de Tencha', concepto:'AI Store, plan Negocio', metodo:'Transferencia', monto:799},
+      {fecha:'2026-12-05', cliente:'El Fogón de Tencha', concepto:'Tienda DOWARA, plan Vitrina', metodo:'Transferencia', monto:725},
       {fecha:'2026-12-04', cliente:'Café Tres Neblinas', concepto:'Anticipo fotos de producto', metodo:'Depósito', monto:400},
       {fecha:'2026-12-03', cliente:'Pulpería El Guayabito', concepto:'Anticipo jingle', metodo:'Transferencia', monto:1750},
       {fecha:'2026-12-02', cliente:'Carlos Mejía', concepto:'Logo (saldo)', metodo:'Efectivo', monto:900},
-      {fecha:'2026-12-01', cliente:'Boutique Lirio', concepto:'AI Store, plan Completo', metodo:'Enlace de pago', monto:1199}
+      {fecha:'2026-12-01', cliente:'Boutique Lirio', concepto:'Tienda DOWARA, plan Vitrina Pro', metodo:'Enlace de pago', monto:1047}
     ],
     pending: [
-      {cliente:'Repuestos Zelaya', concepto:'AI Store, plan Emprende', monto:549, vence:'2026-12-01'},
+      {cliente:'Repuestos Zelaya', concepto:'Tienda DOWARA, plan Vitrina', monto:725, vence:'2026-12-01'},
       {cliente:'Pulpería El Guayabito', concepto:'Saldo jingle', monto:1750, vence:'2026-12-10'},
       {cliente:'Café Tres Neblinas', concepto:'Saldo fotos de producto', monto:400, vence:'2026-12-12'}
     ],
@@ -469,7 +469,7 @@ dialog.wide{width:min(620px,94vw)}
   db.settings = Object.assign({firma:'Edgar, de AI Creadores', anticipo:50, meta:25000, whatsapp:'', formularios:true, registroTiendas:true, registroAutos:true, servicios:Object.fromEntries(Object.keys(SERVICES).map(k => [k, true]))}, db.settings || {});
   db.settings.precios = Object.assign(JSON.parse(JSON.stringify(PRECIOS)), db.settings.precios || {});
   db.clientOff = db.clientOff || {};
-  db.log = db.log || (LIVE ? [] : [{t:'2026-12-05 16:20', m:'Pago de El Fogón de Tencha: L 799'}, {t:'2026-12-05 10:05', m:'Carlos Mejía: de En revisión a Entregado'}, {t:'2026-12-04 18:40', m:'Café Tres Neblinas: de Ganado a En producción'}]);
+  db.log = db.log || (LIVE ? [] : [{t:'2026-12-05 16:20', m:'Pago de El Fogón de Tencha: L 725'}, {t:'2026-12-05 10:05', m:'Carlos Mejía: de En revisión a Entregado'}, {t:'2026-12-04 18:40', m:'Café Tres Neblinas: de Ganado a En producción'}]);
   db.requests.forEach(r => { if (r.costo == null) r.costo = 0; if (r.entrega == null) r.entrega = ''; });
   };
   if (LIVE) { try { db = JSON.parse(localStorage.getItem(KEY_LIVE)) || blank(); } catch (e) { db = blank(); } }
@@ -607,7 +607,7 @@ dialog.wide{width:min(620px,94vw)}
     });
     const lt = rows.at(-1)[0] + rows.at(-1)[1];
     if (lt) g += `<text x="${Math.min(l + bw * (rows.length - .5), W - 34)}" y="${Y(lt) - 9}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${L(lt)}</text>`;
-    return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Ingresos por mes de 2026, servicios y AI Store">${g}</svg>`;
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Ingresos por mes de 2026, servicios y tiendas DOWARA">${g}</svg>`;
   }
   function spark(vals) {
     const W = 400, H = 90, max = Math.max(...vals, 1), X = i => i / (vals.length - 1) * W, Y = v => H - 6 - v / max * (H - 18);
@@ -627,7 +627,7 @@ dialog.wide{width:min(620px,94vw)}
     {id:'resumen', ic:'chart', t:'Resumen'},
     {id:'solicitudes', ic:'inbox', t:'Solicitudes', n:() => db.requests.filter(r => r.estado === 'Nuevo' && r.confirmada !== false).length},
     {id:'proyectos', ic:'layers', t:'Proyectos'},
-    {id:'aistore', ic:'store', t:'AI Store', n:() => aisPend()},
+    {id:'aistore', ic:'store', t:'Sistemas DOWARA', n:() => aisPend()},
     {id:'tiendas', ic:'wallet', t:'Mensualidades', n:() => overdue().length},
     {id:'cobros', ic:'wallet', t:'Cobros'},
     {id:'gastos', ic:'receipt', t:'Gastos'},
@@ -679,7 +679,7 @@ dialog.wide{width:min(620px,94vw)}
       <div class="stat"><span class="lbl">${I('check')}Cotizaciones ganadas</span><b class="num">${closeRate()} %</b><small>${db.requests.filter(r => WON.includes(r.estado)).length} de ${decided()} cotizaciones con respuesta</small></div>
     </section>
     <div class="cols">
-      <section class="panel"><header><div><h2>Ingresos por mes</h2><p class="sub">2026, en lempiras</p></div><div class="legend"><span><i style="background:var(--s1)"></i>Servicios</span><span><i style="background:var(--s2)"></i>AI Store</span></div></header>${stacked(rows, labs, [{n:'Servicios', c:'var(--s1)'}, {n:'AI Store', c:'var(--s2)'}], W)}</section>
+      <section class="panel"><header><div><h2>Ingresos por mes</h2><p class="sub">2026, en lempiras</p></div><div class="legend"><span><i style="background:var(--s1)"></i>Servicios</span><span><i style="background:var(--s2)"></i>Tiendas DOWARA</span></div></header>${stacked(rows, labs, [{n:'Servicios', c:'var(--s1)'}, {n:'Tiendas DOWARA', c:'var(--s2)'}], W)}</section>
       <section class="panel"><header><div><h2>Para atender hoy</h2><p class="sub">${alerts.length ? alerts.length + ' pendientes' : 'Nada pendiente'}</p></div></header><div>${alerts.map(a => `<div class="alert row click" data-go="${a.v}" style="grid-template-columns:36px minmax(0,1fr)"><div class="ic" style="background:${tone[a.tone][0]};color:${tone[a.tone][1]}">${I(a.ic)}</div><div><b>${esc(a.b)}</b><span>${esc(a.s)}</span></div></div>`).join('') || empty('Todo en orden', 'No hay cobros vencidos ni solicitudes sin responder.')}</div></section>
     </div>
     <div class="cols eq">
@@ -873,7 +873,7 @@ dialog.wide{width:min(620px,94vw)}
     const FIL = {'Todas':null, 'Vencidas':['Vencida'], 'Por vencer':['Por vencer'], 'Al día':['Al día'], 'Apagadas':['Pausada']};
     const SORT = {'Vencimiento':(a, b) => order[a.estado] - order[b.estado] || (a.proximo || '9').localeCompare(b.proximo || '9'), 'Nombre':(a, b) => a.tienda.localeCompare(b.tienda), 'Mensualidad':(a, b) => b.cuota - a.cuota};
     const list = db.stores.filter(x => (!FIL[f] || FIL[f].includes(x.estado)) && match(x.tienda + ' ' + x.dueno + ' ' + x.plan + ' ' + x.whatsapp, q)).sort(q ? (a, b) => match(b.tienda + ' ' + b.dueno, q) - match(a.tienda + ' ' + a.dueno, q) : SORT[so]);
-    return head(AIS_ON ? 'Mensualidades' : 'Tiendas AI Store', AIS_ON ? 'Cobros que anotas a mano. Lo de AI Store en vivo está en la sección AI Store.' : 'Mensualidades y estado de cada tienda.', `<button class="btn" data-csv="stores">${I('down')}CSV</button><button class="btn main" id="newStore">${I('plus')}Nueva tienda</button>`) + `
+    return head(AIS_ON ? 'Mensualidades' : 'Tiendas DOWARA', AIS_ON ? 'Cobros que anotas a mano. Lo de las tiendas en vivo está en la sección Sistemas DOWARA.' : 'Mensualidades y estado de cada tienda.', `<button class="btn" data-csv="stores">${I('down')}CSV</button><button class="btn main" id="newStore">${I('plus')}Nueva tienda</button>`) + `
     <section class="strip"><div class="stat"><span class="lbl">${I('store')}Ingreso fijo mensual</span><b class="num">${L(mrr())}</b><small>Mensualidades activas</small></div><div class="stat"><span class="lbl">${I('check')}Al día</span><b class="num">${cnt('Al día')}</b><small>tiendas</small></div><div class="stat"><span class="lbl">${I('clock')}Por vencer</span><b class="num">${cnt('Por vencer')}</b><small>en 7 días</small></div><div class="stat"><span class="lbl">${I('alert')}Vencidas</span><b class="num">${cnt('Vencida')}</b><small>${L(overdue().reduce((a, s) => a + s.cuota, 0))} sin cobrar</small></div></section>
     <section class="panel"><div class="filters">${searchBar('tiendas', 'Buscar tienda, dueño, plan o teléfono')}<select class="f" id="tsort" aria-label="Ordenar">${Object.keys(SORT).map(k => `<option ${k === so ? 'selected' : ''}>${k === 'Vencimiento' ? 'Primero las que deben' : k === 'Nombre' ? 'Nombre, de la A a la Z' : 'Mensualidad más alta'}</option>`).join('')}</select></div><div class="pills" style="margin:8px 0 4px">${Object.keys(FIL).map(k => `<button type="button" class="pill" data-tf="${k}" aria-pressed="${k === f}">${k}</button>`).join('')}</div><p class="count">${list.length} de ${db.stores.length} tiendas</p><ul class="list">${list.map(s => `<li class="row" data-sid="${s.id}">${av(s.tienda, s.logo)}<div class="who"><b>${hl(s.tienda, q)}</b><div class="meta"><span>${I('users')}${esc(s.dueno)}</span><span>${I('tag')}Plan ${esc(s.plan)}</span>${s.proximo ? `<span>${I('calendar')}Cobro ${day(s.proximo)}</span>` : ''}</div></div><div class="side"><span class="amt">${s.cuota ? L(s.cuota) + '<small style="color:var(--mute);font-weight:500"> /mes</small>' : 'Propia'}</span>${chip(s.estado)}</div>${s.plan !== 'Propia' ? `<div class="tools">${s.estado !== 'Pausada' ? `<button class="btn sm" data-pay="${s.id}">${I('check')}Registrar pago</button>` : ''}${s.whatsapp && ['Vencida','Por vencer'].includes(s.estado) ? `<a class="btn sm wa" target="_blank" rel="noopener" href="${wa(s.whatsapp, `Hola ${s.dueno}, te recordamos que la mensualidad de tu tienda ${s.tienda} (${L(s.cuota)}) ${s.estado === 'Vencida' ? 'venció' : 'vence'} el ${day(s.proximo)}. ¡Gracias por confiar en AI Creadores!`)}">${I('chat')}Recordar por WhatsApp</a>` : ''}${sw(s.estado !== 'Pausada', `data-toggle="${s.id}"`, s.estado === 'Pausada' ? 'Tienda apagada' : 'Tienda en línea')}</div>` : ''}</li>`).join('') || `<li>${empty('Ninguna tienda coincide', 'Prueba con otro nombre o quita el filtro.')}</li>`}</ul></section>`;
   };
@@ -900,7 +900,7 @@ dialog.wide{width:min(620px,94vw)}
     if (AIS.st === 'loading') return;
     AIS.st = 'loading'; if (!quiet && view === 'aistore') render();
     try { AIS.data = await aisCall('resumen'); AIS.st = 'ok'; AIS.at = Date.now(); AIS.err = ''; setTimeout(aisHeal, 0); }
-    catch (e) { AIS.st = 'err'; AIS.err = e.message === 'permiso' ? 'Tu cuenta de Control no está anotada como administradora de AI Store. Entra una vez a la administración de tiendas con la misma cuenta de Google.' : 'No se pudo conectar con AI Store. Revisa tu internet y toca Actualizar.'; }
+    catch (e) { AIS.st = 'err'; AIS.err = e.message === 'permiso' ? 'Tu cuenta de Control no está anotada como administradora de los sistemas DOWARA. Entra una vez a la administración de tiendas con la misma cuenta de Google.' : 'No se pudo conectar con AI Store. Revisa tu internet y toca Actualizar.'; }
     if (view === 'aistore' || !quiet) render(); else drawNav();
     // Le pide a la función que revise si hay algo que avisar (no manda datos).
     fetch(AIS_FN, {method:'POST', headers:{'Content-Type':'application/json'}, body:'{"action":"revisar"}'}).catch(() => {});
@@ -945,7 +945,7 @@ dialog.wide{width:min(620px,94vw)}
       if (!token) throw new Error('token');
       await aisCall('registrar', {token, ua:aisDevice()});
       try { localStorage.setItem('ais:tok:' + AIS_SYS, token); } catch (e) {}
-      log('Avisos de AI Store activados en ' + aisDevice()); save();
+      log('Avisos de los sistemas DOWARA activados en ' + aisDevice()); save();
       toast('Avisos activados en este dispositivo.'); aisLoad(true);
     } catch (e) { console.error(e); toast('No se pudieron activar los avisos (' + String(e && (e.code || e.message) || 'error').slice(0, 80) + '). Inténtalo otra vez o mándame este mensaje.'); }
   }
@@ -953,8 +953,8 @@ dialog.wide{width:min(620px,94vw)}
     if (AIS.st === 'idle') setTimeout(() => aisLoad(), 0);
     const d = AIS.data, sys = AIS_SYS === 'pruebas' ? '<div class="demo" style="display:flex">' + I('info') + 'Sistema de pruebas: aquí nada es real.</div>' : '';
     const tools = `<button class="btn" id="aisRef">${I('history')}Actualizar</button>`;
-    const top = head('AI Store', 'Tiendas, autolotes y bienes raíces en un solo lugar. Activar, cobrar o pausar se hace en la administración de cada uno.', tools) + sys;
-    if (!d) return top + (AIS.st === 'err' ? empty('No se pudo cargar', esc(AIS.err)) : '<section class="panel"><p class="sub">Cargando AI Store…</p></section>');
+    const top = head('Sistemas DOWARA', 'Tiendas, autolotes y bienes raíces en un solo lugar. Activar, cobrar o pausar se hace en la administración de cada uno.', tools) + sys;
+    if (!d) return top + (AIS.st === 'err' ? empty('No se pudo cargar', esc(AIS.err)) : '<section class="panel"><p class="sub">Cargando los sistemas DOWARA…</p></section>');
     const all = d.productos.flatMap(p => p.items.map(x => ({...x, p:p.k, pn:p.n, admin:p.admin})));
     const cnt = (k, s) => d.productos.find(p => p.k === k).items.filter(x => x.status === s).length;
     const pend = [...d.pendientes].sort((a, b) => AIS_TIPO[a.tipo][2] - AIS_TIPO[b.tipo][2]);
@@ -1013,7 +1013,7 @@ dialog.wide{width:min(620px,94vw)}
   R.clientes = () => {
     const map = {};
     db.requests.forEach(r => { const c = map[r.cliente] ||= {n:r.cliente, w:r.whatsapp, s:new Set(), g:0, u:''}; c.s.add(SERVICES[r.servicio]); if (WON.includes(r.estado)) c.g += r.monto; if (r.fecha > c.u) c.u = r.fecha; });
-    db.stores.filter(s => s.plan !== 'Propia').forEach(s => { const c = map[s.tienda] ||= {n:s.tienda, w:s.whatsapp, s:new Set(), g:0, u:''}; c.s.add('AI Store'); });
+    db.stores.filter(s => s.plan !== 'Propia').forEach(s => { const c = map[s.tienda] ||= {n:s.tienda, w:s.whatsapp, s:new Set(), g:0, u:''}; c.s.add('Tienda DOWARA'); });
     const q = QS.clientes || '', cf = R.cf || 'Todos', all = Object.values(map);
     const list = all.filter(c => (cf === 'Todos' || (cf === 'Suspendidos') === !!db.clientOff[c.n]) && match(c.n + ' ' + c.w + ' ' + [...c.s].join(' '), q)).sort((a, b) => q ? match(b.n, q) - match(a.n, q) : b.g - a.g);
     return head('Clientes', `${all.length} clientes, ordenados por lo que han comprado.`) + `<section class="panel"><div class="filters">${searchBar('clientes', 'Buscar cliente, teléfono o servicio')}<div class="pills">${['Todos','Activos','Suspendidos'].map(k => `<button type="button" class="pill" data-cf="${k}" aria-pressed="${k === cf}">${k}</button>`).join('')}</div></div><p class="count">${list.length} de ${all.length} clientes</p><ul class="list">${list.map(c => `<li class="row" data-cn="${esc(c.n)}">${av(c.n)}<div class="who"><b>${hl(c.n, q)}</b><div class="meta"><span>${esc([...c.s].join(', '))}</span>${c.u ? `<span>${I('calendar')}${day(c.u)}</span>` : ''}</div></div><div class="side"><span class="amt">${L(c.g)}</span>${db.clientOff[c.n] ? '<span class="st crit">' + I('pause') + 'Suspendido</span>' : ''}</div><div class="tools">${sw(!db.clientOff[c.n], `data-client="${esc(c.n)}"`, db.clientOff[c.n] ? 'Suspendido' : 'Activo')}${c.w ? `<a class="btn sm wa" target="_blank" rel="noopener" href="${wa(c.w)}">${I('chat')}WhatsApp</a>` : ''}</div></li>`).join('')}</ul></section>`;
@@ -1098,7 +1098,7 @@ dialog.wide{width:min(620px,94vw)}
       });
     }
     m.querySelectorAll('[data-move]').forEach(s => s.onchange = () => { { const r = db.requests.find(r => r.id === s.dataset.move); log(`${r.cliente}: de ${r.estado} a ${s.value}`); r.estado = s.value; } save(); render(); toast('Proyecto movido'); });
-    m.querySelectorAll('[data-pay]').forEach(b => b.onclick = () => { const s = db.stores.find(x => x.id === b.dataset.pay); db.payments.push({fecha:TODAY, cliente:s.tienda, concepto:'AI Store, plan ' + s.plan, metodo:'Transferencia', monto:s.cuota}); db.monthly[monthIdx][1] += s.cuota; const d = new Date(Date.parse(s.proximo || TODAY)); d.setUTCMonth(d.getUTCMonth() + 1); s.proximo = d.toISOString().slice(0, 10); s.estado = 'Al día'; db.pending = db.pending.filter(p => p.cliente !== s.tienda || !p.concepto.startsWith('AI Store')); log(`Pago de ${s.tienda}: ${L(s.cuota)}`); save(); render(); toast('Pago registrado'); });
+    m.querySelectorAll('[data-pay]').forEach(b => b.onclick = () => { const s = db.stores.find(x => x.id === b.dataset.pay); db.payments.push({fecha:TODAY, cliente:s.tienda, concepto:'Tienda DOWARA, plan ' + s.plan, metodo:'Transferencia', monto:s.cuota}); db.monthly[monthIdx][1] += s.cuota; const d = new Date(Date.parse(s.proximo || TODAY)); d.setUTCMonth(d.getUTCMonth() + 1); s.proximo = d.toISOString().slice(0, 10); s.estado = 'Al día'; db.pending = db.pending.filter(p => p.cliente !== s.tienda || !p.concepto.startsWith('AI Store')); log(`Pago de ${s.tienda}: ${L(s.cuota)}`); save(); render(); toast('Pago registrado'); });
     m.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => { const s = db.stores.find(x => x.id === b.dataset.toggle); s.estado = s.estado === 'Pausada' ? (s.proximo && daysTo(s.proximo) < 0 ? 'Vencida' : 'Al día') : 'Pausada'; log(`${s.estado === 'Pausada' ? 'Apagaste' : 'Encendiste'} la tienda ${s.tienda}`); save(); render(); toast(s.estado === 'Pausada' ? 'Tienda apagada' : 'Tienda en línea'); });
     m.querySelectorAll('[data-collect]').forEach(b => b.onclick = () => { const [c, k] = b.dataset.collect.split('|'); const i = db.pending.findIndex(p => p.cliente === c && p.concepto === k); const p = db.pending.splice(i, 1)[0]; db.payments.push({fecha:TODAY, cliente:p.cliente, concepto:p.concepto, metodo:'Transferencia', monto:p.monto}); db.monthly[monthIdx][p.concepto.startsWith('AI Store') ? 1 : 0] += p.monto; log(`Cobrado a ${p.cliente}: ${L(p.monto)}`); save(); render(); toast('Marcado como cobrado'); });
     m.querySelectorAll('[data-delexp]').forEach(b => b.onclick = () => { db.expenses.splice(+b.dataset.delexp, 1); save(); render(); toast('Gasto quitado'); });
@@ -1121,7 +1121,7 @@ dialog.wide{width:min(620px,94vw)}
     const sm = $('#setMeta'); if (sm) sm.onclick = () => form('Meta del mes', [{k:'meta', l:'Meta de ingresos (L)', t:'number', v:db.settings.meta}], v => { db.settings.meta = v.meta || 0; log(`Meta mensual: ${L(v.meta)}`); }, 'Meta actualizada');
     const rate = $('#rate'); if (rate) rate.onchange = () => { db.rate = +rate.value || RATE; save(); render(); };
     const nr = $('#newReq'); if (nr) nr.onclick = () => form('Nueva solicitud', [{k:'cliente', l:'Cliente', req:true}, {k:'whatsapp', l:'WhatsApp'}, {k:'servicio', l:'Servicio', o:Object.values(SERVICES)}, {k:'monto', l:'Monto (L)', t:'number', v:0}, {k:'notas', l:'Notas', area:true}], v => { const key = Object.keys(SERVICES).find(k => SERVICES[k] === v.servicio); db.requests.unshift({id:'AIC-' + TODAY.slice(2).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(), cliente:v.cliente, whatsapp:v.whatsapp, servicio:key, fecha:TODAY, estado:'Nuevo', monto:v.monto, notas:v.notas}); }, 'Solicitud agregada');
-    const ns = $('#newStore'); if (ns) ns.onclick = () => form('Nueva tienda', [{k:'tienda', l:'Nombre de la tienda', req:true}, {k:'dueno', l:'Dueño', req:true}, {k:'whatsapp', l:'WhatsApp'}, {k:'plan', l:'Plan', o:['Emprende','Negocio','Completo','Autolote','Bienes raíces']}, {k:'cuota', l:'Mensualidad (L)', t:'number', v:549}, {k:'proximo', l:'Próximo cobro', t:'date', v:TODAY}], v => { db.stores.push({id:'t' + Date.now(), ...v, estado:'Al día'}); }, 'Tienda agregada');
+    const ns = $('#newStore'); if (ns) ns.onclick = () => form('Nueva tienda', [{k:'tienda', l:'Nombre de la tienda', req:true}, {k:'dueno', l:'Dueño', req:true}, {k:'whatsapp', l:'WhatsApp'}, {k:'plan', l:'Plan', o:['Vitrina','Vitrina Pro','Vitrina Pro con dominio','Autolote','Bienes raíces']}, {k:'cuota', l:'Mensualidad (L)', t:'number', v:549}, {k:'proximo', l:'Próximo cobro', t:'date', v:TODAY}], v => { db.stores.push({id:'t' + Date.now(), ...v, estado:'Al día'}); }, 'Tienda agregada');
     const np = $('#newPay'); if (np) np.onclick = () => form('Registrar ingreso', [{k:'cliente', l:'Cliente', req:true}, {k:'concepto', l:'Concepto', req:true}, {k:'metodo', l:'Cómo pagó', o:['Transferencia','Depósito','Efectivo','Enlace de pago','Tigo Money']}, {k:'monto', l:'Monto (L)', t:'number', v:0}, {k:'fecha', l:'Fecha', t:'date', v:TODAY}, {k:'tipo', l:'Tipo de ingreso', o:['Servicios','AI Store']}], v => { db.payments.push({fecha:v.fecha, cliente:v.cliente, concepto:v.concepto, metodo:v.metodo, monto:v.monto}); if (v.fecha.slice(0, 7) === TODAY.slice(0, 7)) db.monthly[monthIdx][v.tipo === 'AI Store' ? 1 : 0] += v.monto; }, 'Ingreso registrado');
     const ne = $('#newExp'); if (ne) ne.onclick = () => form('Agregar gasto mensual', [{k:'herramienta', l:'Herramienta o servicio', req:true}, {k:'usd', l:'Costo mensual (USD)', t:'number', v:0}], v => { db.expenses.push(v); }, 'Gasto agregado');
     const npr = $('#newProd'); if (npr) npr.onclick = () => form('Nuevo producto', [{k:'producto', l:'Producto', req:true}, {k:'costo', l:'Costo (L)', t:'number', v:0}, {k:'precio', l:'Precio de venta (L)', t:'number', v:0}, {k:'stock', l:'Existencias', t:'number', v:0}, {k:'minimo', l:'Avisarme cuando queden', t:'number', v:5}], v => { db.inventory.push({...v, vendidos:0}); }, 'Producto agregado');
@@ -1137,7 +1137,7 @@ dialog.wide{width:min(620px,94vw)}
     if (!q) add('Acciones rápidas', [
       {k:'Nueva solicitud', t:'Nueva solicitud', sub:'Registrar un pedido que llegó por WhatsApp', icon:'plus', run:() => { go('solicitudes'); setTimeout(() => $('#newReq').click(), 50); }},
       {k:'Registrar ingreso', t:'Registrar ingreso', sub:'Anotar un pago recibido', icon:'wallet', run:() => { go('cobros'); setTimeout(() => $('#newPay').click(), 50); }},
-      {k:'Nueva tienda', t:'Nueva tienda', sub:'Dar de alta una tienda AI Store', icon:'store', run:() => { go('tiendas'); setTimeout(() => $('#newStore').click(), 50); }}]);
+      {k:'Nueva tienda', t:'Nueva tienda', sub:'Dar de alta una tienda DOWARA', icon:'store', run:() => { go('tiendas'); setTimeout(() => $('#newStore').click(), 50); }}]);
     add('Tiendas', db.stores.map(x => ({k:`${x.tienda} ${x.dueno} ${x.plan} ${x.whatsapp}`, t:x.tienda, sub:`${x.dueno}, plan ${x.plan}`, avn:x.tienda, chip:x.estado, run:() => { go('tiendas'); flash(`[data-sid="${x.id}"]`); }})));
     add('Solicitudes', db.requests.map(r => ({k:`${r.cliente} ${r.id} ${SERVICES[r.servicio]} ${r.notas} ${r.whatsapp}`, t:r.cliente, sub:`${SERVICES[r.servicio]}, ${r.id}`, avn:r.cliente, chip:r.estado, run:() => { go('solicitudes'); setTimeout(() => reqDetail(r.id), 60); }})));
     const cl = [...new Set([...db.requests.map(r => r.cliente), ...db.stores.filter(x => x.plan !== 'Propia').map(x => x.tienda)])];
